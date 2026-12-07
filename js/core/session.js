@@ -3,7 +3,19 @@
 import { createId } from "../utils/id.js";
 
 export const SESSION_KEY = "pyuk.session.v1";
+const TAB_SESSION_KEY = "pyuk.tabSession.v1";
 const DEFAULT_TTL_DAYS = 7;
+
+function tabStorageFor(storage) {
+  try {
+    if (storage && globalThis.localStorage && storage === globalThis.localStorage && globalThis.sessionStorage) {
+      return globalThis.sessionStorage;
+    }
+  } catch {
+    // Ignore storage access errors in restricted contexts.
+  }
+  return null;
+}
 
 export class SessionError extends Error {
   constructor(message, code = "SESSION_ERROR") {
@@ -35,27 +47,40 @@ export function isSessionValid(session, now = new Date().toISOString()) {
 
 export function saveSession(storage, session) {
   if (!storage) throw new SessionError("Storage tidak tersedia", "NO_STORAGE");
-  storage.setItem(SESSION_KEY, JSON.stringify(session));
+  const serialized = JSON.stringify(session);
+  storage.setItem(SESSION_KEY, serialized);
+  tabStorageFor(storage)?.setItem(TAB_SESSION_KEY, serialized);
   return session;
 }
 
 export function readSession(storage, now = new Date().toISOString()) {
   if (!storage) return null;
-  const raw = storage.getItem(SESSION_KEY);
-  if (!raw) return null;
+  const tabStorage = tabStorageFor(storage);
+  const sharedRaw = storage.getItem(SESSION_KEY);
+  if (!sharedRaw) {
+    tabStorage?.removeItem(TAB_SESSION_KEY);
+    return null;
+  }
+  const raw = tabStorage?.getItem(TAB_SESSION_KEY) ?? sharedRaw;
   try {
     const session = JSON.parse(raw);
     if (!isSessionValid(session, now)) {
-      storage.removeItem(SESSION_KEY);
+      if (tabStorage?.getItem(TAB_SESSION_KEY)) tabStorage.removeItem(TAB_SESSION_KEY);
+      if (raw === sharedRaw) storage.removeItem(SESSION_KEY);
       return null;
+    }
+    if (tabStorage && !tabStorage.getItem(TAB_SESSION_KEY)) {
+      tabStorage.setItem(TAB_SESSION_KEY, JSON.stringify(session));
     }
     return session;
   } catch {
-    storage.removeItem(SESSION_KEY);
+    tabStorage?.removeItem(TAB_SESSION_KEY);
+    if (raw === sharedRaw) storage.removeItem(SESSION_KEY);
     return null;
   }
 }
 
 export function clearSession(storage) {
   storage?.removeItem(SESSION_KEY);
+  tabStorageFor(storage)?.removeItem(TAB_SESSION_KEY);
 }

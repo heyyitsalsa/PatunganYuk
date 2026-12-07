@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer, badgeFor } from "../core/app-data.js";
+import { getDb, query, requireViewer, badgeFor, subscribeDb } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { avatarHtml, escapeHtml } from "../utils/dom.js";
@@ -119,10 +119,13 @@ function renderGroupMode() {
             : bill.status === "rejected"
               ? "Bukti ditolak"
               : "Belum bayar";
+        const pendingForViewer = memberBills.find((row) => row.status === "pending" && row.payerUserId === viewer.id && row.currentPaymentId);
         const badge = bill.status === "verified"
           ? '<span class="badge badge--paid">Sudah bayar</span>'
           : bill.status === "pending"
-            ? '<span class="badge badge--pending">Menunggu</span>'
+            ? (pendingForViewer
+                ? `<a class="badge badge--pending" href="verify.html?payment=${pendingForViewer.currentPaymentId}">Verifikasi</a>`
+                : '<span class="badge badge--pending">Menunggu</span>')
             : bill.status === "rejected"
               ? '<span class="badge badge--rejected">Ditolak</span>'
               : '<span class="badge badge--pending">Ingatkan</span>';
@@ -146,8 +149,12 @@ async function boot() {
   const groupId = query("groupId");
   const back = groupId ? `../groups/detail.html?id=${groupId}` : "index.html";
   mountTopbar({ title: "Status Pembayaran", backHref: back });
-  if (groupId) renderGroupMode();
-  else renderBillMode();
+  const renderCurrent = () => {
+    if (groupId) renderGroupMode();
+    else renderBillMode();
+  };
+  renderCurrent();
+  subscribeDb(db, renderCurrent);
 }
 
 boot();

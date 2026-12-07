@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer, formatRelative, badgeFor } from "../core/app-data.js";
+import { getDb, query, requireViewer, formatRelative, badgeFor, startRelativeTimeTicker, subscribeDb } from "../core/app-data.js";
 import {
   activeExpenses,
   groupCompletionChecklist,
@@ -134,7 +134,7 @@ function renderActivities() {
     const [icon, title] = activityText(activity);
     return `<div class="list-item">
       <span class="list-item__icon">${iconSvg(icon, { size: 18 })}</span>
-      <span class="list-item__body"><span class="list-item__title">${escapeHtml(title)}</span><span class="list-item__meta">${formatRelative(activity.createdAt)}</span></span>
+      <span class="list-item__body"><span class="list-item__title">${escapeHtml(title)}</span><span class="list-item__meta" data-relative-time="${escapeHtml(activity.createdAt)}">${formatRelative(activity.createdAt)}</span></span>
     </div>`;
   }).join("");
   hydrateIcons(host);
@@ -337,6 +337,17 @@ async function boot() {
   } else {
     completeButton.addEventListener("click", () => location.href = `complete.html?id=${groupId}`);
   }
+
+  startRelativeTimeTicker();
+  subscribeDb(db, () => {
+    const updated = groupDetail(db.data, groupId, viewer.id);
+    if (!updated) return;
+    renderHero(updated);
+    renderMembers(updated);
+    renderExpenses();
+    renderActivities();
+    hydrateIcons(document);
+  });
 }
 
 boot();

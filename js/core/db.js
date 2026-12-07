@@ -139,6 +139,8 @@ function isQuotaError(error) {
   );
 }
 
+const SYNC_CHANNEL = "pyuk.sync.v1";
+
 export class Database {
   constructor({ storage = globalThis.localStorage, seedProvider, now = nowIso } = {}) {
     if (!storage) throw new DatabaseError("Storage tidak tersedia", "NO_STORAGE");
@@ -146,6 +148,64 @@ export class Database {
     this.seedProvider = seedProvider;
     this.now = now;
     this.envelope = null;
+    this.lastRaw = null;
+    this.listeners = new Set();
+    this.channel = null;
+    this.senderId = Math.random().toString(36).slice(2);
+    this._setupSync();
+  }
+
+  _setupSync() {
+    try {
+      if (!globalThis.window || !globalThis.localStorage || this.storage !== globalThis.localStorage) return;
+      globalThis.window.addEventListener("storage", (event) => {
+        if (event.key === DB_KEY || event.key === null) {
+          this.reloadFromStorage();
+        }
+      });
+      if (typeof globalThis.BroadcastChannel === "function") {
+        this.channel = new globalThis.BroadcastChannel(SYNC_CHANNEL);
+        this.channel.addEventListener("message", (event) => {
+          if (event.data?.type === "db-updated" && event.data.senderId !== this.senderId) {
+            this.reloadFromStorage();
+          }
+        });
+      }
+    } catch {
+      // Ignore sync errors in restricted environments.
+    }
+  }
+
+  subscribe(listener) {
+    if (typeof listener !== "function") return () => {};
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  _notify(source = "local") {
+    for (const listener of this.listeners) {
+      try {
+        listener(this, source);
+      } catch {
+        // Keep other listeners running.
+      }
+    }
+  }
+
+  reloadFromStorage() {
+    const raw = this.storage.getItem(DB_KEY);
+    if (!raw || raw === this.lastRaw) return false;
+    try {
+      const parsed = JSON.parse(raw);
+      validateEnvelope(parsed);
+      const migrated = migrate(parsed);
+      this.envelope = migrated;
+      this.lastRaw = raw;
+      this._notify("external");
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   get data() {
@@ -181,6 +241,7 @@ export class Database {
     validateEnvelope(parsed);
     const migrated = migrate(parsed);
     this.envelope = migrated;
+    this.lastRaw = raw;
 
     if (migrated.schemaVersion !== parsed.schemaVersion) {
       this.storage.setItem(BACKUP_KEY, raw);
@@ -220,6 +281,13 @@ export class Database {
     const raw = JSON.stringify(this.envelope);
     try {
       this.storage.setItem(DB_KEY, raw);
+      this.lastRaw = raw;
+      this._notify("local");
+      this.channel?.postMessage({
+        type: "db-updated",
+        updatedAt: this.envelope.updatedAt,
+        senderId: this.senderId,
+      });
     } catch (error) {
       if (isQuotaError(error)) throw new StorageQuotaError({ bytes: raw.length });
       throw new DatabaseError("Gagal menyimpan data", "WRITE_FAILED", { cause: error.message });
@@ -291,6 +359,7 @@ export class Database {
     this.storage.removeItem(SESSION_KEY);
     this.storage.removeItem(PREFS_KEY);
     this.envelope = null;
+    this.lastRaw = null;
     return this.seed();
   }
 }

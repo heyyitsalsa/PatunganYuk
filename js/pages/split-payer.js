@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer } from "../core/app-data.js";
+import { getDb, query, requireViewer, subscribeDb } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
@@ -151,7 +151,8 @@ function save() {
         params: { title: expense.title, amount: expense.totals.total },
         createdAt: now,
       });
-      for (const member of data.members.filter((row) => row.groupId === expense.groupId && row.status === "active" && row.userId !== payerUserId)) {
+      for (const member of data.members.filter((row) => row.groupId === expense.groupId && row.status === "active" && row.userId !== viewer.id)) {
+        const isPayer = member.userId === payerUserId;
         data.notifications.push({
           id: createId("ntf"),
           userId: member.userId,
@@ -159,9 +160,11 @@ function save() {
           titleKey: "bill_created",
           bodyKey: "bill_created_body",
           params: {},
-          title: "Tagihan baru",
-          body: `${viewer.name} membagi ${expense.title}. Payer: ${payer?.name ?? "anggota"}.`,
-          link: { page: "payments/index", id: expense.groupId },
+          title: isPayer ? "Pengeluaran baru" : "Tagihan baru",
+          body: isPayer
+            ? `${viewer.name} menambahkan ${expense.title} dengan kamu sebagai penanggung dana.`
+            : `${viewer.name} membagi ${expense.title}. Payer: ${payer?.name ?? "anggota"}.`,
+          link: { page: isPayer ? "expenses/detail" : "payments/index", id: isPayer ? expense.id : expense.groupId },
           groupId: expense.groupId,
           entityId: expense.id,
           isRead: false,
@@ -178,6 +181,29 @@ function save() {
   }
 }
 
+function refreshPayerState() {
+  const loaded = loadDraft(db, expense.id);
+  if (!loaded) return;
+  expense = loaded.expense;
+  items = loaded.items;
+  draft = db.data.split_drafts.find((row) => row.expenseId === expense.id && row.userId === viewer.id)
+    ?? db.data.split_drafts.find((row) => row.expenseId === expense.id)
+    ?? {
+      method: expense.splitMethod === "custom" ? "custom" : "equal",
+      customMode: "manual",
+      selectedMemberIds: members.map((member) => member.memberId),
+      manualAmounts: expense.splitConfig?.manualAmounts ?? {},
+      itemSelections: [],
+    };
+  members = db.data.members
+    .filter((member) => member.groupId === expense.groupId && member.status === "active")
+    .map((member) => {
+      const user = db.data.users.find((row) => row.id === member.userId);
+      return { memberId: member.id, userId: member.userId, name: user?.name ?? "Anggota" };
+    });
+  render();
+}
+
 async function boot() {
   db = await getDb();
   viewer = requireViewer(db, location.pathname + location.search);
@@ -190,18 +216,27 @@ async function boot() {
   }
   expense = loaded.expense;
   items = loaded.items;
-  draft = db.data.split_drafts.find((row) => row.expenseId === expenseId && row.userId === viewer.id);
   members = db.data.members
     .filter((member) => member.groupId === expense.groupId && member.status === "active")
     .map((member) => {
       const user = db.data.users.find((row) => row.id === member.userId);
       return { memberId: member.id, userId: member.userId, name: user?.name ?? "Anggota" };
     });
+  draft = db.data.split_drafts.find((row) => row.expenseId === expenseId && row.userId === viewer.id)
+    ?? db.data.split_drafts.find((row) => row.expenseId === expenseId)
+    ?? {
+      method: expense.splitMethod === "custom" ? "custom" : "equal",
+      customMode: "manual",
+      selectedMemberIds: members.map((member) => member.memberId),
+      manualAmounts: expense.splitConfig?.manualAmounts ?? {},
+      itemSelections: [],
+    };
   payerUserId = expense.payerUserId ?? viewer.id;
   mountTopbar({ title: "Pilih Penanggung Dana", backHref: `setup.html?expenseId=${expense.id}` });
   hydrateIcons(document);
   render();
   document.getElementById("payer-save").addEventListener("click", save);
+  subscribeDb(db, refreshPayerState);
 }
 
 boot();

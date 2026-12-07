@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer } from "../core/app-data.js";
+import { getDb, query, requireViewer, subscribeDb } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { confirmDialog, openOverlay } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
@@ -191,6 +191,12 @@ async function boot() {
       body: `<div class="proof-viewer" style="margin:0">${proofHtml}</div>`,
       actions: [{ label: "Tutup", variant: "primary" }],
     });
+  });
+  subscribeDb(db, () => {
+    const latest = db.find("payments", payment.id);
+    if (latest && latest.status !== "pending") {
+      location.replace(`status.html?bill=${bill?.id ?? ""}&payment=${payment.id}`);
+    }
   });
 }
 

@@ -12,15 +12,33 @@ export function normalizeItems(items) {
     .filter((item) => item.name.length > 0);
 }
 
+function cleanAmount(value) {
+  if (value === undefined || value === null) return null;
+  return Math.max(0, Math.trunc(Number(value) || 0));
+}
+
+function cleanRate(value) {
+  if (value === undefined || value === null || value === "") return 0;
+  const num = Number(value);
+  if (!Number.isFinite(num) || num < 0) throw new RangeError("Persentase biaya tidak boleh negatif");
+  return num;
+}
+
 export function calculateDraft({ items, adjustments = {} }) {
   const normalized = normalizeItems(items);
   const totals = computeTotals(normalized, {
-    taxAmount: Math.max(0, Math.trunc(Number(adjustments.taxAmount) || 0)),
-    serviceAmount: Math.max(0, Math.trunc(Number(adjustments.serviceAmount) || 0)),
-    deliveryAmount: Math.max(0, Math.trunc(Number(adjustments.deliveryAmount) || 0)),
-    tipAmount: Math.max(0, Math.trunc(Number(adjustments.tipAmount) || 0)),
-    discountAmount: Math.max(0, Math.trunc(Number(adjustments.discountAmount) || 0)),
-    otherAmount: Math.max(0, Math.trunc(Number(adjustments.otherAmount) || 0)),
+    taxAmount: cleanAmount(adjustments.taxAmount),
+    taxRate: cleanRate(adjustments.taxRate),
+    serviceAmount: cleanAmount(adjustments.serviceAmount),
+    serviceRate: cleanRate(adjustments.serviceRate),
+    deliveryAmount: cleanAmount(adjustments.deliveryAmount),
+    deliveryRate: cleanRate(adjustments.deliveryRate),
+    tipAmount: cleanAmount(adjustments.tipAmount),
+    tipRate: cleanRate(adjustments.tipRate),
+    discountAmount: cleanAmount(adjustments.discountAmount),
+    discountRate: cleanRate(adjustments.discountRate),
+    otherAmount: cleanAmount(adjustments.otherAmount),
+    otherRate: cleanRate(adjustments.otherRate),
     otherLabel: String(adjustments.otherLabel ?? ""),
   });
   return { items: normalized, totals };
@@ -118,13 +136,16 @@ export function saveDraft(db, {
       source,
       receiptMediaId,
       adjustments: {
-        taxRate: 0,
+        taxRate: cleanRate(adjustments.taxRate),
         taxAmount: totals.tax,
-        serviceRate: 0,
+        serviceRate: cleanRate(adjustments.serviceRate),
         serviceAmount: totals.service,
         deliveryAmount: totals.delivery,
+        tipRate: cleanRate(adjustments.tipRate),
         tipAmount: totals.tip,
+        discountRate: cleanRate(adjustments.discountRate),
         discountAmount: totals.discount,
+        otherRate: cleanRate(adjustments.otherRate),
         otherAmount: totals.other,
         otherLabel: String(adjustments.otherLabel ?? ""),
       },

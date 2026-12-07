@@ -1,7 +1,6 @@
 import "../../js/app.js";
-import { Database } from "../core/db.js";
-import { loadSeed } from "../core/seed.js";
-import { getCurrentUser, signOut } from "../services/auth-service.js";
+import { getDb, formatRelative, startRelativeTimeTicker, subscribeDb, getViewer } from "../core/app-data.js";
+import { signOut } from "../services/auth-service.js";
 import {
   activeExpenses,
   dashboardSummary,
@@ -24,7 +23,7 @@ import { createId } from "../utils/id.js";
 import { formatDateID } from "../utils/date.js";
 import { getStoredLanguage, setLanguage } from "../core/i18n.js";
 
-const db = new Database({ storage: safeStorage(), seedProvider: loadSeed });
+let db = null;
 let viewer = null;
 
 function safeStorage() {
@@ -44,16 +43,7 @@ function greeting() {
 }
 
 function relativeTime(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const diff = date.getTime() - Date.now();
-  const minutes = Math.round(diff / 60000);
-  if (Math.abs(minutes) < 60) return new Intl.RelativeTimeFormat("id", { numeric: "auto" }).format(minutes, "minute");
-  const hours = Math.round(minutes / 60);
-  if (Math.abs(hours) < 24) return new Intl.RelativeTimeFormat("id", { numeric: "auto" }).format(hours, "hour");
-  const days = Math.round(hours / 24);
-  if (Math.abs(days) <= 7) return new Intl.RelativeTimeFormat("id", { numeric: "auto" }).format(days, "day");
-  return formatDateID(value);
+  return formatRelative(value, getStoredLanguage(safeStorage()) || "id");
 }
 
 function statusBadge(status) {
@@ -196,7 +186,7 @@ function renderActivities() {
           <span class="activity-item__icon">${iconSvg(copy.icon, { size: 20 })}</span>
           <span class="activity-item__body">
             <span class="activity-item__title">${escapeHtml(copy.title)}</span>
-            <span class="activity-item__meta">${escapeHtml(copy.meta)} · ${relativeTime(activity.createdAt)}</span>
+            <span class="activity-item__meta" data-relative-time="${escapeHtml(activity.createdAt)}" data-relative-prefix="${escapeHtml(copy.meta)} · ">${escapeHtml(copy.meta)} · ${relativeTime(activity.createdAt)}</span>
           </span>
           ${amount > 0 ? `<span class="activity-item__amount ${positive ? "is-positive" : "is-negative"}">${positive ? "+" : "−"}${formatIDR(amount)}</span>` : ""}
         </div>`;
@@ -558,20 +548,25 @@ function wireActions() {
 
 async function boot() {
   try {
-    await db.init();
+    db = await getDb();
   } catch (error) {
     showToast(error.message ?? "Data lokal tidak dapat dimuat.", { type: "danger", duration: 8000 });
     return;
   }
-  const current = getCurrentUser(db, { storage: safeStorage() });
+  const current = getViewer(db);
   if (!current) {
     const returnTo = encodeURIComponent(`${location.pathname}${location.search}`);
     location.replace(`../auth/sign-in.html?returnTo=${returnTo}`);
     return;
   }
-  viewer = current.user;
+  viewer = current;
   wireActions();
   renderAll();
+  startRelativeTimeTicker(getStoredLanguage(safeStorage()) || "id");
+  subscribeDb(db, () => {
+    viewer = getViewer(db) ?? viewer;
+    renderAll();
+  });
 }
 
 boot();

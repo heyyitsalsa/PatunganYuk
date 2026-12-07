@@ -45,15 +45,63 @@ export function go(path) {
 export function formatRelative(value, language = "id") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  const diff = date.getTime() - Date.now();
+  const diffMs = date.getTime() - Date.now();
+  const absMs = Math.abs(diffMs);
+  const sign = diffMs <= 0 ? -1 : 1;
+  if (absMs < 60_000) {
+    const seconds = Math.max(1, Math.floor(absMs / 1000));
+    return new Intl.RelativeTimeFormat(language, { numeric: "always" }).format(sign * seconds, "second");
+  }
   const formatter = new Intl.RelativeTimeFormat(language, { numeric: "auto" });
-  const minutes = Math.round(diff / 60000);
+  const minutes = sign * Math.floor(absMs / 60_000);
   if (Math.abs(minutes) < 60) return formatter.format(minutes, "minute");
-  const hours = Math.round(minutes / 60);
+  const hours = sign * Math.floor(absMs / 3_600_000);
   if (Math.abs(hours) < 24) return formatter.format(hours, "hour");
-  const days = Math.round(hours / 24);
+  const days = sign * Math.floor(absMs / 86_400_000);
   if (Math.abs(days) <= 7) return formatter.format(days, "day");
   return new Intl.DateTimeFormat(language, { day: "numeric", month: "short", year: "numeric" }).format(date);
+}
+
+let relativeTickerStarted = false;
+
+export function updateRelativeTimes(root = document, language = "id") {
+  root.querySelectorAll("[data-relative-time]").forEach((node) => {
+    const value = node.dataset.relativeTime;
+    if (!value) return;
+    const prefix = node.dataset.relativePrefix ?? "";
+    const text = formatRelative(value, language);
+    node.textContent = prefix ? `${prefix}${text}` : text;
+  });
+}
+
+export function startRelativeTimeTicker(language = "id") {
+  if (relativeTickerStarted || typeof window === "undefined") return;
+  relativeTickerStarted = true;
+  window.setInterval(() => {
+    if (!document.hidden) updateRelativeTimes(document, language);
+  }, 1000);
+}
+
+export function subscribeDb(db, onChange) {
+  if (!db || typeof onChange !== "function") return () => {};
+  const unsub = db.subscribe((_instance, source) => {
+    if (source === "external") onChange(db);
+  });
+  const syncNow = () => {
+    db.reloadFromStorage();
+  };
+  const onVisible = () => {
+    if (!document.hidden) syncNow();
+  };
+  window.addEventListener("focus", syncNow);
+  window.addEventListener("pageshow", syncNow);
+  document.addEventListener("visibilitychange", onVisible);
+  return () => {
+    unsub();
+    window.removeEventListener("focus", syncNow);
+    window.removeEventListener("pageshow", syncNow);
+    document.removeEventListener("visibilitychange", onVisible);
+  };
 }
 
 export function badgeFor(status) {

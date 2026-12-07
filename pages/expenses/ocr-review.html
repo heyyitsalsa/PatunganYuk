@@ -58,11 +58,51 @@
 
         <div class="fee-card" style="margin-top:18px">
           <p class="fee-card__title">Biaya tambahan</p>
-          <div class="fee-row"><label for="fee-tax">Pajak</label><input inputmode="numeric" id="fee-tax" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-service">Ongkir / layanan</label><input inputmode="numeric" id="fee-service" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-discount">Diskon</label><input inputmode="numeric" id="fee-discount" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-tip">Tip</label><input inputmode="numeric" id="fee-tip" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-other">Biaya lainnya</label><input inputmode="numeric" id="fee-other" placeholder="Rp 0"></div>
+          <div class="fee-row" data-fee="tax">
+            <label for="fee-tax">Pajak</label>
+            <div class="fee-mode" role="group" aria-label="Satuan Pajak">
+              <button type="button" class="fee-mode__btn is-active" data-fee-mode="rp" aria-pressed="true">Rp</button>
+              <button type="button" class="fee-mode__btn" data-fee-mode="percent" aria-pressed="false">%</button>
+            </div>
+            <input inputmode="numeric" id="fee-tax" placeholder="Rp 0">
+            <span class="fee-row__preview" data-fee-preview="tax" hidden></span>
+          </div>
+          <div class="fee-row" data-fee="service">
+            <label for="fee-service">Ongkir / layanan</label>
+            <div class="fee-mode" role="group" aria-label="Satuan Ongkir atau layanan">
+              <button type="button" class="fee-mode__btn is-active" data-fee-mode="rp" aria-pressed="true">Rp</button>
+              <button type="button" class="fee-mode__btn" data-fee-mode="percent" aria-pressed="false">%</button>
+            </div>
+            <input inputmode="numeric" id="fee-service" placeholder="Rp 0">
+            <span class="fee-row__preview" data-fee-preview="service" hidden></span>
+          </div>
+          <div class="fee-row" data-fee="discount">
+            <label for="fee-discount">Diskon</label>
+            <div class="fee-mode" role="group" aria-label="Satuan Diskon">
+              <button type="button" class="fee-mode__btn is-active" data-fee-mode="rp" aria-pressed="true">Rp</button>
+              <button type="button" class="fee-mode__btn" data-fee-mode="percent" aria-pressed="false">%</button>
+            </div>
+            <input inputmode="numeric" id="fee-discount" placeholder="Rp 0">
+            <span class="fee-row__preview" data-fee-preview="discount" hidden></span>
+          </div>
+          <div class="fee-row" data-fee="tip">
+            <label for="fee-tip">Tip</label>
+            <div class="fee-mode" role="group" aria-label="Satuan Tip">
+              <button type="button" class="fee-mode__btn is-active" data-fee-mode="rp" aria-pressed="true">Rp</button>
+              <button type="button" class="fee-mode__btn" data-fee-mode="percent" aria-pressed="false">%</button>
+            </div>
+            <input inputmode="numeric" id="fee-tip" placeholder="Rp 0">
+            <span class="fee-row__preview" data-fee-preview="tip" hidden></span>
+          </div>
+          <div class="fee-row" data-fee="other">
+            <label for="fee-other">Biaya lainnya</label>
+            <div class="fee-mode" role="group" aria-label="Satuan Biaya lainnya">
+              <button type="button" class="fee-mode__btn is-active" data-fee-mode="rp" aria-pressed="true">Rp</button>
+              <button type="button" class="fee-mode__btn" data-fee-mode="percent" aria-pressed="false">%</button>
+            </div>
+            <input inputmode="numeric" id="fee-other" placeholder="Rp 0">
+            <span class="fee-row__preview" data-fee-preview="other" hidden></span>
+          </div>
         </div>
 
         <div class="total-bar" aria-live="polite">

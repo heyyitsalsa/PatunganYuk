@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer, badgeFor } from "../core/app-data.js";
+import { getDb, query, requireViewer, badgeFor, subscribeDb } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
@@ -67,7 +67,7 @@ function renderAllocations() {
     const user = db.data.users.find((row) => row.id === member?.userId);
     return `<div class="split-member-row">
       ${avatarHtml(user?.name ?? "?", { size: "md" })}
-      <span class="split-member-row__body"><span class="split-member-row__name">${escapeHtml(user?.name ?? "Anggota")}${user?.id === viewer.id ? " (Kamu)" : ""}</span><span class="split-member-row__meta">${bill.isPayerAllocation ? "Penanggung dana" : "Bagian tagihan"}</span><span style="display:inline-flex;margin-top:4px">${badgeFor(bill.status)}</span></span>
+      <span class="split-member-row__body"><span class="split-member-row__name">${escapeHtml(user?.name ?? "Anggota")}${user?.id === viewer.id ? " (Kamu)" : ""}</span><span class="split-member-row__meta">${bill.isPayerAllocation ? "Penanggung dana" : "Bagian tagihan"}</span><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px">${badgeFor(bill.status)}${bill.status === "pending" && bill.payerUserId === viewer.id && bill.currentPaymentId ? `<a class="btn btn--primary btn--sm" href="../payments/verify.html?payment=${bill.currentPaymentId}" style="min-height:28px;padding:0 10px;font-size:11px;border-radius:999px">Verifikasi</a>` : ""}</span></span>
       <span class="split-member-row__amount">${formatIDR(bill.amount)}</span>
     </div>`;
   }).join("");
@@ -77,26 +77,47 @@ function setupAction() {
   const button = document.getElementById("expense-action");
   if (expense.splitStatus !== "final") {
     button.textContent = "Atur Pembagian";
-    button.addEventListener("click", () => location.href = `../split-bill/setup.html?expenseId=${expense.id}`);
+    button.onclick = () => { location.href = `../split-bill/setup.html?expenseId=${expense.id}`; };
     return;
   }
   if (viewerBill && viewerBill.payableAmount > 0) {
     if (viewerBill.status === "pending") {
       button.textContent = "Lihat Status Pembayaran";
-      button.addEventListener("click", () => location.href = `../payments/status.html?bill=${viewerBill.id}`);
+      button.onclick = () => { location.href = `../payments/status.html?bill=${viewerBill.id}`; };
+    } else if (viewerBill.status === "verified") {
+      button.textContent = "Lihat Status Pembayaran";
+      button.onclick = () => { location.href = `../payments/status.html?bill=${viewerBill.id}`; };
     } else {
       button.textContent = viewerBill.status === "rejected" ? "Unggah Ulang Bukti" : "Transfer Sekarang";
-      button.addEventListener("click", () => location.href = `../payments/transfer.html?bill=${viewerBill.id}`);
+      button.onclick = () => { location.href = `../payments/transfer.html?bill=${viewerBill.id}`; };
     }
     return;
   }
   if (group.status === "completed") {
     button.textContent = "Kembali ke Grup";
-    button.addEventListener("click", () => location.href = `../groups/detail.html?id=${group.id}`);
+    button.onclick = () => { location.href = `../groups/detail.html?id=${group.id}`; };
     return;
   }
   button.textContent = "Kembali ke Grup";
-  button.addEventListener("click", () => location.href = `../groups/detail.html?id=${group.id}`);
+  button.onclick = () => { location.href = `../groups/detail.html?id=${group.id}`; };
+}
+
+function refreshExpense() {
+  const latest = db.find("expenses", expense.id);
+  if (!latest) return;
+  expense = latest;
+  group = db.data.groups.find((row) => row.id === expense.groupId);
+  items = db.data.expense_items.filter((item) => item.expenseId === expense.id).sort((a, b) => a.position - b.position);
+  allocations = db.data.expense_allocations.filter((bill) => bill.expenseId === expense.id);
+  viewerBill = allocations.find((bill) => {
+    const member = db.data.members.find((row) => row.id === bill.memberId);
+    return member?.userId === viewer.id && bill.payableAmount > 0;
+  });
+  renderHero();
+  renderItems();
+  renderAllocations();
+  setupAction();
+  hydrateIcons(document);
 }
 
 async function boot() {
@@ -123,6 +144,7 @@ async function boot() {
   renderAllocations();
   setupAction();
   hydrateIcons(document);
+  subscribeDb(db, refreshExpense);
 
   document.getElementById("edit-expense").addEventListener("click", () => {
     if (expense.splitStatus === "draft") {

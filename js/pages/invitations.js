@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, requireViewer, formatRelative } from "../core/app-data.js";
+import { getDb, requireViewer, formatRelative, startRelativeTimeTicker, subscribeDb } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { confirmDialog } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
@@ -35,7 +35,7 @@ function render() {
         ${avatarHtml(inviter?.name ?? "?", { size: "lg" })}
         <div class="invitation-card__body">
           <p class="invitation-card__title">${escapeHtml(group?.name ?? "Grup")}</p>
-          <p class="invitation-card__meta">Diundang ${escapeHtml(inviter?.name ?? "seseorang")} · ${formatRelative(invite.createdAt)}</p>
+          <p class="invitation-card__meta">Diundang ${escapeHtml(inviter?.name ?? "seseorang")} · <span data-relative-time="${escapeHtml(invite.createdAt)}">${formatRelative(invite.createdAt)}</span></p>
           <p class="invitation-card__meta">${escapeHtml(invite.note || "Yuk gabung ke grup patungan ini.")}</p>
         </div>
       </div>
@@ -133,6 +133,8 @@ async function boot() {
   if (!viewer) return;
   mountTopbar({ title: "Undangan Grup", backHref: "index.html" });
   render();
+  startRelativeTimeTicker();
+  subscribeDb(db, render);
 }
 
 boot();

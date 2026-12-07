@@ -8,11 +8,13 @@ import { formatIDR, parseIDR } from "../utils/money.js";
 import { enhanceDateInputs } from "../utils/date-field.js";
 import { calculateDraft, loadDraft, saveDraft } from "../services/expense-draft.js";
 import { getMediaUrl } from "../core/media.js";
+import { createFeeEditor } from "../components/fee-editor.js";
 
 let db;
 let viewer;
 let draft;
 let items = [];
+let feeEditor;
 
 function readItems() {
   return [...document.querySelectorAll("[data-item-index]")].map((row) => ({
@@ -36,23 +38,18 @@ function renderItems() {
   hydrateIcons(host);
 }
 
-function fee(name) {
-  return parseIDR(document.getElementById(`fee-${name}`).value);
+function currentSubtotal() {
+  return readItems().reduce((total, item) => total + (Number(item.qty) || 1) * (Number(item.unitPrice) || 0), 0);
 }
 
 function recalc() {
   try {
     const result = calculateDraft({
       items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      adjustments: feeEditor.readAdjustments(),
     });
     document.getElementById("draft-total").textContent = formatIDR(result.totals.total);
+    feeEditor.updatePreviews(result.totals);
     document.querySelector("[data-form-error]").classList.remove("is-visible");
     document.querySelectorAll(".item-row").forEach((row) => {
       const qty = Number(row.querySelector('[data-field="qty"]').value) || 1;
@@ -88,13 +85,7 @@ async function submit() {
       source: "ocr",
       receiptMediaId: draft.expense.receiptMediaId,
       items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      adjustments: feeEditor.readAdjustments(),
       note: "Hasil simulasi OCR",
     });
     location.href = draft.expense.groupId
@@ -129,17 +120,15 @@ async function boot() {
     : "Pilih Grup Tujuan";
   hydrateIcons(document);
 
+  feeEditor = createFeeEditor({ getSubtotal: currentSubtotal, onChange: recalc });
+
   document.getElementById("expense-title").value = draft.expense.title;
   document.getElementById("expense-date").value = draft.expense.date;
-  document.getElementById("fee-tax").value = draft.expense.adjustments.taxAmount || "";
-  document.getElementById("fee-service").value = draft.expense.adjustments.serviceAmount || "";
-  document.getElementById("fee-discount").value = draft.expense.adjustments.discountAmount || "";
-  document.getElementById("fee-tip").value = draft.expense.adjustments.tipAmount || "";
-  document.getElementById("fee-other").value = draft.expense.adjustments.otherAmount || "";
   items = draft.items.map((item) => ({ name: item.name, qty: item.qty, unitPrice: item.unitPrice }));
   if (!items.length) items = [{ name: "", qty: 1, unitPrice: 0 }];
   enhanceDateInputs();
   renderItems();
+  feeEditor.load(draft.expense.adjustments);
   recalc();
 
   const previewWrap = document.getElementById("receipt-preview-wrap");
@@ -182,7 +171,6 @@ async function boot() {
     renderItems();
     recalc();
   });
-  document.querySelectorAll(".fee-row input").forEach((input) => input.addEventListener("input", recalc));
   document.getElementById("draft-submit").addEventListener("click", submit);
 }
 

@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer } from "../core/app-data.js";
+import { getDb, query, requireViewer, subscribeDb } from "../core/app-data.js";
 import { userGroups, activeExpenses } from "../services/selectors.js";
 import { mountBottomNav, mountTopbar } from "../components/shell.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
@@ -95,6 +95,10 @@ async function boot() {
   renderCounts();
   wire();
   render();
+  subscribeDb(db, () => {
+    renderCounts();
+    render();
+  });
 }
 
 boot();

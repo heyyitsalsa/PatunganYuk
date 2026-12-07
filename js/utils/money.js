@@ -128,10 +128,10 @@ export function computeTotals(items, adjustments = {}) {
   const subtotal = items.reduce((total, item) => total + item.qty * item.unitPrice, 0);
   const tax = resolveAmount(adjustments.taxAmount, adjustments.taxRate, subtotal, "taxAmount");
   const service = resolveAmount(adjustments.serviceAmount, adjustments.serviceRate, subtotal, "serviceAmount");
-  const delivery = resolveAmount(adjustments.deliveryAmount, 0, subtotal, "deliveryAmount");
-  const tip = resolveAmount(adjustments.tipAmount, 0, subtotal, "tipAmount");
-  const other = resolveAmount(adjustments.otherAmount, 0, subtotal, "otherAmount");
-  const discount = resolveAmount(adjustments.discountAmount, 0, subtotal, "discountAmount");
+  const delivery = resolveAmount(adjustments.deliveryAmount, adjustments.deliveryRate ?? 0, subtotal, "deliveryAmount");
+  const tip = resolveAmount(adjustments.tipAmount, adjustments.tipRate ?? 0, subtotal, "tipAmount");
+  const other = resolveAmount(adjustments.otherAmount, adjustments.otherRate ?? 0, subtotal, "otherAmount");
+  const discount = resolveAmount(adjustments.discountAmount, adjustments.discountRate ?? 0, subtotal, "discountAmount");
 
   const beforeDiscount = subtotal + tax + service + delivery + tip + other;
   if (discount > beforeDiscount) {

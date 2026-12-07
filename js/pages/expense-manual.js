@@ -7,12 +7,14 @@ import { formatIDR, parseIDR } from "../utils/money.js";
 import { todayIso } from "../utils/date.js";
 import { enhanceDateInputs } from "../utils/date-field.js";
 import { calculateDraft, loadDraft, saveDraft } from "../services/expense-draft.js";
+import { createFeeEditor } from "../components/fee-editor.js";
 
 let db;
 let viewer;
 let groupId;
 let expenseId = query("id");
 let items = [{ name: "", qty: 1, unitPrice: 0 }];
+let feeEditor;
 
 function readItems() {
   return [...document.querySelectorAll("[data-item-index]")].map((row, index) => ({
@@ -37,8 +39,8 @@ function renderItems() {
   hydrateIcons(host);
 }
 
-function fee(name) {
-  return parseIDR(document.getElementById(`fee-${name}`).value);
+function currentSubtotal() {
+  return readItems().reduce((total, item) => total + (Number(item.qty) || 1) * (Number(item.unitPrice) || 0), 0);
 }
 
 function recalc() {
@@ -47,15 +49,10 @@ function recalc() {
   try {
     const result = calculateDraft({
       items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      adjustments: feeEditor.readAdjustments(),
     });
     totalHost.textContent = formatIDR(result.totals.total);
+    feeEditor.updatePreviews(result.totals);
     error.classList.remove("is-visible");
     document.querySelectorAll("[data-subtotal]").forEach((node, index) => {
       const item = readItems()[index];
@@ -95,13 +92,7 @@ async function submit() {
       date,
       source: "manual",
       items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      adjustments: feeEditor.readAdjustments(),
     });
     location.href = groupId
       ? `../split-bill/setup.html?expenseId=${result.expenseId}`
@@ -132,24 +123,23 @@ async function boot() {
   document.getElementById("expense-date").value = todayIso();
   hydrateIcons(document);
 
+  feeEditor = createFeeEditor({ getSubtotal: currentSubtotal, onChange: recalc });
+
   if (expenseId) {
     const draft = loadDraft(db, expenseId);
     if (draft) {
       document.getElementById("expense-title").value = draft.expense.title;
       document.getElementById("expense-date").value = draft.expense.date;
-      document.getElementById("fee-tax").value = draft.expense.adjustments.taxAmount || "";
-      document.getElementById("fee-service").value = draft.expense.adjustments.serviceAmount || "";
-      document.getElementById("fee-discount").value = draft.expense.adjustments.discountAmount || "";
-      document.getElementById("fee-tip").value = draft.expense.adjustments.tipAmount || "";
-      document.getElementById("fee-other").value = draft.expense.adjustments.otherAmount || "";
       if (draft.items.length) {
         items = draft.items.map((item) => ({ name: item.name, qty: item.qty, unitPrice: item.unitPrice }));
       }
+      renderItems();
+      feeEditor.load(draft.expense.adjustments);
     }
   }
 
   enhanceDateInputs();
-  renderItems();
+  if (!document.querySelector("[data-item-index]")) renderItems();
   recalc();
 
   document.getElementById("add-item").addEventListener("click", () => {
@@ -173,7 +163,6 @@ async function boot() {
     recalc();
   });
 
-  document.querySelectorAll(".fee-row input").forEach((input) => input.addEventListener("input", recalc));
   document.getElementById("draft-submit").addEventListener("click", submit);
 }
 

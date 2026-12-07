@@ -1,5 +1,5 @@
 /* PatunganYuk service worker — static shell + offline fallback. */
-const VERSION = "v0.4.0";
+const VERSION = "v0.4.1";
 const STATIC_CACHE = `pyuk-static-${VERSION}`;
 const DATA_CACHE = `pyuk-data-${VERSION}`;
 
@@ -66,6 +66,7 @@ const PRECACHE = [
   "./js/components/sheet.js",
   "./js/components/accordion.js",
   "./js/components/shell.js",
+  "./js/components/fee-editor.js",
   "./js/core/i18n.js",
   "./js/core/db.js",
   "./js/core/seed.js",

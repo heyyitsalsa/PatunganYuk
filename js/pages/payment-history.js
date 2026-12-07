@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, requireViewer, badgeFor } from "../core/app-data.js";
+import { getDb, requireViewer, badgeFor, subscribeDb } from "../core/app-data.js";
 import { mountBottomNav, mountTopbar } from "../components/shell.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { escapeHtml } from "../utils/dom.js";
@@ -90,21 +90,28 @@ function render() {
   });
 }
 
+function refreshHistory() {
+  const memberGroupIds = new Set(db.data.members.filter((member) => member.userId === viewer.id && member.status === "active").map((member) => member.groupId));
+  groups = db.data.groups.filter((group) => memberGroupIds.has(group.id));
+  expenses = db.data.expenses.filter((expense) => memberGroupIds.has(expense.groupId) && !expense.deletedAt && expense.splitStatus === "final");
+  renderOptions();
+  document.getElementById("filter-group").value = filterGroup;
+  document.getElementById("filter-month").value = filterMonth;
+  renderSummary();
+  render();
+}
+
 async function boot() {
   db = await getDb();
   viewer = requireViewer(db, location.pathname + location.search);
   if (!viewer) return;
   mountTopbar({ title: "Riwayat", back: false });
   mountBottomNav({ active: "history", base: ".." });
-  const memberGroupIds = new Set(db.data.members.filter((member) => member.userId === viewer.id && member.status === "active").map((member) => member.groupId));
-  groups = db.data.groups.filter((group) => memberGroupIds.has(group.id));
-  expenses = db.data.expenses.filter((expense) => memberGroupIds.has(expense.groupId) && !expense.deletedAt && expense.splitStatus === "final");
-  renderOptions();
-  renderSummary();
-  render();
+  refreshHistory();
   document.getElementById("filter-group").addEventListener("change", (event) => { filterGroup = event.target.value; render(); });
   document.getElementById("filter-month").addEventListener("change", (event) => { filterMonth = event.target.value; render(); });
   document.getElementById("filter-status").addEventListener("change", (event) => { filterStatus = event.target.value; render(); });
+  subscribeDb(db, refreshHistory);
 }
 
 boot();

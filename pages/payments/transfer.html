@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,6 +17,7 @@
   <link rel="stylesheet" href="../../css/responsive.css">
   <link rel="stylesheet" href="../../css/pages/payments.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
   <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
@@ -46,19 +48,25 @@
       <div class="nominal-card">
         <p class="nominal-card__label">Nominal transfer</p>
         <p class="nominal-card__amount money" id="nominal">Rp0</p>
-        <button class="nominal-copy" type="button" id="copy-nominal"><span data-icon="copy" data-icon-size="16"></span> Salin Nominal</button>
+        <button class="nominal-copy" type="button" id="copy-nominal"><span data-icon="copy" data-icon-size="16"></span>
+          Salin Nominal</button>
       </div>
 
       <div class="callout" style="margin-top:14px">
         <span data-icon="info" data-icon-size="18"></span>
-        <span><strong>Transfer dilakukan di luar aplikasi.</strong><br>Gunakan aplikasi bank/e-wallet milikmu. PatunganYuk hanya mencatat dan memverifikasi bukti, bukan memproses pembayaran.</span>
+        <span><strong>Transfer dilakukan di luar aplikasi.</strong><br>Gunakan aplikasi bank/e-wallet milikmu.
+          PatunganYuk hanya mencatat dan memverifikasi bukti, bukan memproses pembayaran.</span>
       </div>
 
-      <a class="btn btn--primary btn--block" id="already-transfer" href="#" style="margin-top:16px">Saya Sudah Transfer</a>
-      <a class="btn btn--secondary btn--block" href="index.html" style="margin-top:8px">Kembali ke Daftar Tagihan</a>
+      <div class="stack" style="margin-top:16px">
+        <a class="btn btn--primary btn--block" id="already-transfer" href="#">Saya Sudah
+          Transfer</a>
+        <a class="btn btn--secondary btn--block" href="index.html">Kembali ke Daftar Tagihan</a>
+      </div>
     </main>
   </div>
 
   <script type="module" src="../../js/pages/payment-transfer.js"></script>
 </body>
+
 </html>

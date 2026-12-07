@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer, badgeFor } from "../core/app-data.js";
+import { getDb, query, requireViewer, badgeFor, subscribeDb } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
@@ -11,6 +11,7 @@ const CATEGORY_ICON = { food: "utensils", shopping: "shopping-bag", transport: "
 
 let db;
 let viewer;
+let groupId = null;
 let bills = [];
 let filter = "all";
 
@@ -86,25 +87,75 @@ function render() {
   });
 }
 
+function renderVerifications() {
+  const pending = db.data.payments
+    .filter((payment) => payment.toUserId === viewer.id && payment.status === "pending" && (!groupId || payment.groupId === groupId))
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  let section = document.getElementById("verify-section");
+  if (!pending.length) {
+    section?.remove();
+    return;
+  }
+  if (!section) {
+    section = document.createElement("section");
+    section.id = "verify-section";
+    section.className = "section";
+    section.style.marginTop = "20px";
+    document.getElementById("main").appendChild(section);
+  }
+  section.innerHTML = `
+    <div class="section-head">
+      <div><h2>Perlu verifikasi</h2><p class="section-head__meta">${pending.length} bukti transfer menunggu persetujuanmu.</p></div>
+    </div>
+    ${pending.map((payment) => {
+      const expense = db.find("expenses", payment.expenseId);
+      const group = db.find("groups", payment.groupId);
+      const debtor = db.data.users.find((user) => user.id === payment.fromUserId);
+      return `<article class="bill-card">
+        <div class="bill-card__head">
+          <span class="bill-card__icon" data-category="${escapeHtml(expense?.category ?? "other")}">${iconSvg(CATEGORY_ICON[expense?.category] ?? "receipt", { size: 20 })}</span>
+          <span class="bill-card__body">
+            <span class="bill-card__title">${escapeHtml(expense?.title ?? "Pengeluaran")}</span>
+            <span class="bill-card__meta">${escapeHtml(debtor?.name ?? "Anggota")} · ${escapeHtml(group?.name ?? "Grup")}</span>
+          </span>
+          <span class="badge badge--pending">Menunggu Verifikasi</span>
+        </div>
+        <div class="bill-card__amount-row">
+          <span><span class="bill-card__label">Nominal transfer</span><br><strong class="bill-card__amount">${formatIDR(payment.amount)}</strong></span>
+        </div>
+        <div class="bill-card__actions">
+          <a class="btn btn--primary btn--block" href="verify.html?payment=${payment.id}">Verifikasi Pembayaran</a>
+        </div>
+      </article>`;
+    }).join("")}`;
+  hydrateIcons(section);
+}
+
+function refresh() {
+  bills = userBills(db.data, viewer.id, { includeSettled: true })
+    .filter((row) => !groupId || row.bill.groupId === groupId);
+  renderSummary();
+  render();
+  renderVerifications();
+}
+
 async function boot() {
   db = await getDb();
   viewer = requireViewer(db, location.pathname + location.search);
   if (!viewer) return;
-  const groupId = query("groupId");
+  groupId = query("groupId");
   const back = groupId ? `../groups/detail.html?id=${groupId}` : "../home/index.html";
   mountTopbar({ title: "Daftar Tagihan", backHref: back });
   hydrateIcons(document);
 
-  bills = userBills(db.data, viewer.id, { includeSettled: true })
-    .filter((row) => !groupId || row.bill.groupId === groupId);
-  renderSummary();
   document.querySelectorAll("[data-filter]").forEach((tab) => {
     tab.addEventListener("click", () => {
       filter = tab.dataset.filter;
       render();
     });
   });
-  render();
+  refresh();
+  subscribeDb(db, refresh);
 }
 
 boot();

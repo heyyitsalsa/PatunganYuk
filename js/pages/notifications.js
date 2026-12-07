@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, requireViewer, formatRelative } from "../core/app-data.js";
+import { getDb, requireViewer, formatRelative, startRelativeTimeTicker, subscribeDb } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
@@ -42,7 +42,7 @@ function card(notification) {
     <span class="notif-card__body">
       <span class="notif-card__title">${escapeHtml(notification.title)}</span>
       <span class="notif-card__text">${escapeHtml(notification.body)}</span>
-      <span class="notif-card__time">${formatRelative(notification.createdAt)}</span>
+      <span class="notif-card__time" data-relative-time="${escapeHtml(notification.createdAt)}">${formatRelative(notification.createdAt)}</span>
     </span>
     ${notification.isRead ? "" : '<span class="notif-card__dot" aria-hidden="true"></span>'}
   </button>`;
@@ -91,6 +91,8 @@ async function boot() {
       : "",
   });
   render();
+  startRelativeTimeTicker();
+  subscribeDb(db, render);
   document.getElementById("mark-all")?.addEventListener("click", () => {
     db.transaction((data) => {
       data.notifications.filter((notification) => notification.userId === viewer.id).forEach((notification) => { notification.isRead = true; });
