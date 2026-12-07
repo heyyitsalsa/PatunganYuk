@@ -102,12 +102,12 @@
 }
 
 /* Figma topbar uses a plain chevron with no surface/shadow behind it. */
-.topbar > .btn--icon {
+.topbar>.btn--icon {
   background: transparent;
   box-shadow: none;
 }
 
-.topbar > .btn--icon:hover {
+.topbar>.btn--icon:hover {
   background: var(--color-surface-muted);
 }
 
@@ -358,6 +358,8 @@
 .input-wrap .icon {
   position: absolute;
   left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 20px;
   height: 20px;
   color: var(--color-ink-700);
@@ -402,6 +404,8 @@
 .input-action {
   position: absolute;
   right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
   width: 36px;
@@ -470,18 +474,18 @@ select.input {
     transform var(--duration-fast);
 }
 
-.check input:checked + .check__box {
+.check input:checked+.check__box {
   background: var(--color-primary-500);
   border-color: var(--color-primary-500);
   color: #fff;
 }
 
-.check input:focus-visible + .check__box {
+.check input:focus-visible+.check__box {
   outline: 2px solid var(--color-purple-500);
   outline-offset: 2px;
 }
 
-.check input:disabled + .check__box {
+.check input:disabled+.check__box {
   opacity: 0.5;
 }
 
@@ -493,7 +497,7 @@ select.input {
   transition: opacity var(--duration-fast), transform var(--duration-fast) var(--ease-emphasized);
 }
 
-.check input:checked + .check__box svg {
+.check input:checked+.check__box svg {
   opacity: 1;
   transform: scale(1);
 }
@@ -541,15 +545,15 @@ select.input {
   transition: transform var(--duration-base) var(--ease-standard);
 }
 
-.switch input:checked + .switch__track {
+.switch input:checked+.switch__track {
   background: var(--color-primary-500);
 }
 
-.switch input:checked + .switch__track::after {
+.switch input:checked+.switch__track::after {
   transform: translateX(18px);
 }
 
-.switch input:focus-visible + .switch__track {
+.switch input:focus-visible+.switch__track {
   outline: 2px solid var(--color-purple-500);
   outline-offset: 2px;
 }
@@ -655,7 +659,7 @@ select.input {
   text-align: center;
 }
 
-.stat + .stat {
+.stat+.stat {
   border-left: 1px solid var(--color-border);
 }
 
@@ -760,11 +764,11 @@ select.input {
   background: transparent;
 }
 
-.check-chip input:checked + .check-chip__dot {
+.check-chip input:checked+.check-chip__dot {
   background: var(--color-purple-500);
 }
 
-.check-chip input:checked + .check-chip__dot::after {
+.check-chip input:checked+.check-chip__dot::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -964,7 +968,7 @@ select.input {
   background: var(--color-surface);
 }
 
-.detail-card + .detail-card {
+.detail-card+.detail-card {
   margin-top: 10px;
 }
 
@@ -1195,7 +1199,7 @@ select.input {
   grid-template-rows: 1fr;
 }
 
-.accordion__panel > div {
+.accordion__panel>div {
   overflow: hidden;
   min-height: 0;
 }
@@ -1333,6 +1337,7 @@ select.input {
     opacity: 0;
     transform: translateY(8px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -1343,6 +1348,7 @@ select.input {
   from {
     transform: translateY(100%);
   }
+
   to {
     transform: none;
   }
@@ -1419,6 +1425,7 @@ select.input {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -1515,6 +1522,7 @@ select.input {
   0% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0 50%;
   }
