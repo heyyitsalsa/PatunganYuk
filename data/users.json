@@ -131,4 +131,26 @@
     "createdAt": "2026-10-02T09:05:00.000Z",
     "updatedAt": "2026-11-20T09:05:00.000Z"
   }
+    {
+    "id": "usr_fajar",
+    "name": "Fajar Putra",
+    "email": "fajarph@demo.patunganyuk.id",
+    "phone": "+6285178240954",
+    "password": "demo123",
+    "avatarMediaId": null,
+    "avatarColor": "#C62828",
+    "birthDate": "1999-01-09",
+    "settings": {
+      "language": "id",
+      "notifications": {
+        "invitations": true,
+        "expenses": true,
+        "payments": true,
+        "reminders": true
+      },
+      "currency": "IDR"
+    },
+    "createdAt": "2026-10-02T09:05:00.000Z",
+    "updatedAt": "2026-11-20T09:05:00.000Z"
+  }
 ]
