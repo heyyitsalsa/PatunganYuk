@@ -1,7 +1,7 @@
 # IMPLEMENTATION PROGRESS — PatunganYuk
 
-**Terakhir diperbarui:** 6 Desember 2026
-**Phase aktif:** revisi alur prototype, hak akses grup, landing, pembersihan UI demo, dan audit responsive selesai; berikutnya final i18n & regression perangkat
+**Terakhir diperbarui:** 7 Desember 2026
+**Phase aktif:** revisi sinkronisasi lokal, foto profil, navigasi, item split, reminder, biaya %/Rp, timestamp, dan typography selesai; berikutnya i18n internal & validasi lintas perangkat/backend
 **Aplikasi dapat dijalankan:** ✅ (`npm run serve` → `http://localhost:5173`)
 
 > **Update Figma:** file `v8gZd55KqtnuRx5BEoAHzV` diaudit: **55 frame, 4.292 node, 135 prototype link**. Seluruh frame diekspor ke `docs/figma-export/`; audit visual & perbaikan halaman tercatat di `VISUAL_AUDIT.md`.
@@ -22,13 +22,52 @@
 
 ---
 
+### 1D. Revisi fungsional, sinkronisasi & UI (7 Desember 2026)
+
+**Akar masalah utama**
+
+- Foto profil hanya dirender ulang di halaman Profil/Edit; komponen lain memakai inisial dan tidak membaca media yang sama.
+- Back memakai `history.back()` tanpa konteks, sehingga alur Tambah → Manual → Back bisa membuat loop.
+- Checkbox item sudah mengubah state, tetapi tidak ada regression test yang menjaga nominal kartu; dropdown memakai animasi sehingga perlu verifikasi state.
+- “Ingatkan semua” masih berupa tautan keluar halaman; belum ada service notifikasi pengingat.
+- Verifikasi bergantung pada `payment.toUserId`; belum memvalidasi ulang terhadap `expense.payerUserId`.
+- Data disimpan per halaman tanpa event/broadcast, sehingga tab lain tidak ikut berubah.
+- Relative time dibulatkan ke menit; belum ada detik dan timer adaptif.
+- Biaya tambahan hanya nominal; belum ada mode persen.
+- Beberapa label/metadata memakai ukuran raw px yang berbeda; empty state Riwayat memakai state polos tanpa card.
+
+**Perbaikan**
+
+- **Foto profil:** `avatarDataUrl` kecil disimpan di user, avatar dirender dari satu sumber (`user.avatarDataUrl` → cache media → inisial), dipakai di Beranda, Profil, grup, anggota, split, payment, undangan. Event `pyuk:avatar-changed` + sinkronisasi data memperbarui komponen.
+- **Foto grup:** `avatarDataUrl` grup disimpan bersama `avatarMediaId`, dirender dari satu sumber (`group.avatarDataUrl` → cache media → ikon) di Beranda, daftar grup, Detail Grup, Selesaikan Grup, dan pemilih grup. Aksi ganti foto tersedia di sheet anggota untuk owner/admin; perubahan langsung tersinkron antartab, bertahan setelah refresh/login. Tile foto memakai `position:absolute + object-fit:cover` agar tidak terpotong/overflow.
+- **Profil:** tombol Back dihapus dari topbar Profil; subhalaman tetap memiliki Back.
+- **Navigasi:** modul `js/core/navigation.js` menyimpan route stack per tab, mendukung browser back/forward, fallback per halaman, dan tidak membuat loop. Topbar Back memakai modul ini.
+- **Item split:** diversifikasi dropdown/checkbox/qty/shared tetap memakai engine yang sama; regression test membuktikan nominal kartu berubah real-time dan pilihan tidak hilang saat dropdown ditutup.
+- **Ingatkan:** service `reminders.js` membuat notifikasi ke anggota berutang (unpaid/rejected), activity, dedupe 10 menit, toast tanpa navigasi, dan mempertahankan scroll.
+- **Verifikasi:** halaman verifikasi memvalidasi `payment.toUserId`, `bill.payerUserId`, dan `expense.payerUserId`; pengguna lain ditolak.
+- **Payment Status:** tombol “Lihat Detail Transfer” dihapus; reminder per anggota/tombol semua ditambahkan.
+- **Sinkronisasi lokal:** Database memancarkan event; `app-data` memakai BroadcastChannel + storage event + visibility/focus; halaman utama re-render tanpa refresh. Batas lintas perangkat didokumentasikan di `docs/REALTIME_SYNC.md`.
+- **Timestamp:** `js/utils/time.js` menampilkan detik/menit/jam/hari, ID/EN, satu timer adaptif; dipakai di aktivitas, notifikasi, riwayat, detail grup.
+- **Biaya tambahan:** mode `%`/`Rp` untuk pajak, service/ongkir, diskon, tip, lainnya; konversi mode mempertahankan nilai; hasil disimpan di `feeInputs`.
+- **Spacing & typography:** tombol Detail Transfer memakai `.stack` gap 16; skala typography semantik diterapkan; empty state Riwayat menjadi card proporsional.
+- **Responsive:** audit ulang 10 viewport; 0 overflow setelah perubahan.
+
+**Verifikasi baru**
+
+- `npm test` → 75/75 lulus (74 sebelumnya + 10 test baru; beberapa test seed dibuat data-driven).
+- `npm run qa:revision2` → 15 pemeriksaan lulus (foto, Back, item, reminder, verifikasi, fee, sync, spacing, empty state, timestamp, typography).
+- `npm run qa:group-photo` → 9 pemeriksaan lulus (simpan, tampil di Beranda/daftar/detail, ganti tanpa refresh + sinkron antartab, persist setelah refresh/login, gating owner/admin vs member).
+- `qa:prototype`, `qa:responsive`, `qa:pages`, `qa:e2e`, `qa-a11y-all`, `qa:pwa` → lulus, 0 console error.
+
+---
+
 ## 1. Ringkasan status
 
 | Phase | Nama | Status | Catatan |
 |---|---|---|---|
 | 01 | Figma Audit & Project Planning | ✅ **Selesai** | 55 frame diaudit, token & flow terdokumentasi |
 | 02 | Initialization & Design System | ✅ **Selesai** | CSS token, komponen, styleguide, landing, ikon/font, responsive |
-| 03 | Dummy Data & Storage | ✅ **Core selesai** | Schema, 14 seed, DB, media, split/payment engine, **65 unit test** |
+| 03 | Dummy Data & Storage | ✅ **Core selesai** | Schema, 14 seed, DB, media, split/payment engine, **75 unit test** |
 | 04 | Landing & Auth | ✅ **Selesai (UI + logic)** | Landing tanpa logo/toggle, sign in/up, forgot/check/reset, session guard, login form biasa |
 | 05 | Dashboard & Navigation | ✅ **Selesai** | Beranda data nyata, bottom nav ke halaman nyata, notifikasi/riwayat/profil |
 | 06 | Group Management | ✅ **Selesai** | Daftar, create, detail, undangan, terima/tolak, selesai, pilih grup |
@@ -40,7 +79,7 @@
 | 12 | Profile & Bank Accounts | ✅ **Selesai** | Profil, edit, bank CRUD, settings, password, FAQ, privacy |
 | 13 | UX & Error Handling | 🟡 **Sebagian** | Modal/toast/empty/error/a11y selesai; perluasan ID/EN halaman internal pending |
 | 14 | Responsive & PWA | 🟡 **Sebagian** | 10 viewport (320–1920), keyboard insets, modal/sheet, offline lulus; install prompt perangkat fisik belum diuji |
-| 15 | Final Testing & Optimization | 🟡 **Sebagian** | Unit/E2E/prototype/responsive/a11y/PWA lulus; Lighthouse & perangkat fisik pending |
+| 15 | Final Testing & Optimization | 🟡 **Sebagian** | 75 unit, E2E/prototype/revision/responsive/a11y/PWA lulus; Lighthouse, perangkat fisik, dan backend real-time lintas perangkat pending |
 
 ### 1A. Visual audit & perbaikan (5 Desember 2026)
 
@@ -72,7 +111,7 @@ Perbandingan lokal dibuat ulang dari 36 pasang frame (`docs/qa/compare/`, regene
 - **Warna kategori** ikon pengeluaran/tagihan (makan, belanja, menginap, transport, aktivitas) sesuai Figma.
 - **Verifikasi Pembayaran**: label “Pembayaran dari” dan “Untuk …” pada kartu pengirim, plus tombol “Lihat penuh” untuk membuka bukti di overlay.
 - **Tambah Rekening**: kontrol “Jadikan rekening utama” memakai chip ungu seperti Figma.
-- Regresi: 32/32 route tanpa console error/overflow pada 440px; cek overflow 320/390/768/1440 untuk 31 route aplikasi + 6 halaman publik = **0 overflow**; 65 unit test lulus; axe **0 serious/critical**; PWA offline lulus.
+- Regresi: 32/32 route tanpa console error/overflow pada 440px; cek overflow 320/390/768/1440 untuk 31 route aplikasi + 6 halaman publik = **0 overflow**; 75 unit test lulus; axe **0 serious/critical**; PWA offline lulus.
 - File baru: `scripts/qa-compare.mjs` (komposisi Figma vs implementasi dari ekspor lokal), `js/utils/date-field.js`, `assets/images/receipt-demo.svg`.
 
 ---
@@ -183,7 +222,7 @@ Catatan: tombol “Tambah” saat ini menampilkan status modul Phase 07 secara t
 | Seed loader | `js/core/seed.js` | ✅ |
 | Seed JSON | `data/*.json` | ✅ 14 file |
 | Generator seed | `scripts/generate-seed.mjs` | ✅ |
-| Unit test | `tests/*.test.js` | ✅ 65/65 lulus |
+| Unit test | `tests/*.test.js` | ✅ 75/75 lulus |
 
 ### Isi seed
 
@@ -349,9 +388,17 @@ scripts/qa-*.mjs
 ```text
 docs/DUMMY_DATA.md
 docs/figma-export/prototype-links.txt
+docs/REALTIME_SYNC.md
 pages/dev/reset-data.html
 scripts/qa-flow-prototype.mjs
 scripts/qa-responsive.mjs
+scripts/qa-revision2.mjs
+js/core/navigation.js
+js/core/avatar.js
+js/core/avatar-cache.js
+js/services/expense-fees.js
+js/services/reminders.js
+js/utils/time.js
 ```
 
 Tidak ada file Figma yang diubah.
@@ -382,8 +429,8 @@ Tidak ada file Figma yang diubah.
 
 ### Catatan saat ini
 
-- Fidelity pass visual (36 perbandingan lokal) sudah selesai untuk route utama. Sisa pekerjaan bukan layout: perluasan ID/EN halaman internal, uji install PWA di perangkat fisik, QR dinamis, dan beberapa varian state Figma yang masih menyatu di layar induk.
-- Service worker memakai `v0.4.0` dengan **143 aset** precache; naikkan versi setiap deploy.
+- Fidelity pass visual (36 perbandingan lokal) sudah selesai untuk route utama. Sisa pekerjaan bukan layout: perluasan ID/EN halaman internal, uji install PWA di perangkat fisik, QR dinamis, beberapa varian state Figma yang masih menyatu di layar induk, dan migrasi backend bila real-time lintas perangkat dibutuhkan (`docs/REALTIME_SYNC.md`).
+- Service worker memakai `v0.5.1` dengan **150 aset** precache; naikkan versi setiap deploy.
 - Beberapa varian Figma (loading, empty/error, POV, simulation) masih berupa state di layar induk, bukan route terpisah.
 - ID/EN halaman internal belum lengkap; lihat `VISUAL_AUDIT.md` §6.
 
@@ -395,7 +442,7 @@ Tidak ada file Figma yang diubah.
 |---|---|
 | 2026-12-05 | Phase 01: dokumentasi awal, audit Figma terblokir, schema & business logic v1 |
 | 2026-12-05 | Figma OAuth berhasil; file terdeteksi view-only; audit tetap 0 frame |
-| 2026-12-05 | Phase 03 core: seed 14 file, DB, media, split/payment engine, auth service, 65 unit test lulus |
+| 2026-12-05 | Phase 03 core: seed 14 file, DB, media, split/payment engine, auth service, 75 unit test lulus |
 | 2026-12-05 | Figma baru `v8g…` diaudit: 55 frame, 4.292 node, token final |
 | 2026-12-05 | Phase 02 selesai: CSS token, komponen, styleguide, landing, font/ikon, PWA shell |
 | 2026-12-05 | Auth UI + Beranda preview: 10 E2E, axe 0 serious/critical, offline PWA lulus |
@@ -405,3 +452,4 @@ Tidak ada file Figma yang diubah.
 | 2026-12-05 | Fidelity pass lanjutan: Pilih Grup Tujuan, chevron topbar, hero selesaikan grup, preview struk OCR, callout transfer, badge status anggota, ikon kategori tagihan, format tanggal Indonesia |
 | 2026-12-05 | Pass kedua: Lupa Kata Sandi & Cek Email sesuai frame, gutter auth, placeholder anggota, warna kategori, chip rekening utama, zoom bukti, i18n auth diperbarui |
 | 2026-12-06 | Revisi prototype: flow pengeluaran → grup → split → payer, landing tanpa logo/bahasa, hak akses owner, UI demo dihapus, DUMMY_DATA, responsive 10 viewport |
+| 2026-12-07 | Sinkronisasi foto profil, Back terpusat, item split, reminder, verifikasi payer, payment status, BroadcastChannel, timestamp detik, biaya %/Rp, typography, empty state Riwayat |

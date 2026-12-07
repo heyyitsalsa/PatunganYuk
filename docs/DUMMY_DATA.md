@@ -18,6 +18,8 @@ Semua akun memakai password `demo123` (simulasi lokal). Email memakai domain `de
 | `usr_sasa` | Sasa Amelia | `sasa@demo.patunganyuk.id` | `demo123` | +6281200000003 | 1999-11-21 |
 | `usr_bima` | Bima Saputra | `bima@demo.patunganyuk.id` | `demo123` | +6281200000004 | 1995-07-17 |
 | `usr_dewi` | Dewi Lestari | `dewi@demo.patunganyuk.id` | `demo123` | +6281200000005 | 1997-01-09 |
+| `usr_vani` | Vani Rahma | `pani@demo.patunganyuk.id` | `demo123` | +6281200000035 | 1999-01-09 |
+| `usr_fajar` | Fajar Putra | `fajarph@demo.patunganyuk.id` | `demo123` | +6285178240954 | 1999-01-09 |
 
 Catatan: password hanya untuk simulasi. Jangan gunakan password yang sama pada akun nyata.
 
@@ -146,6 +148,16 @@ Pembayaran:
 - Login: `dewi@demo.patunganyuk.id` / `demo123`.
 - Tagihan Bandung dan Villa sudah verified.
 - Tidak memiliki hak owner di grup mana pun.
+
+### Vani — akun tanpa grup & tanpa rekening
+- Login: `pani@demo.patunganyuk.id` / `demo123`.
+- Berguna untuk menguji empty state Beranda/Grup/Riwayat dan alur pembuatan grup pertama.
+- Belum memiliki rekening bank.
+
+### Fajar — akun tanpa grup & tanpa rekening
+- Login: `fajarph@demo.patunganyuk.id` / `demo123`.
+- Berguna untuk menguji akun baru, undangan grup, dan empty state.
+- Belum memiliki rekening bank.
 
 ---
 

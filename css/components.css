@@ -731,6 +731,13 @@ select.input {
   color: var(--color-ink-700);
 }
 
+.badge--button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+}
+
 /* Purple selection chip (Figma "Jadikan rekening utama") */
 .check-chip {
   position: relative;
@@ -781,6 +788,24 @@ select.input {
   outline-offset: 2px;
 }
 
+/* Group photo tiles (home, group list, group detail, picker) */
+.has-group-photo {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.has-group-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
 /* Category icon tints (match Figma expense/bill tiles) */
 .expense-row__icon[data-category="food"],
 .bill-card__icon[data-category="food"],
@@ -826,6 +851,7 @@ select.input {
    Avatars
    ========================================================================== */
 .avatar {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: var(--avatar-size, 34px);
@@ -839,6 +865,22 @@ select.input {
   line-height: 1;
   text-transform: uppercase;
   user-select: none;
+}
+
+.avatar--has-image {
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
 .avatar--sm {
@@ -1602,6 +1644,93 @@ select.input {
   font-size: var(--text-body);
   font-weight: 700;
   box-shadow: var(--shadow-button);
+}
+
+/* ==========================================================================
+   Typography hierarchy normalization
+   Higher specificity so page styles cannot drift from the shared scale.
+   ========================================================================== */
+body .topbar__title {
+  font-size: var(--type-page-title);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+body .section-head h2,
+body .section-head h3 {
+  font-size: var(--type-section);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+body .card__title,
+body .home-group__name,
+body .group-card__name,
+body .expense-row__title,
+body .bill-card__title,
+body .history-expense__title,
+body .list-item__title,
+body .notif-card__title {
+  font-size: var(--type-card-title);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+body .card__meta,
+body .home-group__meta,
+body .group-card__meta,
+body .expense-row__meta,
+body .bill-card__meta,
+body .history-expense__meta,
+body .list-item__meta,
+body .status-member__meta,
+body .split-member-row__meta,
+body .payer-option__meta {
+  font-size: var(--type-meta);
+  line-height: 1.45;
+}
+
+body .field__label,
+body .field__label-row .field__label {
+  font-size: var(--type-label);
+  font-weight: 700;
+}
+
+body .btn {
+  font-size: var(--type-button);
+  font-weight: 700;
+}
+
+body .btn--sm {
+  font-size: var(--text-body);
+}
+
+body .input,
+body .field input,
+body .field textarea,
+body .field select {
+  font-size: var(--type-input);
+}
+
+body .badge {
+  font-size: var(--type-badge);
+  font-weight: 700;
+}
+
+body .split-member__amount,
+body .expense-row__amount,
+body .history-expense__amount,
+body .bill-card__amount,
+body .status-member__amount,
+body .split-member-row__amount {
+  font-size: var(--type-amount);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body .home-group__amount {
+  font-size: var(--text-title);
+  font-weight: 700;
 }
 
 /* Visually hidden but focusable */

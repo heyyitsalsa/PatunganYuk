@@ -1,5 +1,5 @@
 /* PatunganYuk service worker — static shell + offline fallback. */
-const VERSION = "v0.4.0";
+const VERSION = "v0.5.1";
 const STATIC_CACHE = `pyuk-static-${VERSION}`;
 const DATA_CACHE = `pyuk-data-${VERSION}`;
 
@@ -67,6 +67,10 @@ const PRECACHE = [
   "./js/components/accordion.js",
   "./js/components/shell.js",
   "./js/core/i18n.js",
+  "./js/core/navigation.js",
+  "./js/core/avatar.js",
+  "./js/core/avatar-cache.js",
+  "./js/core/group-avatar.js",
   "./js/core/db.js",
   "./js/core/seed.js",
   "./js/core/session.js",
@@ -74,6 +78,8 @@ const PRECACHE = [
   "./js/core/app-data.js",
   "./js/services/auth-service.js",
   "./js/services/expense-draft.js",
+  "./js/services/expense-fees.js",
+  "./js/services/reminders.js",
   "./js/services/selectors.js",
   "./js/services/split-engine.js",
   "./js/services/payment-engine.js",
@@ -82,6 +88,7 @@ const PRECACHE = [
   "./js/utils/id.js",
   "./js/utils/date.js",
   "./js/utils/date-field.js",
+  "./js/utils/time.js",
   "./js/utils/validation.js",
   "./assets/fonts/plus-jakarta-sans-latin.woff2",
   "./assets/fonts/fredoka-one-latin.woff2",

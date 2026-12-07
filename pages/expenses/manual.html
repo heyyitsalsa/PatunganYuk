@@ -48,11 +48,56 @@
 
         <div class="fee-card" style="margin-top:18px">
           <p class="fee-card__title">Biaya tambahan</p>
-          <div class="fee-row"><label for="fee-tax">Pajak</label><input inputmode="numeric" id="fee-tax" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-service">Ongkir / layanan</label><input inputmode="numeric" id="fee-service" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-discount">Diskon</label><input inputmode="numeric" id="fee-discount" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-tip">Tip</label><input inputmode="numeric" id="fee-tip" placeholder="Rp 0"></div>
-          <div class="fee-row"><label for="fee-other">Biaya lainnya</label><input inputmode="numeric" id="fee-other" placeholder="Rp 0"></div>
+          <div class="fee-row" data-fee-row="tax">
+            <label for="fee-tax">Pajak</label>
+            <div class="fee-control">
+              <div class="fee-control__line">
+                <select data-fee-mode="tax" aria-label="Metode pajak"><option value="amount">Rp</option><option value="percent">%</option></select>
+                <input inputmode="numeric" id="fee-tax" data-fee-input="tax" placeholder="Rp 0" aria-label="Nilai pajak">
+              </div>
+              <span class="fee-result" data-fee-result="tax">Rp0</span>
+            </div>
+          </div>
+          <div class="fee-row" data-fee-row="service">
+            <label for="fee-service">Ongkir / layanan</label>
+            <div class="fee-control">
+              <div class="fee-control__line">
+                <select data-fee-mode="service" aria-label="Metode ongkir atau layanan"><option value="amount">Rp</option><option value="percent">%</option></select>
+                <input inputmode="numeric" id="fee-service" data-fee-input="service" placeholder="Rp 0" aria-label="Nilai ongkir atau layanan">
+              </div>
+              <span class="fee-result" data-fee-result="service">Rp0</span>
+            </div>
+          </div>
+          <div class="fee-row" data-fee-row="discount">
+            <label for="fee-discount">Diskon</label>
+            <div class="fee-control">
+              <div class="fee-control__line">
+                <select data-fee-mode="discount" aria-label="Metode diskon"><option value="amount">Rp</option><option value="percent">%</option></select>
+                <input inputmode="numeric" id="fee-discount" data-fee-input="discount" placeholder="Rp 0" aria-label="Nilai diskon">
+              </div>
+              <span class="fee-result" data-fee-result="discount">Rp0</span>
+            </div>
+          </div>
+          <div class="fee-row" data-fee-row="tip">
+            <label for="fee-tip">Tip</label>
+            <div class="fee-control">
+              <div class="fee-control__line">
+                <select data-fee-mode="tip" aria-label="Metode tip"><option value="amount">Rp</option><option value="percent">%</option></select>
+                <input inputmode="numeric" id="fee-tip" data-fee-input="tip" placeholder="Rp 0" aria-label="Nilai tip">
+              </div>
+              <span class="fee-result" data-fee-result="tip">Rp0</span>
+            </div>
+          </div>
+          <div class="fee-row" data-fee-row="other">
+            <label for="fee-other">Biaya lainnya</label>
+            <div class="fee-control">
+              <div class="fee-control__line">
+                <select data-fee-mode="other" aria-label="Metode biaya lainnya"><option value="amount">Rp</option><option value="percent">%</option></select>
+                <input inputmode="numeric" id="fee-other" data-fee-input="other" placeholder="Rp 0" aria-label="Nilai biaya lainnya">
+              </div>
+              <span class="fee-result" data-fee-result="other">Rp0</span>
+            </div>
+          </div>
         </div>
 
         <div class="total-bar" aria-live="polite">

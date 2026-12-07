@@ -14,7 +14,9 @@
     "qa:shots": "node scripts/qa-screenshot.mjs",
     "qa:compare": "node scripts/qa-compare.mjs",
     "qa:responsive": "node scripts/qa-responsive.mjs",
-    "qa:prototype": "node scripts/qa-flow-prototype.mjs"
+    "qa:prototype": "node scripts/qa-flow-prototype.mjs",
+    "qa:revision2": "node scripts/qa-revision2.mjs",
+    "qa:group-photo": "node scripts/qa-group-photo.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, requireViewer, formatRelative } from "../core/app-data.js";
+import { getDb, onDataChange, requireViewer, formatRelative } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { confirmDialog } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
@@ -32,7 +32,7 @@ function render() {
     const inviter = db.data.users.find((user) => user.id === invite.inviterId);
     return `<article class="invitation-card">
       <div class="invitation-card__head">
-        ${avatarHtml(inviter?.name ?? "?", { size: "lg" })}
+        ${avatarHtml(inviter?.name ?? "?", { size: "lg", user: inviter })}
         <div class="invitation-card__body">
           <p class="invitation-card__title">${escapeHtml(group?.name ?? "Grup")}</p>
           <p class="invitation-card__meta">Diundang ${escapeHtml(inviter?.name ?? "seseorang")} · ${formatRelative(invite.createdAt)}</p>
@@ -133,6 +133,7 @@ async function boot() {
   if (!viewer) return;
   mountTopbar({ title: "Undangan Grup", backHref: "index.html" });
   render();
+  onDataChange(() => render());
 }
 
 boot();

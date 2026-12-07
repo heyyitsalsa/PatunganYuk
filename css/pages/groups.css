@@ -332,10 +332,12 @@
 }
 
 .group-avatar {
+  position: relative;
   display: grid;
   place-items: center;
   width: 64px;
   height: 64px;
+  overflow: hidden;
   border: 1.5px dashed #cbbcf4;
   border-radius: 20px;
   background: #faf8ff;
@@ -343,6 +345,8 @@
 }
 
 .group-avatar img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;

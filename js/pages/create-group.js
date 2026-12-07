@@ -7,23 +7,26 @@ import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { avatarHtml, escapeHtml } from "../utils/dom.js";
 import { createId } from "../utils/id.js";
 import { compressImage, putMedia, validateImageFile } from "../core/media.js";
+import { fileToAvatarDataUrl } from "../core/avatar.js";
+import { setCachedGroupAvatar } from "../core/avatar-cache.js";
 
 let db;
 let viewer;
 let selectedMembers = [];
 let avatarMediaId = null;
+let avatarDataUrl = null;
 
 function renderMembers() {
   const host = document.getElementById("member-list");
   const rows = [
     `<div class="member-row">
-      ${avatarHtml(viewer.name, { size: "md" })}
+      ${avatarHtml(viewer.name, { size: "md", user: viewer })}
       <div class="member-row__body"><span class="member-row__name">${escapeHtml(viewer.name)} (Kamu)</span></div>
       <span class="badge badge--paid">Kamu</span>
     </div>`,
     ...selectedMembers.map((user) => `
       <div class="member-row">
-        ${avatarHtml(user.name, { size: "md" })}
+        ${avatarHtml(user.name, { size: "md", user })}
         <div class="member-row__body"><span class="member-row__name">${escapeHtml(user.name)}</span></div>
         <button class="member-row__remove" type="button" data-remove-member="${user.id}" aria-label="Hapus ${escapeHtml(user.name)}">${iconSvg("x", { size: 16 })}</button>
       </div>`),
@@ -50,7 +53,7 @@ function openAddMember() {
   const candidates = db.data.users.filter((user) => user.id !== viewer.id);
   const body = `<div class="list">${candidates.map((user) => `
     <div class="list-item">
-      ${avatarHtml(user.name, { size: "md" })}
+      ${avatarHtml(user.name, { size: "md", user })}
       <div class="list-item__body"><p class="list-item__title">${escapeHtml(user.name)}</p><p class="list-item__meta">${escapeHtml(user.email)}</p></div>
       <button class="btn btn--sm ${selected.has(user.id) ? "btn--secondary" : "btn--outline"}" type="button" data-add-user="${user.id}" ${selected.has(user.id) ? "disabled" : ""}>${selected.has(user.id) ? "Ditambahkan" : "Tambah"}</button>
     </div>`).join("")}</div>`;
@@ -81,9 +84,9 @@ async function handleAvatar(file) {
       createdAt: new Date().toISOString(),
     });
     avatarMediaId = id;
+    avatarDataUrl = await fileToAvatarDataUrl(compressed, { maxSize: 256, quality: 0.82 });
     const host = document.getElementById("group-avatar");
-    const url = URL.createObjectURL(compressed);
-    host.innerHTML = `<img src="${url}" alt="Foto grup">`;
+    host.innerHTML = `<img src="${avatarDataUrl}" alt="Foto grup">`;
   } catch (error) {
     showToast(error.message ?? "Gagal mengunggah foto grup.", { type: "danger" });
   }
@@ -114,6 +117,7 @@ async function createGroup() {
       color,
       icon: "users",
       avatarMediaId,
+      avatarDataUrl,
       inviteCode,
       currency: "IDR",
       ownerId: viewer.id,
@@ -171,6 +175,7 @@ async function createGroup() {
     });
   });
 
+  if (avatarDataUrl) setCachedGroupAvatar(groupId, avatarDataUrl);
   showToast("Grup berhasil dibuat.", { type: "success" });
   setTimeout(() => {
     location.href = `invitation.html?id=${groupId}`;

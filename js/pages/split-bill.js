@@ -205,7 +205,7 @@ function renderEqual() {
     <div class="split-member ${state.selected.has(member.memberId) ? "is-selected" : ""}">
       <div class="split-member__head">
         <label class="check split-member__check"><input type="checkbox" data-equal-member="${member.memberId}" aria-label="Pilih ${escapeHtml(member.name)}" ${state.selected.has(member.memberId) ? "checked" : ""}><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></label>
-        ${avatarHtml(member.name, { size: "md" })}
+        ${avatarHtml(member.name, { size: "md", userId: member.userId })}
         <div class="split-member__body"><span class="split-member__name">${escapeHtml(member.name)}${member.userId === viewer.id ? " (Kamu)" : ""}</span><span class="split-member__meta">Bagian sama rata</span></div>
         <span class="split-member__amount">${formatIDR(amounts.get(member.memberId) ?? 0)}</span>
       </div>
@@ -269,7 +269,7 @@ function renderItem() {
       <div class="split-member__head">
         <label class="check split-member__check"><input type="checkbox" data-item-member-check="${member.memberId}" aria-label="Pilih ${escapeHtml(member.name)}" ${state.selected.has(member.memberId) ? "checked" : ""}><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></label>
         <button class="split-member__main" type="button" data-toggle-member="${member.memberId}">
-          ${avatarHtml(member.name, { size: "md" })}
+          ${avatarHtml(member.name, { size: "md", userId: member.userId })}
           <span class="split-member__body"><span class="split-member__name">${escapeHtml(member.name)}${member.userId === viewer.id ? " (Kamu)" : ""}</span><span class="split-member__meta">${allocationCount} item</span></span>
           <span class="split-member__amount">${formatIDR(memberPreview?.amount ?? 0)}</span>
           <span class="split-member__chevron" data-icon="chevron-down" data-icon-size="16"></span>
@@ -322,7 +322,7 @@ function renderManual() {
   }
   document.getElementById("manual-list").innerHTML = selected.map((member) => `
     <div class="manual-row">
-      ${avatarHtml(member.name, { size: "sm" })}
+      ${avatarHtml(member.name, { size: "sm", userId: member.userId })}
       <span class="manual-row__body"><span class="manual-row__name">${escapeHtml(member.name)}${member.userId === viewer.id ? " (Kamu)" : ""}</span></span>
       <input inputmode="numeric" data-manual-member="${member.memberId}" value="${state.manualAmounts[member.memberId] ?? 0}" aria-label="Nominal ${escapeHtml(member.name)}">
     </div>`).join("");

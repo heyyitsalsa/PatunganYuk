@@ -13,14 +13,24 @@
 }
 
 .profile-avatar {
+  position: relative;
   display: grid;
   place-items: center;
   width: 82px;
   height: 82px;
+  overflow: hidden;
   border-radius: 50%;
   object-fit: cover;
   background: var(--avatar-bg, var(--color-purple-50));
   color: var(--avatar-fg, var(--color-purple-700));
+}
+
+.profile-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profile-avatar-badge {

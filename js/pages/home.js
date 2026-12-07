@@ -1,6 +1,5 @@
 import "../../js/app.js";
-import { Database } from "../core/db.js";
-import { loadSeed } from "../core/seed.js";
+import { formatRelative, getDb, onDataChange, safeStorage } from "../core/app-data.js";
 import { getCurrentUser, signOut } from "../services/auth-service.js";
 import {
   activeExpenses,
@@ -18,22 +17,15 @@ import { openSheet } from "../components/sheet.js";
 import { confirmDialog } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
-import { avatarHtml, escapeHtml, initials } from "../utils/dom.js";
+import { avatarHtml, escapeHtml, setAvatarElement } from "../utils/dom.js";
+import { groupAvatarClass, groupAvatarContent } from "../core/group-avatar.js";
 import { formatIDR } from "../utils/money.js";
 import { createId } from "../utils/id.js";
 import { formatDateID } from "../utils/date.js";
-import { getStoredLanguage, setLanguage } from "../core/i18n.js";
+import { mountRelativeTimes } from "../utils/time.js";
 
-const db = new Database({ storage: safeStorage(), seedProvider: loadSeed });
+let db;
 let viewer = null;
-
-function safeStorage() {
-  try {
-    return globalThis.localStorage;
-  } catch {
-    return null;
-  }
-}
 
 function greeting() {
   const hour = new Date().getHours();
@@ -43,17 +35,9 @@ function greeting() {
   return "Selamat malam,";
 }
 
-function relativeTime(value) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const diff = date.getTime() - Date.now();
-  const minutes = Math.round(diff / 60000);
-  if (Math.abs(minutes) < 60) return new Intl.RelativeTimeFormat("id", { numeric: "auto" }).format(minutes, "minute");
-  const hours = Math.round(minutes / 60);
-  if (Math.abs(hours) < 24) return new Intl.RelativeTimeFormat("id", { numeric: "auto" }).format(hours, "hour");
-  const days = Math.round(hours / 24);
-  if (Math.abs(days) <= 7) return new Intl.RelativeTimeFormat("id", { numeric: "auto" }).format(days, "day");
-  return formatDateID(value);
+function relativeMarkup(value) {
+  const language = document.documentElement.lang === "en" ? "en" : "id";
+  return `<time datetime="${escapeHtml(value)}" data-relative-time>${formatRelative(value, language)}</time>`;
 }
 
 function statusBadge(status) {
@@ -74,12 +58,12 @@ function memberUsers(groupId) {
     .filter(Boolean);
 }
 
-function avatarStack(names, limit = 4) {
-  const visible = names.slice(0, limit);
-  const more = names.length - visible.length;
+function avatarStack(users, limit = 4) {
+  const visible = users.slice(0, limit);
+  const more = users.length - visible.length;
   return `
     <div class="avatar-stack">
-      ${visible.map((name) => avatarHtml(name, { size: "sm" })).join("")}
+      ${visible.map((user) => avatarHtml(user.name, { size: "sm", user })).join("")}
       ${more > 0 ? `<span class="avatar-stack__more">+${more}</span>` : ""}
     </div>
   `;
@@ -87,10 +71,9 @@ function avatarStack(names, limit = 4) {
 
 function renderUser(user) {
   const avatar = document.getElementById("home-avatar");
-  avatar.className = "avatar avatar--lg";
+  setAvatarElement(avatar, user.name, { size: "lg", user });
   avatar.style.setProperty("--avatar-bg", "rgba(255,255,255,.22)");
   avatar.style.setProperty("--avatar-fg", "#fff");
-  avatar.textContent = initials(user.name);
   document.getElementById("home-greet").textContent = greeting();
   document.getElementById("home-name").textContent = user.name.split(/\s+/)[0];
 }
@@ -140,10 +123,10 @@ function renderGroups() {
       const expenses = activeExpenses(db.data, group.id);
       return `
         <button class="card card--clickable home-group" type="button" data-group-id="${group.id}" aria-label="Buka ringkasan grup ${escapeHtml(group.name)}">
-          <span class="home-group__icon" style="--group-color:${group.color}">${iconSvg(group.icon || "users", { size: 24 })}</span>
+          <span class="home-group__icon ${groupAvatarClass(group)}" data-group-avatar="${escapeHtml(group.id)}" style="--group-color:${group.color}">${groupAvatarContent(group, { iconSize: 24 })}</span>
           <span class="home-group__name">${escapeHtml(group.name)}</span>
           <span class="home-group__meta">${members.length} anggota · ${expenses.length} pengeluaran</span>
-          <span class="home-group__avatars">${avatarStack(members.map((member) => member.name))}</span>
+          <span class="home-group__avatars">${avatarStack(members)}</span>
           <span class="home-group__bottom">
             <span class="home-group__label">Total</span>
             <strong class="home-group__amount">${formatIDR(group.total)}</strong>
@@ -174,6 +157,8 @@ function activityCopy(activity) {
       return { icon: "check-circle", title: `Grup ${group} selesai`, meta: "Semua tagihan lunas" };
     case "split_saved":
       return { icon: "divide", title: `${actor} menyimpan pembagian`, meta: activity.params?.title ?? group };
+    case "payment_reminder_sent":
+      return { icon: "bell", title: `${actor} mengirim pengingat pembayaran`, meta: group };
     default:
       return { icon: "history", title: "Aktivitas baru", meta: group };
   }
@@ -196,7 +181,7 @@ function renderActivities() {
           <span class="activity-item__icon">${iconSvg(copy.icon, { size: 20 })}</span>
           <span class="activity-item__body">
             <span class="activity-item__title">${escapeHtml(copy.title)}</span>
-            <span class="activity-item__meta">${escapeHtml(copy.meta)} · ${relativeTime(activity.createdAt)}</span>
+            <span class="activity-item__meta">${escapeHtml(copy.meta)} · ${relativeMarkup(activity.createdAt)}</span>
           </span>
           ${amount > 0 ? `<span class="activity-item__amount ${positive ? "is-positive" : "is-negative"}">${positive ? "+" : "−"}${formatIDR(amount)}</span>` : ""}
         </div>`;
@@ -211,6 +196,7 @@ function renderAll() {
   renderGroups();
   renderActivities();
   hydrateIcons(document);
+  mountRelativeTimes(document);
 }
 
 function notificationBody() {
@@ -228,7 +214,7 @@ function notificationBody() {
           <span class="sheet-list__body">
             <span class="notif-item__title">${escapeHtml(notification.title)}</span>
             <span class="notif-item__body">${escapeHtml(notification.body)}</span>
-            <span class="notif-item__body">${relativeTime(notification.createdAt)}</span>
+            <span class="notif-item__body">${relativeMarkup(notification.createdAt)}</span>
           </span>
         </button>`).join("")}
     </div>`;
@@ -260,6 +246,7 @@ function openNotificationsSheet() {
       : [{ label: "Tutup", variant: "primary" }],
   });
 
+  mountRelativeTimes(document);
   sheet.root.querySelectorAll("[data-notif-id]").forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.dataset.notifId;
@@ -301,75 +288,6 @@ function openHistorySheet() {
   openSheet({ title: "Riwayat pembayaran", body, actions: [{ label: "Tutup", variant: "primary" }] });
 }
 
-function openProfileSheet() {
-  const summary = dashboardSummary(db.data, viewer.id);
-  const language = getStoredLanguage(safeStorage());
-  const sheet = openSheet({
-    title: "Profil",
-    body: `
-      <div class="sheet-account">
-        ${avatarHtml(viewer.name, { size: "lg" })}
-        <div>
-          <p class="sheet-account__name">${escapeHtml(viewer.name)}</p>
-          <p class="sheet-account__meta">${escapeHtml(viewer.email)}</p>
-          <span class="badge badge--purple" style="margin-top:6px">${viewer.settings.language === "en" ? "English" : "Bahasa Indonesia"}</span>
-        </div>
-      </div>
-      <div class="stat-grid" style="margin-top:14px">
-        <div class="stat"><p class="stat__value">${summary.groupsActive}</p><p class="stat__label">Grup aktif</p></div>
-        <div class="stat"><p class="stat__value">${summary.bills}</p><p class="stat__label">Tagihan</p></div>
-        <div class="stat"><p class="stat__value">${summary.groupsCompleted}</p><p class="stat__label">Selesai</p></div>
-      </div>
-      <div class="sheet-list">
-        <button class="sheet-list__item" type="button" data-sheet-language>
-          ${iconSvg("globe", { size: 20 })}<span class="sheet-list__body"><span class="sheet-list__title">Bahasa</span><span class="sheet-list__meta">${language === "id" ? "Indonesia" : "English"} · ketuk untuk ganti</span></span>${iconSvg("chevron-right", { size: 18 })}
-        </button>
-        <button class="sheet-list__item" type="button" data-sheet-switch>
-          ${iconSvg("users", { size: 20 })}<span class="sheet-list__body"><span class="sheet-list__title">Ganti akun demo</span><span class="sheet-list__meta">Uji peran anggota, payer, atau kreditor</span></span>${iconSvg("chevron-right", { size: 18 })}
-        </button>
-        <button class="sheet-list__item" type="button" data-sheet-reset>
-          ${iconSvg("refresh", { size: 20 })}<span class="sheet-list__body"><span class="sheet-list__title">Reset data demo</span><span class="sheet-list__meta">Kembalikan seed awal dan keluar</span></span>${iconSvg("chevron-right", { size: 18 })}
-        </button>
-      </div>
-      <p class="card__meta" style="margin-top:12px">Saldo tagihan: <strong>${formatIDR(summary.totalOutstanding)}</strong> · Piutang: <strong>${formatIDR(summary.receivable)}</strong></p>
-    `,
-    actions: [
-      { label: "Keluar", variant: "danger", onClick: () => logout() },
-      { label: "Tutup", variant: "outline" },
-    ],
-  });
-
-  sheet.root.querySelector("[data-sheet-language]")?.addEventListener("click", () => {
-    const next = getStoredLanguage(safeStorage()) === "id" ? "en" : "id";
-    setLanguage(next, { storage: safeStorage() });
-    showToast(next === "id" ? "Bahasa diubah ke Indonesia." : "Language changed to English.", { type: "success" });
-    sheet.close();
-  });
-
-  sheet.root.querySelector("[data-sheet-switch]")?.addEventListener("click", () => {
-    signOut({ storage: safeStorage() });
-    location.href = "../auth/sign-in.html";
-  });
-
-  sheet.root.querySelector("[data-sheet-reset]")?.addEventListener("click", async () => {
-    const confirmed = await confirmDialog({
-      title: "Reset data demo?",
-      message: "Semua perubahan lokal (grup, pengeluaran, pembayaran, password) akan dihapus dan diganti seed awal.",
-      confirmLabel: "Reset data",
-      danger: true,
-    });
-    if (!confirmed) return;
-    try {
-      await db.reset();
-      signOut({ storage: safeStorage() });
-      showToast("Data demo direset. Silakan masuk lagi.", { type: "success" });
-      setTimeout(() => location.href = "../../index.html", 500);
-    } catch (error) {
-      showToast(error.message ?? "Gagal mereset data demo.", { type: "danger" });
-    }
-  });
-}
-
 function openGroupSheet(groupId) {
   const detail = groupDetail(db.data, groupId, viewer.id);
   if (!detail) {
@@ -391,7 +309,7 @@ function openGroupSheet(groupId) {
       <div class="progress__track"><div class="progress__bar" style="width:${progress.percent}%"></div></div>
     </div>
     <p class="field__label" style="margin-top:16px">Anggota</p>
-    <div class="cluster" style="margin-top:6px;flex-wrap:wrap">${members.map((member) => avatarHtml(member.user?.name ?? "?" , { size: "sm" })).join("")}</div>
+    <div class="cluster" style="margin-top:6px;flex-wrap:wrap">${members.map((member) => avatarHtml(member.user?.name ?? "?" , { size: "sm", user: member.user })).join("")}</div>
     <p class="field__label" style="margin-top:16px">Tagihanmu</p>
     <p class="money" style="font-size:24px;font-weight:700">${formatIDR(myTotal)}</p>
     <p class="card__meta">${myBills.length} tagihan di grup ini</p>
@@ -558,7 +476,7 @@ function wireActions() {
 
 async function boot() {
   try {
-    await db.init();
+    db = await getDb();
   } catch (error) {
     showToast(error.message ?? "Data lokal tidak dapat dimuat.", { type: "danger", duration: 8000 });
     return;
@@ -572,6 +490,12 @@ async function boot() {
   viewer = current.user;
   wireActions();
   renderAll();
+  onDataChange(() => {
+    const latest = getCurrentUser(db, { storage: safeStorage() });
+    if (!latest?.user) return;
+    viewer = latest.user;
+    renderAll();
+  });
 }
 
 boot();

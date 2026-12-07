@@ -641,6 +641,45 @@
   text-overflow: ellipsis;
 }
 
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 190px;
+  margin-top: 16px;
+  padding: 28px 22px;
+  text-align: center;
+  border-radius: var(--radius-lg);
+}
+
+.history-empty .state__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 0 2px;
+  border-radius: 50%;
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.history-empty .state__title {
+  font-size: var(--type-card-title);
+  font-weight: 700;
+}
+
+.history-empty .state__text {
+  max-width: 28ch;
+  margin: 0;
+  font-size: var(--type-meta);
+}
+
+.history-empty .btn {
+  margin-top: 6px;
+}
+
 .history-expense__meta {
   display: block;
   font-size: 9px;

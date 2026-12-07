@@ -63,6 +63,22 @@
   --text-caption: 0.6875rem; /* 11 */
   --text-micro: 0.5625rem; /* 9 */
 
+  /* Semantic typography scale (same hierarchy across pages) */
+  --type-display: var(--text-display);
+  --type-page-title: var(--text-title);
+  --type-section: var(--text-title);
+  --type-card-title: var(--text-card);
+  --type-subtitle: var(--text-caption);
+  --type-body: var(--text-body);
+  --type-button: var(--text-title);
+  --type-input: var(--text-body);
+  --type-label: var(--text-sm);
+  --type-caption: var(--text-caption);
+  --type-meta: var(--text-caption);
+  --type-badge: 0.625rem;
+  --type-amount: var(--text-card);
+  --type-amount-lg: var(--text-h2);
+
   --leading-tight: 1.2;
   --leading-snug: 1.35;
   --leading-normal: 1.5;

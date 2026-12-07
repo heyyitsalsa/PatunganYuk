@@ -34,8 +34,8 @@ function renderHero() {
   document.getElementById("expense-title").textContent = expense.title;
   document.getElementById("expense-amount").textContent = formatIDR(expense.totals.total);
   document.getElementById("expense-date").textContent = formatDateID(expense.date);
-  document.getElementById("expense-creator").innerHTML = `${avatarHtml(creator?.name ?? "?", { size: "sm" })}<span class="expense-person__name">${escapeHtml(creator?.name ?? "Anggota")}</span>`;
-  document.getElementById("expense-payer").innerHTML = `${avatarHtml(payer?.name ?? "?", { size: "sm" })}<span class="expense-person__name">${escapeHtml(payer?.name ?? "Anggota")}</span>`;
+  document.getElementById("expense-creator").innerHTML = `${avatarHtml(creator?.name ?? "?", { size: "sm", user: creator })}<span class="expense-person__name">${escapeHtml(creator?.name ?? "Anggota")}</span>`;
+  document.getElementById("expense-payer").innerHTML = `${avatarHtml(payer?.name ?? "?", { size: "sm", user: payer })}<span class="expense-person__name">${escapeHtml(payer?.name ?? "Anggota")}</span>`;
   hydrateIcons(document);
 }
 
@@ -66,7 +66,7 @@ function renderAllocations() {
     const member = db.data.members.find((row) => row.id === bill.memberId);
     const user = db.data.users.find((row) => row.id === member?.userId);
     return `<div class="split-member-row">
-      ${avatarHtml(user?.name ?? "?", { size: "md" })}
+      ${avatarHtml(user?.name ?? "?", { size: "md", user })}
       <span class="split-member-row__body"><span class="split-member-row__name">${escapeHtml(user?.name ?? "Anggota")}${user?.id === viewer.id ? " (Kamu)" : ""}</span><span class="split-member-row__meta">${bill.isPayerAllocation ? "Penanggung dana" : "Bagian tagihan"}</span><span style="display:inline-flex;margin-top:4px">${badgeFor(bill.status)}</span></span>
       <span class="split-member-row__amount">${formatIDR(bill.amount)}</span>
     </div>`;

@@ -5,6 +5,7 @@ import { userGroups } from "../services/selectors.js";
 import { assignDraftGroup } from "../services/expense-draft.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { escapeHtml } from "../utils/dom.js";
+import { groupAvatarClass, groupAvatarContent } from "../core/group-avatar.js";
 import { formatIDR } from "../utils/money.js";
 import { showToast } from "../components/toast.js";
 import { confirmDialog } from "../components/modal.js";
@@ -52,7 +53,7 @@ function render() {
 
   host.innerHTML = groups.map((group) => `
     <button class="group-pick ${group.id === selectedId ? "is-selected" : ""}" type="button" data-group-id="${group.id}" role="radio" aria-checked="${group.id === selectedId}">
-      <span class="group-pick__icon" style="--group-color:${group.color}">${iconSvg(group.icon || "users", { size: 24 })}</span>
+      <span class="group-pick__icon ${groupAvatarClass(group)}" data-group-avatar="${escapeHtml(group.id)}" style="--group-color:${group.color}">${groupAvatarContent(group, { iconSize: 24 })}</span>
       <span class="group-pick__body">
         <span class="group-pick__name">${escapeHtml(group.name)}</span>
         <span class="group-pick__meta">${group.memberCount} anggota · ${group.expenseCount} pengeluaran</span>

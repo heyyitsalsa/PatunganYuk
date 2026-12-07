@@ -90,6 +90,7 @@ test("rejects wrong credentials without leaking which field failed", async () =>
 
 test("signs up a new user and starts a session", async () => {
   const { db, storage } = await setup();
+  const before = db.data.users.length;
   const result = signUp(
     db,
     { name: "Tari Baru", email: "tari@demo.patunganyuk.id", phone: "+6281200000099", password: "rahasia123" },
@@ -97,7 +98,7 @@ test("signs up a new user and starts a session", async () => {
   );
   assert.ok(result.user.id.startsWith("usr_"));
   assert.equal(result.user.email, "tari@demo.patunganyuk.id");
-  assert.equal(db.data.users.length, 6);
+  assert.equal(db.data.users.length, before + 1);
   assert.ok(getCurrentUser(db, { storage, now }));
 });
 
@@ -189,9 +190,9 @@ test("language preference persists and invalid language is rejected", async () =
   );
 });
 
-test("demo account list exposes five accounts without passwords", async () => {
+test("account list exposes every seeded user without passwords", async () => {
   const { db } = await setup();
   const accounts = listDemoAccounts(db);
-  assert.equal(accounts.length, 5);
+  assert.equal(accounts.length, db.data.users.length);
   assert.ok(accounts.every((account) => account.password === undefined));
 });

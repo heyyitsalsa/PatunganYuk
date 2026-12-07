@@ -7,12 +7,14 @@ import { formatIDR, parseIDR } from "../utils/money.js";
 import { todayIso } from "../utils/date.js";
 import { enhanceDateInputs } from "../utils/date-field.js";
 import { calculateDraft, loadDraft, saveDraft } from "../services/expense-draft.js";
+import { initFeeInputs } from "../services/expense-fees.js";
 
 let db;
 let viewer;
 let groupId;
 let expenseId = query("id");
 let items = [{ name: "", qty: 1, unitPrice: 0 }];
+let feeControls = null;
 
 function readItems() {
   return [...document.querySelectorAll("[data-item-index]")].map((row, index) => ({
@@ -37,23 +39,22 @@ function renderItems() {
   hydrateIcons(host);
 }
 
-function fee(name) {
-  return parseIDR(document.getElementById(`fee-${name}`).value);
+function itemsSubtotal(rows = readItems()) {
+  return rows.reduce((sum, item) => sum + (Number(item.qty) || 1) * (Number(item.unitPrice) || 0), 0);
 }
 
 function recalc() {
   const totalHost = document.getElementById("draft-total");
   const error = document.querySelector("[data-form-error]");
   try {
+    const rows = readItems();
+    const subtotal = itemsSubtotal(rows);
+    feeControls?.refresh(subtotal);
+    const feeState = feeControls?.read(subtotal) ?? { adjustments: {}, errors: [] };
+    if (feeState.errors?.length) throw new Error(feeState.errors[0]);
     const result = calculateDraft({
-      items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      items: rows,
+      adjustments: feeState.adjustments,
     });
     totalHost.textContent = formatIDR(result.totals.total);
     error.classList.remove("is-visible");
@@ -87,6 +88,9 @@ async function submit() {
   button.disabled = true;
   button.textContent = "Menyimpan…";
   try {
+    const rows = readItems();
+    const feeState = feeControls?.read(itemsSubtotal(rows)) ?? { adjustments: {}, feeInputs: {} };
+    if (feeState.errors?.length) throw new Error(feeState.errors[0]);
     const result = saveDraft(db, {
       expenseId,
       groupId,
@@ -94,14 +98,9 @@ async function submit() {
       title,
       date,
       source: "manual",
-      items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      items: rows,
+      adjustments: feeState.adjustments,
+      feeInputs: feeState.feeInputs,
     });
     location.href = groupId
       ? `../split-bill/setup.html?expenseId=${result.expenseId}`
@@ -132,16 +131,13 @@ async function boot() {
   document.getElementById("expense-date").value = todayIso();
   hydrateIcons(document);
 
+  let loadedAdjustments = {};
   if (expenseId) {
     const draft = loadDraft(db, expenseId);
     if (draft) {
       document.getElementById("expense-title").value = draft.expense.title;
       document.getElementById("expense-date").value = draft.expense.date;
-      document.getElementById("fee-tax").value = draft.expense.adjustments.taxAmount || "";
-      document.getElementById("fee-service").value = draft.expense.adjustments.serviceAmount || "";
-      document.getElementById("fee-discount").value = draft.expense.adjustments.discountAmount || "";
-      document.getElementById("fee-tip").value = draft.expense.adjustments.tipAmount || "";
-      document.getElementById("fee-other").value = draft.expense.adjustments.otherAmount || "";
+      loadedAdjustments = draft.expense.adjustments ?? {};
       if (draft.items.length) {
         items = draft.items.map((item) => ({ name: item.name, qty: item.qty, unitPrice: item.unitPrice }));
       }
@@ -150,6 +146,7 @@ async function boot() {
 
   enhanceDateInputs();
   renderItems();
+  feeControls = initFeeInputs(document, loadedAdjustments, itemsSubtotal(), recalc);
   recalc();
 
   document.getElementById("add-item").addEventListener("click", () => {
@@ -173,7 +170,6 @@ async function boot() {
     recalc();
   });
 
-  document.querySelectorAll(".fee-row input").forEach((input) => input.addEventListener("input", recalc));
   document.getElementById("draft-submit").addEventListener("click", submit);
 }
 

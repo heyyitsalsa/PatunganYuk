@@ -187,12 +187,12 @@ test("pending invitations do not target active members", () => {
   }
 });
 
-test("each user has a primary bank account", () => {
+test("users with a bank account have exactly one primary account", () => {
   for (const user of data.users) {
     const accounts = data.bank_accounts.filter(
       (account) => account.userId === user.id && !account.deletedAt,
     );
-    assert.ok(accounts.length >= 1, `${user.id} has no bank account`);
+    if (!accounts.length) continue;
     assert.equal(
       accounts.filter((account) => account.isPrimary).length,
       1,

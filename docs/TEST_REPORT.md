@@ -1,8 +1,8 @@
 # TEST REPORT — PatunganYuk
 
-**Tanggal:** 5 Desember 2026
+**Tanggal:** 7 Desember 2026
 **Fase:** 01–15 (berjalan)
-**Status keseluruhan:** ✅ Seluruh alur utama lulus smoke/E2E/aksesibilitas/PWA; copy ID/EN halaman internal dan uji install perangkat fisik masih terbuka.
+**Status keseluruhan:** ✅ Alur utama, revisi fungsional, sinkronisasi lokal antartab, smoke/E2E/aksesibilitas/PWA lulus; copy ID/EN halaman internal, uji install perangkat fisik, dan real-time lintas perangkat masih terbuka.
 
 > Tidak ada klaim "lulus" untuk fitur yang belum ada. Laporan ini mencatat pemeriksaan yang benar-benar dijalankan. Riwayat rencana awal tetap dipertahankan di bagian bawah.
 
@@ -91,7 +91,7 @@ node scripts/qa-screenshot.mjs
 | PWA & offline | `node scripts/qa-pwa.mjs` | manifest valid, offline home + landing |
 | Visual comparison | `docs/qa/compare/*.png` | **36 pasang** Figma vs implementasi |
 
-Yang belum diuji: install prompt PWA pada perangkat fisik, QR dinamis, dan seluruh copy ID/EN halaman internal.
+Yang belum diuji: install prompt PWA pada perangkat fisik, QR dinamis, dan seluruh copy ID/EN halaman internal. Sinkronisasi yang diuji hanya lokal (antartab/origin yang sama); lintas perangkat memerlukan backend dan didokumentasikan di `docs/REALTIME_SYNC.md`.
 
 ### 1.4 Revisi UI/UX & sistem (6 Desember 2026)
 
@@ -122,6 +122,32 @@ Pemeriksaan UI demo: panel akun demo, chip password, reset data di Pengaturan, d
 Perubahan yang diverifikasi ulang: Pilih Grup Tujuan, chevron topbar, hero Selesaikan Grup, viewfinder OCR, preview struk + Lihat foto, callout transfer, badge status anggota, ikon kategori tagihan, kartu grup Beranda, format tanggal Indonesia, Lupa Kata Sandi, Cek Email, Buat Grup, Verifikasi Pembayaran, Tambah Rekening.
 
 Cek overflow tambahan: 31 route aplikasi + 6 halaman publik pada **320/390/768/1440** → **0 horizontal overflow**.
+
+### 1.6 Revisi fungsional & sinkronisasi (7 Desember 2026)
+
+| Uji | Perintah | Hasil |
+|---|---|---|
+| Unit test | `npm test` | **75/75 lulus** (time, fee, reminder, seed data-driven) |
+| Revision E2E | `npm run qa:revision2` | **15/15 pemeriksaan lulus** |
+| Foto grup | `npm run qa:group-photo` | **9/9 pemeriksaan lulus** |
+| Prototype flow | `npm run qa:prototype` | lulus |
+| Responsive | `npm run qa:responsive` | 10 viewport × 39 route → 0 kegagalan |
+| Smoke route | `node scripts/qa-pages.mjs` | 32/32 route, 0 console error |
+| E2E auth/nav/reset | `node scripts/qa-e2e.mjs` | 10/10 lulus |
+| axe-core | `node scripts/qa-a11y-all.mjs` | 0 serious/critical di 37 halaman |
+| PWA/offline | `node scripts/qa-pwa.mjs` | manifest + offline lulus |
+
+Cakupan `qa:revision2`: foto profil lintas halaman + persist setelah login ulang,
+Profil tanpa Back, Back aplikasi/browser/fallback, checkbox/qty item split,
+reminder tanpa navigasi + notifikasi + dedupe, akses verifikasi payer vs non-payer,
+penghapusan tombol Detail Transfer di status, biaya %/Rp dan persistensi,
+sinkronisasi grup antartab, jarak tombol transfer, empty state Riwayat,
+relative time otomatis, dan konsistensi typography.
+
+Cakupan `qa:group-photo`: unggah foto saat membuat grup (data URL + media ID),
+tampil di Beranda/daftar grup/Detail Grup, ganti foto dari sheet anggota
+memperbarui Detail Grup dan tab Beranda tanpa refresh, persist setelah refresh
+dan login ulang, serta aksi hanya terlihat untuk owner/admin (member biasa tidak).
 
 ---
 
@@ -267,6 +293,6 @@ Tidak dapat dilakukan karena Figma tidak dapat diakses. Rencana:
 - Audit Figma selesai: 55 frame, token nyata, prototype flow.
 - Seluruh alur utama sudah diimplementasikan: auth, grup, expense/OCR, split (equal/manual/item/shared), pembayaran/verifikasi, notifikasi, riwayat, profil/rekening.
 - 32 route lulus smoke test tanpa console error/overflow; 34 perbandingan visual tersimpan.
-- 65 unit test + 10 E2E + 4 flow test + axe 0 serious/critical + PWA offline lulus.
+- 75 unit test + 10 E2E + 5 flow test + prototype + revision (15 checks) + axe 0 serious/critical + PWA offline lulus.
 - **Belum selesai**: copy ID/EN halaman internal, install PWA di perangkat fisik, QR dinamis, regresi visual final untuk sisa selisih spacing. Jangan menyatakan aplikasi 100% final.
 - Test report akan diperbarui setiap phase dengan hasil eksekusi nyata.

@@ -146,6 +146,48 @@ export class Database {
     this.seedProvider = seedProvider;
     this.now = now;
     this.envelope = null;
+    this.listeners = new Set();
+    this.reloading = false;
+  }
+
+  subscribe(listener) {
+    if (typeof listener !== "function") return () => {};
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  notify(source = "local") {
+    const detail = {
+      source,
+      updatedAt: this.envelope?.updatedAt ?? null,
+      data: this.envelope?.data ?? null,
+    };
+    for (const listener of this.listeners) {
+      try {
+        listener(detail);
+      } catch {
+        // one broken listener must not block data updates
+      }
+    }
+  }
+
+  reloadFromStorage() {
+    if (this.reloading) return false;
+    this.reloading = true;
+    try {
+      const raw = this.storage.getItem(DB_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (this.envelope?.updatedAt === parsed.updatedAt) return false;
+      validateEnvelope(parsed);
+      this.envelope = migrate(parsed);
+      this.notify("external");
+      return true;
+    } catch {
+      return false;
+    } finally {
+      this.reloading = false;
+    }
   }
 
   get data() {
@@ -224,6 +266,7 @@ export class Database {
       if (isQuotaError(error)) throw new StorageQuotaError({ bytes: raw.length });
       throw new DatabaseError("Gagal menyimpan data", "WRITE_FAILED", { cause: error.message });
     }
+    this.notify("local");
     return this.envelope;
   }
 

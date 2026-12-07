@@ -32,7 +32,7 @@ function render() {
   document.getElementById("payer-list").innerHTML = members.map((member) => {
     const bank = bankMap.get(member.userId);
     return `<button class="payer-option ${payerUserId === member.userId ? "is-selected" : ""}" type="button" data-payer="${member.userId}">
-      ${avatarHtml(member.name, { size: "lg" })}
+      ${avatarHtml(member.name, { size: "lg", userId: member.userId })}
       <span class="payer-option__body">
         <span class="payer-option__name">${escapeHtml(member.name)}${member.userId === viewer.id ? " (Kamu)" : ""}</span>
         <span class="payer-option__meta">${bank ? `${escapeHtml(bank.bankName)} · ${escapeHtml(bank.accountNumber)}` : "Rekening tersimpan di profil"}</span>

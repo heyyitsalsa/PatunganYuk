@@ -72,6 +72,7 @@ export function saveDraft(db, {
   receiptMediaId = null,
   items,
   adjustments = {},
+  feeInputs = {},
   note = "",
 }) {
   const { items: normalized, totals } = calculateDraft({ items, adjustments });
@@ -127,6 +128,7 @@ export function saveDraft(db, {
         discountAmount: totals.discount,
         otherAmount: totals.other,
         otherLabel: String(adjustments.otherLabel ?? ""),
+        feeInputs: feeInputs && Object.keys(feeInputs).length ? feeInputs : undefined,
       },
       totals,
       note,

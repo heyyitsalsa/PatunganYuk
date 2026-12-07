@@ -4,7 +4,7 @@ Aplikasi web **mobile-first** untuk mengelola pengeluaran bersama, membagi tagih
 
 > **Status proyek: visual audit Figma selesai; seluruh alur utama sudah diimplementasikan.**
 > Figma `PatunganYuk` diaudit: **55 frame, 4.292 node, 135 prototype link**. Token nyata: **Plus Jakarta Sans + Fredoka One**, primary `#087C4C`, radius 16. Lihat [docs/VISUAL_AUDIT.md](docs/VISUAL_AUDIT.md).
-> Tersedia **32 route pengguna + 1 utilitas reset pengujian** yang mencakup landing, auth, Beranda, grup, pengeluaran manual/OCR, split bill (rata/manual/item-based/shared), pembayaran/verifikasi, riwayat, notifikasi, profil, rekening, dan pengaturan. **65 unit test**, **10 E2E + 5 flow + prototype test**, axe **0 serious/critical**, responsive **320–1920**, dan **offline PWA** lulus.
+> Tersedia **32 route pengguna + 1 utilitas reset pengujian** yang mencakup landing, auth, Beranda, grup, pengeluaran manual/OCR, split bill (rata/manual/item-based/shared), pembayaran/verifikasi, riwayat, notifikasi, profil, rekening, dan pengaturan. **75 unit test**, **10 E2E + 5 flow + prototype + revision test**, sinkronisasi lokal antartab, axe **0 serious/critical**, responsive **320–1920**, dan **offline PWA** lulus.
 
 ---
 
@@ -109,12 +109,14 @@ PatunganYuk/
 
 ```bash
 # Node.js 20+
-npm test          # 65 unit test (money, split, payment, DB, auth, seed, integrasi)
+npm test          # 75 unit test (money, split, payment, DB, auth, seed, time, fee, reminder)
 npm run seed      # regenerasi data/*.json secara konsisten
 npm run serve     # http-server di http://localhost:5173
 npm run qa:compare  # regenerasi 36 perbandingan Figma vs implementasi (server harus berjalan)
 npm run qa:responsive  # audit 10 viewport × 39 route + EN + modal/sheet
 npm run qa:prototype   # flow prototype, role owner/admin/member, data persist
+npm run qa:revision2   # foto profil, back, item split, reminder, fee, sync, timestamp
+npm run qa:group-photo  # foto grup: simpan, tampil, ganti, sinkron, persist, gating
 # alternatif: python -m http.server 5173
 # alternatif: VS Code Live Server
 ```
@@ -142,7 +144,7 @@ Masuk melalui form Sign In biasa. Daftar akun pengujian ada di [docs/DUMMY_DATA.
 
 ## 6. Akun pengujian
 
-Data seed berisi 5 akun. Login melalui form Sign In biasa; panel akun demo tidak ditampilkan di UI. Semua memakai password `demo123` (simulasi lokal):
+Data seed berisi 7 akun. Login melalui form Sign In biasa; panel akun demo tidak ditampilkan di UI. Semua memakai password `demo123` (simulasi lokal):
 
 | Email | Nama | Peran utama |
 |---|---|---|
@@ -151,6 +153,8 @@ Data seed berisi 5 akun. Login melalui form Sign In biasa; panel akun demo tidak
 | `sasa@demo.patunganyuk.id` | Sasa Amelia | Member dengan pembayaran pending |
 | `bima@demo.patunganyuk.id` | Bima Saputra | Admin Trip Bandung, penerima pembayaran |
 | `dewi@demo.patunganyuk.id` | Dewi Lestari | Member dengan tagihan lunas |
+| `pani@demo.patunganyuk.id` | Vani Rahma | Akun tanpa grup, untuk uji empty state |
+| `fajarph@demo.patunganyuk.id` | Fajar Putra | Akun tanpa grup, untuk uji empty state |
 
 Detail grup, rekening, status pembayaran, skenario uji, dan reset ada di [docs/DUMMY_DATA.md](docs/DUMMY_DATA.md).
 
@@ -208,13 +212,13 @@ Tombol reset tidak ditampilkan pada antarmuka pengguna. Untuk pengujian, buka `/
 
 - Autentikasi dan verifikasi pembayaran adalah **simulasi lokal**, bukan keamanan produksi.
 - OCR adalah **simulasi**; tidak ada pembacaan gambar/ML sungguhan.
-- Data tersimpan per browser/perangkat. **Tidak ada sinkronisasi** antar-HP atau antar-laptop.
+- Data tersimpan per browser/perangkat. Sinkronisasi lokal berjalan antar-tab pada origin yang sama, tetapi **tidak ada sinkronisasi** antar-HP/antar-laptop. Lihat `docs/REALTIME_SYNC.md`.
 - Tidak ada transfer uang nyata, email, SMS, atau push notification lintas perangkat.
 - Kapasitas LocalStorage terbatas (±5 MB); gambar disimpan di IndexedDB.
 - Nama, email, telepon, rekening, dan transaksi seluruhnya fiktif.
 - Audit visual Figma **sudah dilakukan** (55 frame, 36 perbandingan side-by-side yang dapat diregenerasi via `npm run qa:compare`). Alur utama sudah diimplementasikan; beberapa varian state digabung ke layar induk.
 - ID/EN sudah lengkap untuk landing dan autentikasi; halaman internal baru masih Bahasa Indonesia dan perluasan copy masuk backlog Phase 13.
-- Service worker memakai versi `v0.4.0`; versi cache harus dinaikkan setiap deploy aset.
+- Service worker memakai versi `v0.5.1`; versi cache harus dinaikkan setiap deploy aset.
 - QR undangan memakai QR statis; tautan teks sudah dinamis.
 
 ---
@@ -234,6 +238,7 @@ Tombol reset tidak ditampilkan pada antarmuka pengguna. Untuk pengujian, buka `/
 | [docs/IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md) | Status per phase |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Rencana & hasil pengujian (jujur, berbasis eksekusi) |
 | [docs/DUMMY_DATA.md](docs/DUMMY_DATA.md) | Akun, grup, pengeluaran, rekening, status pembayaran, skenario uji, reset data |
+| [docs/REALTIME_SYNC.md](docs/REALTIME_SYNC.md) | Arsitektur sinkronisasi lokal, batasan lintas perangkat, rekomendasi backend |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Local, LAN, Vercel, Netlify, PWA |
 | [docs/PHASE_01_REPORT.md](docs/PHASE_01_REPORT.md) | Laporan audit Figma & perencanaan |
 | [docs/PHASE_02_REPORT.md](docs/PHASE_02_REPORT.md) | Laporan design system, landing, auth, Beranda |

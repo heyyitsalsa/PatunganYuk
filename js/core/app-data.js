@@ -1,9 +1,64 @@
 /** Shared runtime access for internal pages. */
-import { Database } from "./db.js";
+import { Database, DB_KEY } from "./db.js";
 import { loadSeed } from "./seed.js";
+import { primeAvatarCache } from "./avatar.js";
+import { primeGroupAvatarCache } from "./group-avatar.js";
 import { getCurrentUser } from "../services/auth-service.js";
+import { formatRelativeTime } from "../utils/time.js";
 
 let dbPromise = null;
+let syncStarted = false;
+let channel = null;
+const tabId = `tab_${Math.random().toString(36).slice(2)}_${Date.now()}`;
+
+function emitDataChanged(detail) {
+  window.dispatchEvent(new CustomEvent("pyuk:data-changed", { detail }));
+}
+
+function startSync(db) {
+  if (syncStarted) return;
+  syncStarted = true;
+  db.subscribe((detail) => {
+    emitDataChanged(detail);
+    if (detail.source === "local" && channel) {
+      try {
+        channel.postMessage({ type: "data-changed", tabId, updatedAt: detail.updatedAt });
+      } catch {
+        // BroadcastChannel can fail in private mode.
+      }
+    }
+  });
+
+  if ("BroadcastChannel" in globalThis) {
+    try {
+      channel = new BroadcastChannel("pyuk-sync-v1");
+      channel.addEventListener("message", (event) => {
+        if (event.data?.type !== "data-changed" || event.data.tabId === tabId) return;
+        db.reloadFromStorage();
+      });
+    } catch {
+      channel = null;
+    }
+  }
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== DB_KEY || !event.newValue) return;
+    db.reloadFromStorage();
+  });
+
+  const refreshIfChanged = () => {
+    if (document.visibilityState === "visible") db.reloadFromStorage();
+  };
+  document.addEventListener("visibilitychange", refreshIfChanged);
+  window.addEventListener("focus", refreshIfChanged);
+}
+
+export function onDataChange(handler) {
+  if (typeof handler !== "function") return () => {};
+  const listener = (event) => handler(event.detail ?? {});
+  window.addEventListener("pyuk:data-changed", listener);
+  return () => window.removeEventListener("pyuk:data-changed", listener);
+}
 
 export function safeStorage() {
   try {
@@ -15,7 +70,16 @@ export function safeStorage() {
 
 export function getDb() {
   if (!dbPromise) {
-    dbPromise = new Database({ storage: safeStorage(), seedProvider: loadSeed }).init();
+    dbPromise = new Database({ storage: safeStorage(), seedProvider: loadSeed })
+      .init()
+      .then(async (db) => {
+        startSync(db);
+        await Promise.all([
+          primeAvatarCache(db.data.users),
+          primeGroupAvatarCache(db.data.groups),
+        ]);
+        return db;
+      });
   }
   return dbPromise;
 }
@@ -43,17 +107,7 @@ export function go(path) {
 }
 
 export function formatRelative(value, language = "id") {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const diff = date.getTime() - Date.now();
-  const formatter = new Intl.RelativeTimeFormat(language, { numeric: "auto" });
-  const minutes = Math.round(diff / 60000);
-  if (Math.abs(minutes) < 60) return formatter.format(minutes, "minute");
-  const hours = Math.round(minutes / 60);
-  if (Math.abs(hours) < 24) return formatter.format(hours, "hour");
-  const days = Math.round(hours / 24);
-  if (Math.abs(days) <= 7) return formatter.format(days, "day");
-  return new Intl.DateTimeFormat(language, { day: "numeric", month: "short", year: "numeric" }).format(date);
+  return formatRelativeTime(value, language);
 }
 
 export function badgeFor(status) {

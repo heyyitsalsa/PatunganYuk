@@ -1,13 +1,16 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer, badgeFor } from "../core/app-data.js";
+import { getDb, onDataChange, query, requireViewer, badgeFor } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
+import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { avatarHtml, escapeHtml } from "../utils/dom.js";
 import { formatIDR } from "../utils/money.js";
 import { formatDateID } from "../utils/date.js";
+import { sendPaymentReminders } from "../services/reminders.js";
 
 let db;
 let viewer;
+let suppressLocalRefresh = false;
 
 function renderBillMode() {
   let bill = db.find("expense_allocations", query("bill"));
@@ -54,7 +57,7 @@ function renderBillMode() {
     </div>
     <div class="stack" style="margin-top:14px">
       ${status === "rejected" ? `<a class="btn btn--primary btn--block" href="upload.html?bill=${bill.id}">Unggah Ulang Bukti</a>` : ""}
-      ${status === "verified" ? `<a class="btn btn--primary btn--block" href="index.html">Kembali ke Daftar Tagihan</a>` : `<a class="btn btn--secondary btn--block" href="transfer.html?bill=${bill.id}">Lihat Detail Transfer</a>`}
+      ${status === "verified" || status === "rejected" ? `<a class="btn btn--primary btn--block" href="index.html">Kembali ke Daftar Tagihan</a>` : `<a class="btn btn--secondary btn--block" href="index.html">Kembali ke Daftar Tagihan</a>`}
       <a class="btn btn--outline btn--block" href="../groups/detail.html?id=${group.id}">Buka Grup</a>
     </div>`;
   hydrateIcons(document.getElementById("status-content"));
@@ -105,7 +108,7 @@ function renderGroupMode() {
       <div class="card" style="padding:14px"><p class="card__meta"><span class="status-dot status-dot--green"></span>Sudah bayar</p><p class="card__amount">${verifiedCount} orang</p></div>
       <div class="card" style="padding:14px"><p class="card__meta"><span class="status-dot status-dot--orange"></span>Belum bayar</p><p class="card__amount">${unpaidCount} orang</p></div>
     </div>
-    <div class="section-head" style="margin-top:20px"><h2>Status anggota</h2><a class="link" href="index.html?groupId=${groupId}">Ingatkan semua</a></div>
+    <div class="section-head" style="margin-top:20px"><h2>Status anggota</h2><button class="link" type="button" data-remind-all>Ingatkan semua</button></div>
     <div class="detail-card">
       ${memberList.map((bill) => {
         const member = db.data.members.find((row) => row.id === bill.memberId);
@@ -119,14 +122,15 @@ function renderGroupMode() {
             : bill.status === "rejected"
               ? "Bukti ditolak"
               : "Belum bayar";
+        const canRemind = (bill.status === "rejected" || bill.status === "unpaid") && user?.id !== viewer.id;
         const badge = bill.status === "verified"
           ? '<span class="badge badge--paid">Sudah bayar</span>'
           : bill.status === "pending"
             ? '<span class="badge badge--pending">Menunggu</span>'
-            : bill.status === "rejected"
-              ? '<span class="badge badge--rejected">Ditolak</span>'
-              : '<span class="badge badge--pending">Ingatkan</span>';
-        return `<div class="status-member">${avatarHtml(user?.name ?? "?", { size: "md" })}<span class="status-member__body"><span class="status-member__name">${escapeHtml(user?.name ?? "Anggota")}${user?.id === viewer.id ? " (Kamu)" : ""}</span><span class="status-member__meta">${escapeHtml(meta)}</span></span><span class="status-member__side"><span class="status-member__amount">${formatIDR(bill.amount)}</span>${badge}</span></div>`;
+            : canRemind
+              ? `<button class="badge badge--${bill.status === "rejected" ? "rejected" : "pending"} badge--button" type="button" data-remind-member="${bill.memberId}">Ingatkan</button>`
+              : `<span class="badge badge--${bill.status === "rejected" ? "rejected" : "unpaid"}">${bill.status === "rejected" ? "Ditolak" : "Belum bayar"}</span>`;
+        return `<div class="status-member">${avatarHtml(user?.name ?? "?", { size: "md", user })}<span class="status-member__body"><span class="status-member__name">${escapeHtml(user?.name ?? "Anggota")}${user?.id === viewer.id ? " (Kamu)" : ""}</span><span class="status-member__meta">${escapeHtml(meta)}</span></span><span class="status-member__side"><span class="status-member__amount">${formatIDR(bill.amount)}</span>${badge}</span></div>`;
       }).join("") || '<p class="card__meta">Belum ada tagihan.</p>'}
     </div>
     <div class="section-head" style="margin-top:20px"><h2>Riwayat transaksi</h2></div>
@@ -137,6 +141,41 @@ function renderGroupMode() {
       }).join("") || '<p class="card__meta">Belum ada pembayaran terverifikasi.</p>'}
     </div>`;
   hydrateIcons(document.getElementById("status-content"));
+
+  const remind = (memberId = null) => {
+    const targets = memberList
+      .filter((row) => row.status === "unpaid" || row.status === "rejected")
+      .filter((row) => !memberId || row.memberId === memberId)
+      .map((row) => row.memberId);
+    if (!targets.length) {
+      showToast("Semua tagihan anggota sudah lunas.", { type: "info" });
+      return;
+    }
+    suppressLocalRefresh = true;
+    try {
+      const result = sendPaymentReminders(db, {
+        groupId,
+        actorUserId: viewer.id,
+        memberIds: memberId ? targets : null,
+      });
+      if (result.created.length) {
+        showToast("Berhasil mengingatkan anggota untuk menyelesaikan pembayaran.", { type: "success" });
+      } else if (!result.eligible) {
+        showToast("Tidak ada anggota lain yang perlu diingatkan.", { type: "info" });
+      } else {
+        showToast("Pengingat baru saja dikirim. Coba lagi beberapa menit lagi.", { type: "info" });
+      }
+    } catch (error) {
+      showToast(error.message ?? "Gagal mengirim pengingat.", { type: "danger" });
+    } finally {
+      setTimeout(() => { suppressLocalRefresh = false; }, 0);
+    }
+  };
+
+  document.querySelector("[data-remind-all]")?.addEventListener("click", () => remind());
+  document.querySelectorAll("[data-remind-member]").forEach((button) => {
+    button.addEventListener("click", () => remind(button.dataset.remindMember));
+  });
 }
 
 async function boot() {
@@ -146,8 +185,15 @@ async function boot() {
   const groupId = query("groupId");
   const back = groupId ? `../groups/detail.html?id=${groupId}` : "index.html";
   mountTopbar({ title: "Status Pembayaran", backHref: back });
-  if (groupId) renderGroupMode();
-  else renderBillMode();
+  const load = () => {
+    if (groupId) renderGroupMode();
+    else renderBillMode();
+  };
+  load();
+  onDataChange((detail) => {
+    if (detail.source === "local" && suppressLocalRefresh) return;
+    load();
+  });
 }
 
 boot();

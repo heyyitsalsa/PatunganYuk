@@ -1,9 +1,10 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer } from "../core/app-data.js";
+import { getDb, onDataChange, query, requireViewer } from "../core/app-data.js";
 import { userGroups, activeExpenses } from "../services/selectors.js";
 import { mountBottomNav, mountTopbar } from "../components/shell.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { escapeHtml, debounce } from "../utils/dom.js";
+import { groupAvatarClass, groupAvatarContent } from "../core/group-avatar.js";
 import { formatIDR } from "../utils/money.js";
 
 let db;
@@ -50,7 +51,7 @@ function render() {
       const count = activeExpenses(db.data, group.id).length;
       return `
         <button class="group-card" type="button" data-group-id="${group.id}" aria-label="Buka grup ${escapeHtml(group.name)}">
-          <span class="group-card__icon" style="--group-color:${group.color}">${iconSvg(group.icon || "users", { size: 26 })}</span>
+          <span class="group-card__icon ${groupAvatarClass(group)}" data-group-avatar="${escapeHtml(group.id)}" style="--group-color:${group.color}">${groupAvatarContent(group, { iconSize: 26 })}</span>
           <span class="group-card__body">
             <span class="group-card__name">${escapeHtml(group.name)}</span>
             <span class="group-card__meta">${group.memberCount} anggota · ${count} pengeluaran</span>
@@ -95,6 +96,10 @@ async function boot() {
   renderCounts();
   wire();
   render();
+  onDataChange(() => {
+    renderCounts();
+    render();
+  });
 }
 
 boot();

@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer, formatRelative, badgeFor } from "../core/app-data.js";
+import { getDb, onDataChange, query, requireViewer, formatRelative, badgeFor } from "../core/app-data.js";
 import {
   activeExpenses,
   groupCompletionChecklist,
@@ -16,10 +16,13 @@ import { avatarHtml, escapeHtml } from "../utils/dom.js";
 import { formatIDR } from "../utils/money.js";
 import { formatDateID } from "../utils/date.js";
 import { createId } from "../utils/id.js";
+import { mountRelativeTimes } from "../utils/time.js";
+import { renderGroupAvatarElement, updateGroupAvatar } from "../core/group-avatar.js";
 
 let db;
 let viewer;
 let groupId;
+let currentDetail = null;
 let sortAsc = false;
 
 const CATEGORY_ICON = {
@@ -43,7 +46,7 @@ function renderHero(detail) {
   const description = document.getElementById("group-description");
   description.textContent = group.description || "";
   description.hidden = !group.description;
-  document.getElementById("group-icon").innerHTML = iconSvg(group.icon || "users", { size: 28 });
+  renderGroupAvatarElement(document.getElementById("group-icon"), group, { iconSize: 28 });
   document.getElementById("group-total").textContent = formatIDR(groupTotal(db.data, groupId));
 
   const bills = userBills(db.data, viewer.id, { includeSettled: true }).filter((row) => row.bill.groupId === groupId);
@@ -76,7 +79,7 @@ function renderMembers(detail) {
   host.innerHTML =
     members.map((member) => `
       <div class="group-member">
-        ${avatarHtml(member.user?.name ?? "?", { size: "lg" })}
+        ${avatarHtml(member.user?.name ?? "?", { size: "lg", user: member.user })}
         <span class="group-member__name">${escapeHtml((member.user?.name ?? "?").split(/\s+/)[0])}</span>
       </div>`).join("") +
     (more > 0 ? `<div class="group-member"><span class="avatar avatar--lg" style="--avatar-bg:#F7FAF8;--avatar-fg:#596D62">+${more}</span><span class="group-member__name">Lainnya</span></div>` : "");
@@ -119,6 +122,7 @@ function activityText(activity) {
     group_created: ["users", `${actor} membuat grup`],
     split_saved: ["divide", `${actor} menyimpan pembagian`],
     group_completed: ["check-circle", "Grup diselesaikan"],
+    payment_reminder_sent: ["bell", `${actor} mengirim pengingat pembayaran`],
   };
   return map[activity.type] ?? ["history", "Aktivitas baru"];
 }
@@ -134,10 +138,11 @@ function renderActivities() {
     const [icon, title] = activityText(activity);
     return `<div class="list-item">
       <span class="list-item__icon">${iconSvg(icon, { size: 18 })}</span>
-      <span class="list-item__body"><span class="list-item__title">${escapeHtml(title)}</span><span class="list-item__meta">${formatRelative(activity.createdAt)}</span></span>
+      <span class="list-item__body"><span class="list-item__title">${escapeHtml(title)}</span><span class="list-item__meta"><time datetime="${escapeHtml(activity.createdAt)}" data-relative-time>${formatRelative(activity.createdAt, document.documentElement.lang)}</time></span></span>
     </div>`;
   }).join("");
   hydrateIcons(host);
+  mountRelativeTimes(host);
 }
 
 function canManageGroup(detail) {
@@ -148,11 +153,15 @@ function openMembersSheet(detail) {
   const body = `
     <div class="list">
       ${detail.members.map((member) => `<div class="list-item">
-        ${avatarHtml(member.user?.name ?? "?", { size: "md" })}
+        ${avatarHtml(member.user?.name ?? "?", { size: "md", user: member.user })}
         <div class="list-item__body"><p class="list-item__title">${escapeHtml(member.user?.name ?? "?")}${member.userId === viewer.id ? " (Kamu)" : ""}</p><p class="list-item__meta">${member.role === "owner" ? "Owner" : member.role === "admin" ? "Admin" : "Anggota"}</p></div>
       </div>`).join("")}
     </div>
-    ${canManageGroup(detail) ? `<button class="btn btn--secondary btn--block" type="button" data-invite-members style="margin-top:14px">Undang anggota</button>` : ""}
+    ${canManageGroup(detail) ? `
+      <button class="btn btn--secondary btn--block" type="button" data-invite-members style="margin-top:14px">Undang anggota</button>
+      <button class="btn btn--outline btn--block" type="button" data-change-group-photo style="margin-top:8px">Ubah foto grup</button>
+      <input type="file" id="group-photo-input" accept="image/jpeg,image/png,image/webp" hidden>
+    ` : ""}
   `;
   const sheet = openSheet({
     title: "Anggota grup",
@@ -162,6 +171,20 @@ function openMembersSheet(detail) {
   sheet.root.querySelector("[data-invite-members]")?.addEventListener("click", () => {
     sheet.close();
     openInviteSheet(detail);
+  });
+  sheet.root.querySelector("[data-change-group-photo]")?.addEventListener("click", () => {
+    sheet.root.querySelector("#group-photo-input")?.click();
+  });
+  sheet.root.querySelector("#group-photo-input")?.addEventListener("change", async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      await updateGroupAvatar(db, { groupId, file, userId: viewer.id });
+      sheet.close();
+      showToast("Foto grup diperbarui.", { type: "success" });
+    } catch (error) {
+      showToast(error.message ?? "Gagal memperbarui foto grup.", { type: "danger" });
+    }
   });
 }
 
@@ -174,7 +197,7 @@ function openInviteSheet(detail) {
   const candidates = db.data.users.filter((user) => !memberIds.has(user.id));
   const body = candidates.length
     ? `<div class="list">${candidates.map((user) => `<div class="list-item">
-        ${avatarHtml(user.name, { size: "md" })}
+        ${avatarHtml(user.name, { size: "md", user })}
         <div class="list-item__body"><p class="list-item__title">${escapeHtml(user.name)}</p><p class="list-item__meta">${escapeHtml(user.email)}</p></div>
         <button class="btn btn--secondary btn--sm" type="button" data-invite-user="${user.id}">Undang</button>
       </div>`).join("")}</div>`
@@ -295,6 +318,35 @@ async function completeGroup(detail) {
   setTimeout(() => location.reload(), 500);
 }
 
+function updateCompleteButton(detail) {
+  const completeButton = document.getElementById("complete-group");
+  if (!completeButton) return;
+  completeButton.hidden = false;
+  completeButton.disabled = false;
+  completeButton.onclick = null;
+  completeButton.querySelector(".complete-group-btn__title").textContent = "Selesaikan Grup";
+  completeButton.querySelector(".complete-group-btn__meta").textContent = "Lihat rekap akhir dan status kewajiban";
+  if (detail.group.status === "completed") {
+    completeButton.disabled = true;
+    completeButton.querySelector(".complete-group-btn__title").textContent = "Grup sudah selesai";
+    completeButton.querySelector(".complete-group-btn__meta").textContent = "Grup ini bersifat read-only.";
+  } else if (detail.viewerRole !== "owner") {
+    completeButton.hidden = true;
+  } else {
+    completeButton.onclick = () => location.href = `complete.html?id=${groupId}`;
+  }
+}
+
+function renderDetail(detail) {
+  currentDetail = detail;
+  renderHero(detail);
+  renderMembers(detail);
+  renderExpenses();
+  renderActivities();
+  hydrateIcons(document);
+  updateCompleteButton(detail);
+}
+
 async function boot() {
   db = await getDb();
   viewer = requireViewer(db, location.pathname + location.search);
@@ -307,11 +359,7 @@ async function boot() {
     return;
   }
 
-  renderHero(detail);
-  renderMembers(detail);
-  renderExpenses();
-  renderActivities();
-  hydrateIcons(document);
+  renderDetail(detail);
 
   document.getElementById("add-expense").href = `../expenses/add.html?groupId=${groupId}`;
   document.getElementById("see-status").addEventListener("click", () => {
@@ -320,23 +368,17 @@ async function boot() {
   document.getElementById("my-bill").addEventListener("click", () => {
     location.href = `../payments/index.html?groupId=${groupId}`;
   });
-  document.getElementById("manage-members").addEventListener("click", () => openMembersSheet(detail));
-  document.getElementById("group-menu").addEventListener("click", () => openMembersSheet(detail));
+  document.getElementById("manage-members").addEventListener("click", () => openMembersSheet(currentDetail));
+  document.getElementById("group-menu").addEventListener("click", () => openMembersSheet(currentDetail));
   document.getElementById("sort-expenses").addEventListener("click", () => {
     sortAsc = !sortAsc;
     renderExpenses();
   });
 
-  const completeButton = document.getElementById("complete-group");
-  if (detail.group.status === "completed") {
-    completeButton.disabled = true;
-    completeButton.querySelector(".complete-group-btn__title").textContent = "Grup sudah selesai";
-    completeButton.querySelector(".complete-group-btn__meta").textContent = "Grup ini bersifat read-only.";
-  } else if (detail.viewerRole !== "owner") {
-    completeButton.hidden = true;
-  } else {
-    completeButton.addEventListener("click", () => location.href = `complete.html?id=${groupId}`);
-  }
+  onDataChange(() => {
+    const refreshed = groupDetail(db.data, groupId, viewer.id);
+    if (refreshed) renderDetail(refreshed);
+  });
 }
 
 boot();

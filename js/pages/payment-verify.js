@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer } from "../core/app-data.js";
+import { getDb, onDataChange, query, requireViewer } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { confirmDialog, openOverlay } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
@@ -125,8 +125,10 @@ async function boot() {
   const debtor = db.data.users.find((user) => user.id === member?.userId);
   mountTopbar({ title: "Verifikasi Pembayaran", backHref: "index.html" });
 
-  if (payment.toUserId !== viewer.id) {
-    document.getElementById("verify-content").innerHTML = `<div class="state state--error"><div class="state__icon">!</div><h1 class="state__title">Bukan penerima pembayaran</h1><p class="state__text">Hanya penerima atau penanggung dana terkait yang dapat memverifikasi bukti ini.</p><div class="state__actions"><a class="btn btn--primary btn--block" href="index.html">Kembali ke tagihan</a></div></div>`;
+  const isExpensePayer = expense?.payerUserId === viewer.id;
+  const isBillPayee = bill?.payerUserId === viewer.id;
+  if (payment.toUserId !== viewer.id || !isExpensePayer || !isBillPayee) {
+    document.getElementById("verify-content").innerHTML = `<div class="state state--error"><div class="state__icon">!</div><h1 class="state__title">Bukan penerima pembayaran</h1><p class="state__text">Hanya penanggung dana pada pengeluaran ini yang dapat memverifikasi bukti pembayaran.</p><div class="state__actions"><a class="btn btn--primary btn--block" href="index.html">Kembali ke tagihan</a></div></div>`;
     return;
   }
   if (payment.status !== "pending") {
@@ -163,7 +165,7 @@ async function boot() {
   document.getElementById("verify-content").innerHTML = `
     <div class="detail-card">
       <div class="cluster" style="gap:10px">
-        ${avatarHtml(debtor?.name ?? "?", { size: "lg" })}
+        ${avatarHtml(debtor?.name ?? "?", { size: "lg", user: debtor })}
         <div style="flex:1"><p class="card__meta">Pembayaran dari</p><p class="card__title">${escapeHtml(debtor?.name ?? "Pengirim")}</p><p class="card__meta">Untuk ${escapeHtml(expense?.title ?? "pengeluaran")}</p></div>
         <span class="badge badge--pending">Menunggu</span>
       </div>
@@ -191,6 +193,13 @@ async function boot() {
       body: `<div class="proof-viewer" style="margin:0">${proofHtml}</div>`,
       actions: [{ label: "Tutup", variant: "primary" }],
     });
+  });
+
+  onDataChange(() => {
+    const latest = db.find("payments", payment.id);
+    if (latest && latest.status !== "pending") {
+      location.replace(`status.html?bill=${bill?.id ?? ""}&payment=${payment.id}`);
+    }
   });
 }
 

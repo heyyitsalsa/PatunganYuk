@@ -100,6 +100,7 @@ export function signUp(
     phone: String(phone ?? "").trim(),
     password: String(password),
     avatarMediaId: null,
+    avatarDataUrl: null,
     avatarColor: "#7840B8",
     settings: structuredClone(DEFAULT_SETTINGS),
     createdAt: now,
@@ -219,6 +220,11 @@ export function updateProfile(db, userId, patch, { now = nowIso() } = {}) {
     next.phone = String(patch.phone).trim();
   }
   if (patch.avatarMediaId !== undefined) next.avatarMediaId = patch.avatarMediaId;
+  if (patch.avatarDataUrl !== undefined) {
+    const value = String(patch.avatarDataUrl ?? "");
+    if (value && !value.startsWith("data:image/")) throw new AuthError("Foto profil tidak valid", "INVALID_AVATAR");
+    next.avatarDataUrl = value;
+  }
   return db.update("users", userId, { ...next, updatedAt: now });
 }
 

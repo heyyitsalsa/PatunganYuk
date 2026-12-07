@@ -1,6 +1,6 @@
 # VISUAL AUDIT — PatunganYuk
 
-**Tanggal:** 5 Desember 2026
+**Tanggal:** 7 Desember 2026
 **Sumber desain:** Figma `PatunganYuk` (`v8gZd55KqtnuRx5BEoAHzV`)
 **Viewport acuan:** 440 × 956 (frame Figma)
 **Status:** ✅ Audit & implementasi visual selesai untuk seluruh route utama; fidelity pass lanjutan 5 Desember 2026 menutup selisih struktural utama. Beberapa varian state masih digabung ke layar induk.
@@ -91,6 +91,13 @@
 | 46 | Tombol simulasi OCR tampil di kamera | Dihapus dari UI; kegagalan hanya untuk pengujian via `?demoFail=1` |
 | 47 | Bottom nav/FAB desktop tidak sejajar dengan app frame | Max-width disamakan pada 1440–1920 |
 | 48 | Bottom nav menutupi field saat keyboard virtual | Bottom nav/sticky/FAB disembunyikan saat keyboard aktif |
+| 49 | Halaman Profil masih menampilkan tombol Back | Back dihapus; subhalaman mempertahankan Back |
+| 50 | Foto profil hanya muncul di sebagian halaman | Avatar memakai satu sumber `avatarDataUrl`/cache di semua komponen |
+| 51 | Biaya tambahan hanya nominal | Kontrol `%`/`Rp` + hasil perhitungan per baris |
+| 52 | Empty state Riwayat terlalu kecil | Card penuh dengan padding/tinggi proporsional |
+| 53 | Tombol Detail Transfer terlalu rapat | Stack gap 16px |
+| 54 | Label/metadata memakai px tidak konsisten | Skala typography semantik diterapkan lintas komponen |
+| 55 | “Ingatkan” adalah tautan keluar halaman | Tombol di tempat + toast + notifikasi + dedupe |
 
 ---
 
@@ -199,7 +206,7 @@ Screenshot implementasi: `docs/qa/pages/`.
 
 | Uji | Hasil |
 |---|---|
-| `npm test` | 65/65 lulus |
+| `npm test` | 75/75 lulus |
 | `scripts/qa-pages.mjs` | 32/32 route, 0 console error, 0 overflow |
 | `scripts/qa-flow-expense.mjs` | manual → split → payer → detail, 3 tagihan, total 40.000 |
 | `scripts/qa-flow-item-split.mjs` | item-based, 2 item allocation, total 70.000 |

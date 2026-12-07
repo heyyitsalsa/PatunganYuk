@@ -1,9 +1,10 @@
 import "../../js/app.js";
-import { getDb, requireViewer, formatRelative } from "../core/app-data.js";
+import { getDb, onDataChange, requireViewer, formatRelative } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { escapeHtml } from "../utils/dom.js";
+import { mountRelativeTimes } from "../utils/time.js";
 
 let db;
 let viewer;
@@ -42,7 +43,7 @@ function card(notification) {
     <span class="notif-card__body">
       <span class="notif-card__title">${escapeHtml(notification.title)}</span>
       <span class="notif-card__text">${escapeHtml(notification.body)}</span>
-      <span class="notif-card__time">${formatRelative(notification.createdAt)}</span>
+      <span class="notif-card__time"><time datetime="${escapeHtml(notification.createdAt)}" data-relative-time>${formatRelative(notification.createdAt, document.documentElement.lang)}</time></span>
     </span>
     ${notification.isRead ? "" : '<span class="notif-card__dot" aria-hidden="true"></span>'}
   </button>`;
@@ -63,6 +64,7 @@ function render() {
     ${unread.length ? `<p class="notif-section-title">Baru</p><div class="notif-list">${unread.map(card).join("")}</div>` : ""}
     ${read.length ? `<p class="notif-section-title">Sebelumnya</p><div class="notif-list">${read.map(card).join("")}</div>` : ""}`;
   hydrateIcons(host);
+  mountRelativeTimes(host);
 
   host.querySelectorAll("[data-notif]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -91,6 +93,7 @@ async function boot() {
       : "",
   });
   render();
+  onDataChange(() => render());
   document.getElementById("mark-all")?.addEventListener("click", () => {
     db.transaction((data) => {
       data.notifications.filter((notification) => notification.userId === viewer.id).forEach((notification) => { notification.isRead = true; });

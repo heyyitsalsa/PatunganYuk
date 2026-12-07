@@ -1,4 +1,5 @@
 import { hydrateIcons } from "./icons.js";
+import { goBack } from "../core/navigation.js";
 
 const ITEMS = [
   { key: "home", label: "Beranda", icon: "home" },
@@ -45,9 +46,7 @@ export function topbarHtml({ title, backHref = "", action = "", back = true } = 
     <header class="topbar">
       ${!back
         ? "<span></span>"
-        : backHref
-          ? `<a class="btn btn--icon" href="${backHref}" aria-label="Kembali"><span data-icon="arrow-left" data-icon-size="18"></span></a>`
-          : `<button class="btn btn--icon" type="button" data-back aria-label="Kembali"><span data-icon="arrow-left" data-icon-size="18"></span></button>`}
+        : `<button class="btn btn--icon" type="button" data-back data-fallback="${String(backHref).replaceAll("&", "&amp;").replaceAll('"', "&quot;")}" aria-label="Kembali"><span data-icon="arrow-left" data-icon-size="18"></span></button>`}
       <p class="topbar__title">${title ?? ""}</p>
       <div class="topbar__action">${action}</div>
     </header>
@@ -59,6 +58,8 @@ export function mountTopbar({ title, backHref = "", action = "", back = true } =
   if (!host) return null;
   host.innerHTML = topbarHtml({ title, backHref, action, back });
   hydrateIcons(host);
-  host.querySelector("[data-back]")?.addEventListener("click", () => history.back());
+  host.querySelector("[data-back]")?.addEventListener("click", (event) => {
+    goBack(event.currentTarget.dataset.fallback || "");
+  });
   return host;
 }

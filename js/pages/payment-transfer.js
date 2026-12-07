@@ -73,7 +73,7 @@ async function boot() {
   document.getElementById("transfer-title").textContent = expense.title;
   document.getElementById("transfer-subtitle").textContent = `${group.name} · Bagian ${viewer.name}`;
   document.getElementById("transfer-payee").innerHTML = `
-    ${avatarHtml(creditor?.name ?? "?", { size: "lg" })}
+    ${avatarHtml(creditor?.name ?? "?", { size: "lg", user: creditor })}
     <div><p class="transfer-payee__name">${escapeHtml(creditor?.name ?? "Penerima")}</p><p class="transfer-payee__meta">Penanggung dana</p></div>`;
   document.getElementById("transfer-info").innerHTML = `
     <div class="transfer-info__row"><span>Bank</span><strong>${escapeHtml(destination?.bankName ?? "Belum diatur")}</strong></div>

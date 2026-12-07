@@ -1,5 +1,13 @@
 # DESIGN SYSTEM — PatunganYuk
 
+> **Typography scale (7 Desember 2026):** hierarchy is standardized through
+> semantic tokens in `css/variables.css` (`--type-page-title`, `--type-section`,
+> `--type-card-title`, `--type-body`, `--type-label`, `--type-meta`,
+> `--type-badge`, `--type-amount`) and normalized selectors in `css/components.css`.
+> Rules: page title 16/800, section 16/800, card title 14/700, body/input 14/400,
+> label 12/700, meta/caption 11/400, badge 10/700, amount 14/700. Home group amount
+> stays 16/700 because it is the primary nominal in that card.
+
 **Sumber:** Figma `PatunganYuk` (`v8gZd55KqtnuRx5BEoAHzV`), diverifikasi 5 Desember 2026.
 **Status:** ✅ Token nyata, bukan asumsi.
 

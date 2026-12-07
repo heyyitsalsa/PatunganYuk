@@ -6,8 +6,9 @@ import { updateProfile } from "../services/auth-service.js";
 import { hydrateIcons } from "../components/icons.js";
 import { getMediaUrl, compressImage, putMedia, validateImageFile } from "../core/media.js";
 import { createId } from "../utils/id.js";
-import { initials } from "../utils/dom.js";
+import { avatarInnerHtml, avatarSrc } from "../utils/dom.js";
 import { enhanceDateInputs } from "../utils/date-field.js";
+import { fileToAvatarDataUrl, publishAvatarChange } from "../core/avatar.js";
 
 let db;
 let viewer;
@@ -18,22 +19,24 @@ async function renderAvatar() {
   const host = document.getElementById("edit-avatar");
   host.style.setProperty("--avatar-bg", "#F0ECFF");
   host.style.setProperty("--avatar-fg", viewer.avatarColor || "#6850C5");
+  host.dataset.avatarUser = viewer.id;
   if (newAvatarBlob) {
     host.innerHTML = `<img src="${URL.createObjectURL(newAvatarBlob)}" alt="Foto profil baru" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
     return;
   }
-  if (avatarMediaId) {
+  let url = avatarSrc(viewer);
+  if (!url && avatarMediaId) {
     try {
-      const url = await getMediaUrl(avatarMediaId);
-      if (url) {
-        host.innerHTML = `<img src="${url}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
-        return;
-      }
+      url = await getMediaUrl(avatarMediaId);
     } catch {
       // fallback
     }
   }
-  host.textContent = initials(viewer.name);
+  if (url) {
+    host.innerHTML = `<img src="${url}" alt="Foto profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+    return;
+  }
+  host.innerHTML = avatarInnerHtml(viewer.name, { user: viewer });
   host.style.display = "grid";
   host.style.placeItems = "center";
   host.style.fontSize = "30px";
@@ -48,6 +51,7 @@ async function save() {
   try {
     if (name.length < 2) throw new Error("Nama minimal 2 karakter.");
     let mediaId = avatarMediaId;
+    let avatarDataUrl = viewer.avatarDataUrl ?? null;
     if (newAvatarBlob) {
       mediaId = createId("med");
       await putMedia({
@@ -59,9 +63,12 @@ async function save() {
         ownerUserId: viewer.id,
         createdAt: new Date().toISOString(),
       });
+      avatarDataUrl = await fileToAvatarDataUrl(newAvatarBlob, { maxSize: 256, quality: 0.82 });
     }
-    updateProfile(db, viewer.id, { name, phone, avatarMediaId: mediaId });
+    updateProfile(db, viewer.id, { name, phone, avatarMediaId: mediaId, avatarDataUrl });
     db.update("users", viewer.id, { birthDate });
+    viewer = { ...viewer, name, phone, avatarMediaId: mediaId, avatarDataUrl, birthDate };
+    if (avatarDataUrl) publishAvatarChange(viewer.id, avatarDataUrl);
     showToast("Profil berhasil disimpan.", { type: "success" });
     setTimeout(() => location.href = "index.html", 450);
   } catch (err) {

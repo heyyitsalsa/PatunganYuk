@@ -1,10 +1,11 @@
 import "../../js/app.js";
-import { getDb, requireViewer, badgeFor } from "../core/app-data.js";
+import { formatRelative, getDb, onDataChange, requireViewer, badgeFor } from "../core/app-data.js";
 import { mountBottomNav, mountTopbar } from "../components/shell.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
 import { escapeHtml } from "../utils/dom.js";
 import { formatIDR, sum } from "../utils/money.js";
 import { formatDateID } from "../utils/date.js";
+import { mountRelativeTimes } from "../utils/time.js";
 
 let db;
 let viewer;
@@ -56,7 +57,13 @@ function render() {
   const host = document.getElementById("history-list");
   const rows = filteredExpenses().sort((a, b) => (a.date < b.date ? 1 : -1));
   if (!rows.length) {
-    host.innerHTML = `<div class="state state--empty" style="margin-top:20px"><h2 class="state__title">Belum ada riwayat</h2><p class="state__text">Transaksi yang kamu ikuti akan muncul di sini.</p></div>`;
+    host.innerHTML = `<div class="history-empty card">
+      <span class="state__icon">${iconSvg("history", { size: 30 })}</span>
+      <h2 class="state__title">Belum ada riwayat</h2>
+      <p class="state__text">Transaksi yang kamu ikuti akan muncul di sini.</p>
+      <a class="btn btn--secondary btn--sm" href="../expenses/add.html">Tambah pengeluaran</a>
+    </div>`;
+    hydrateIcons(host);
     return;
   }
   const grouped = new Map();
@@ -78,13 +85,14 @@ function render() {
           <span class="history-expense__group" style="background:${group?.color ?? "#16A36A"}1A;color:var(--color-ink-900)">${escapeHtml(group?.name ?? "Grup")}</span>
           <span class="history-expense__title">${escapeHtml(expense.title)}</span>
           <span class="history-expense__meta">Dibuat ${escapeHtml(creator?.name ?? "-")} · Ditalangi ${escapeHtml(payer?.name ?? "-")}</span>
-          <span class="history-expense__meta">${formatDateID(expense.date)}</span>
+          <span class="history-expense__meta">${formatDateID(expense.date)} · <time datetime="${escapeHtml(expense.createdAt)}" data-relative-time>${formatRelative(expense.createdAt, document.documentElement.lang)}</time></span>
         </span>
         <span class="history-expense__side"><span class="history-expense__amount">${formatIDR(expense.totals.total)}</span><span style="display:inline-flex;margin-top:4px">${badgeFor(billStatus(expense))}</span></span>
       </button>`;
     }).join("")}`;
   }).join("");
   hydrateIcons(host);
+  mountRelativeTimes(host);
   host.querySelectorAll("[data-expense]").forEach((button) => {
     button.addEventListener("click", () => location.href = `../expenses/detail.html?id=${button.dataset.expense}`);
   });
@@ -96,12 +104,19 @@ async function boot() {
   if (!viewer) return;
   mountTopbar({ title: "Riwayat", back: false });
   mountBottomNav({ active: "history", base: ".." });
-  const memberGroupIds = new Set(db.data.members.filter((member) => member.userId === viewer.id && member.status === "active").map((member) => member.groupId));
-  groups = db.data.groups.filter((group) => memberGroupIds.has(group.id));
-  expenses = db.data.expenses.filter((expense) => memberGroupIds.has(expense.groupId) && !expense.deletedAt && expense.splitStatus === "final");
-  renderOptions();
-  renderSummary();
-  render();
+  const load = () => {
+    const memberGroupIds = new Set(db.data.members.filter((member) => member.userId === viewer.id && member.status === "active").map((member) => member.groupId));
+    groups = db.data.groups.filter((group) => memberGroupIds.has(group.id));
+    expenses = db.data.expenses.filter((expense) => memberGroupIds.has(expense.groupId) && !expense.deletedAt && expense.splitStatus === "final");
+    renderOptions();
+    document.getElementById("filter-group").value = filterGroup;
+    document.getElementById("filter-month").value = filterMonth;
+    document.getElementById("filter-status").value = filterStatus;
+    renderSummary();
+    render();
+  };
+  load();
+  onDataChange(load);
   document.getElementById("filter-group").addEventListener("change", (event) => { filterGroup = event.target.value; render(); });
   document.getElementById("filter-month").addEventListener("change", (event) => { filterMonth = event.target.value; render(); });
   document.getElementById("filter-status").addEventListener("change", (event) => { filterStatus = event.target.value; render(); });

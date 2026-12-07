@@ -57,8 +57,8 @@ test("real seed persists across a second database instance", async () => {
 
   const first = new Database({ storage, seedProvider });
   await first.init();
-  assert.equal(first.data.users.length, 5);
-  assert.equal(first.data.expenses.length, 6);
+  assert.equal(first.data.users.length, realSeed().users.length);
+  assert.equal(first.data.expenses.length, realSeed().expenses.length);
   assert.equal(first.data.expense_allocations.length, 17);
 
   const second = new Database({ storage, seedProvider });

@@ -1,5 +1,5 @@
 import "../../js/app.js";
-import { getDb, query, requireViewer, badgeFor } from "../core/app-data.js";
+import { getDb, onDataChange, query, requireViewer, badgeFor } from "../core/app-data.js";
 import { mountTopbar } from "../components/shell.js";
 import { showToast } from "../components/toast.js";
 import { hydrateIcons, iconSvg } from "../components/icons.js";
@@ -70,7 +70,7 @@ function render() {
         <span><span class="bill-card__label">Tagihan kamu</span><br><strong class="bill-card__amount">${formatIDR(row.bill.payableAmount)}</strong></span>
       </div>
       <div class="bill-payee">
-        ${avatarHtml(row.creditor?.name ?? "?", { size: "sm" })}
+        ${avatarHtml(row.creditor?.name ?? "?", { size: "sm", user: row.creditor })}
         <span class="bill-payee__body"><span class="bill-payee__name">Bayar kepada ${escapeHtml(row.creditor?.name ?? "penerima")}</span><span class="bill-payee__meta">${bank ? `${escapeHtml(bank.bankName)} · ${escapeHtml(bank.accountNumber)}` : "Rekening belum diatur"}</span></span>
         ${bank ? `<button class="btn btn--icon" type="button" data-copy="${escapeHtml(bank.accountNumber)}" aria-label="Salin nomor rekening">${iconSvg("copy", { size: 16 })}</button>` : ""}
       </div>
@@ -95,16 +95,20 @@ async function boot() {
   mountTopbar({ title: "Daftar Tagihan", backHref: back });
   hydrateIcons(document);
 
-  bills = userBills(db.data, viewer.id, { includeSettled: true })
-    .filter((row) => !groupId || row.bill.groupId === groupId);
-  renderSummary();
+  const load = () => {
+    bills = userBills(db.data, viewer.id, { includeSettled: true })
+      .filter((row) => !groupId || row.bill.groupId === groupId);
+    renderSummary();
+    render();
+  };
   document.querySelectorAll("[data-filter]").forEach((tab) => {
     tab.addEventListener("click", () => {
       filter = tab.dataset.filter;
       render();
     });
   });
-  render();
+  load();
+  onDataChange(load);
 }
 
 boot();

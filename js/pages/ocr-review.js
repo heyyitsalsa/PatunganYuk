@@ -7,12 +7,14 @@ import { escapeHtml } from "../utils/dom.js";
 import { formatIDR, parseIDR } from "../utils/money.js";
 import { enhanceDateInputs } from "../utils/date-field.js";
 import { calculateDraft, loadDraft, saveDraft } from "../services/expense-draft.js";
+import { initFeeInputs } from "../services/expense-fees.js";
 import { getMediaUrl } from "../core/media.js";
 
 let db;
 let viewer;
 let draft;
 let items = [];
+let feeControls = null;
 
 function readItems() {
   return [...document.querySelectorAll("[data-item-index]")].map((row) => ({
@@ -36,21 +38,20 @@ function renderItems() {
   hydrateIcons(host);
 }
 
-function fee(name) {
-  return parseIDR(document.getElementById(`fee-${name}`).value);
+function itemsSubtotal(rows = readItems()) {
+  return rows.reduce((sum, item) => sum + (Number(item.qty) || 1) * (Number(item.unitPrice) || 0), 0);
 }
 
 function recalc() {
   try {
+    const rows = readItems();
+    const subtotal = itemsSubtotal(rows);
+    feeControls?.refresh(subtotal);
+    const feeState = feeControls?.read(subtotal) ?? { adjustments: {}, errors: [] };
+    if (feeState.errors?.length) throw new Error(feeState.errors[0]);
     const result = calculateDraft({
-      items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      items: rows,
+      adjustments: feeState.adjustments,
     });
     document.getElementById("draft-total").textContent = formatIDR(result.totals.total);
     document.querySelector("[data-form-error]").classList.remove("is-visible");
@@ -79,6 +80,9 @@ async function submit() {
   button.disabled = true;
   button.textContent = "Menyimpan…";
   try {
+    const rows = readItems();
+    const feeState = feeControls?.read(itemsSubtotal(rows)) ?? { adjustments: {}, feeInputs: {} };
+    if (feeState.errors?.length) throw new Error(feeState.errors[0]);
     const result = saveDraft(db, {
       expenseId: draft.expense.id,
       groupId: draft.expense.groupId,
@@ -87,14 +91,9 @@ async function submit() {
       date: document.getElementById("expense-date").value,
       source: "ocr",
       receiptMediaId: draft.expense.receiptMediaId,
-      items: readItems(),
-      adjustments: {
-        taxAmount: fee("tax"),
-        serviceAmount: fee("service"),
-        discountAmount: fee("discount"),
-        tipAmount: fee("tip"),
-        otherAmount: fee("other"),
-      },
+      items: rows,
+      adjustments: feeState.adjustments,
+      feeInputs: feeState.feeInputs,
       note: "Hasil simulasi OCR",
     });
     location.href = draft.expense.groupId
@@ -131,15 +130,11 @@ async function boot() {
 
   document.getElementById("expense-title").value = draft.expense.title;
   document.getElementById("expense-date").value = draft.expense.date;
-  document.getElementById("fee-tax").value = draft.expense.adjustments.taxAmount || "";
-  document.getElementById("fee-service").value = draft.expense.adjustments.serviceAmount || "";
-  document.getElementById("fee-discount").value = draft.expense.adjustments.discountAmount || "";
-  document.getElementById("fee-tip").value = draft.expense.adjustments.tipAmount || "";
-  document.getElementById("fee-other").value = draft.expense.adjustments.otherAmount || "";
   items = draft.items.map((item) => ({ name: item.name, qty: item.qty, unitPrice: item.unitPrice }));
   if (!items.length) items = [{ name: "", qty: 1, unitPrice: 0 }];
   enhanceDateInputs();
   renderItems();
+  feeControls = initFeeInputs(document, draft.expense.adjustments, itemsSubtotal(), recalc);
   recalc();
 
   const previewWrap = document.getElementById("receipt-preview-wrap");
@@ -182,7 +177,6 @@ async function boot() {
     renderItems();
     recalc();
   });
-  document.querySelectorAll(".fee-row input").forEach((input) => input.addEventListener("input", recalc));
   document.getElementById("draft-submit").addEventListener("click", submit);
 }
 

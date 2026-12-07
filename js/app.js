@@ -3,6 +3,7 @@
  */
 import { hydrateIcons } from "./components/icons.js";
 import { initLanguage, mountLanguageToggle } from "./core/i18n.js";
+import { initNavigation } from "./core/navigation.js";
 import { showToast } from "./components/toast.js";
 
 const SPLASH_KEY = "pyuk.splashSeen";
@@ -107,6 +108,7 @@ function setupKeyboardInsets() {
 }
 
 export function bootstrap({ splash = true } = {}) {
+  initNavigation();
   hydrateIcons(document);
   initLanguage({ storage: safeStorage() });
   setupKeyboardInsets();

@@ -227,7 +227,8 @@ Aturan:
 4. "Tandai semua dibaca".
 5. Filter: semua / belum dibaca.
 6. Riwayat: tab Pembayaran & Aktivitas; filter grup; pencarian.
-7. Empty state dengan penjelasan.
+7. Relative time memakai detik (<60s), menit, jam, lalu hari; diperbarui otomatis tanpa refresh.
+8. Empty state dengan card proporsional dan CTA.
 
 ---
 
@@ -255,9 +256,12 @@ Aturan:
 
 ## 13. Navigasi & back behavior
 
-- Bottom nav: Beranda, Grup, Tagihan, Riwayat, Profil (5 item; bila Figma 4, sesuaikan).
-- Back: kembali ke halaman sebelumnya; jika tidak ada histori → parent yang jelas (bukan loop).
-- Modal/sheet: tombol back browser menutup overlay terlebih dahulu (history state), bukan meninggalkan halaman.
+- Bottom nav: Beranda, Grup, Tambah, Riwayat, Profil.
+- Back memakai route stack per tab (`js/core/navigation.js`): kembali ke halaman logis sebelumnya, mendukung browser Back/Forward, dan memakai fallback parent bila halaman dibuka langsung.
+- Contoh: Beranda → Tambah → Manual → Back → Tambah → Back → Beranda.
+- `pages/expenses/add.html` yang dibuka langsung memakai fallback Beranda.
+- Parameter `groupId`, `expenseId`, dan `bill` dipertahankan di setiap entri stack.
+- Modal/sheet tetap dapat ditutup dengan Esc/tombol; Back halaman tidak membuat loop.
 - Deep link ke entity yang tidak ada → not-found dengan CTA ke daftar.
 - Setelah aksi sukses → kembali ke parent dengan toast, bukan halaman kosong.
 
