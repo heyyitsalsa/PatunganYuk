@@ -1,0 +1,128 @@
+:root {
+  /* Brand — verified from Figma */
+  --color-primary-700: #087c4c;
+  --color-primary-600: #0b8151;
+  --color-primary-500: #16a36a;
+  --color-primary-50: #e5f5ec;
+  --color-primary-25: #f0faf5;
+
+  /* Ink */
+  --color-ink-900: #20352b;
+  --color-ink-700: #596d62;
+  --color-ink-600: #5f7268; /* darkened from Figma #718078 for WCAG AA text contrast */
+  --color-ink-500: #75877d;
+
+  /* Surface */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7faf8;
+  --color-surface-soft: #f8fdfa;
+  --color-border: #e6ede9;
+  --color-border-strong: #95a099;
+
+  /* Purple */
+  --color-purple-500: #8b70e8;
+  --color-purple-700: #6850c5;
+  --color-purple-900: #46296f;
+  --color-purple-50: #f0ecff;
+
+  /* Semantic */
+  --color-success-700: #087c4c;
+  --color-success-50: #e7f6ef;
+  --color-warning-700: #8a4f08; /* darkened for WCAG AA on #FFF1DD */
+  --color-warning-50: #fff1dd;
+  --color-danger-700: #b91c1c;
+  --color-danger-600: #c65353;
+  --color-danger-50: #fff0ef;
+  --color-info-700: #397abf;
+  --color-info-50: #d7eaff;
+
+  /* Accent */
+  --color-cream-300: #fedb89;
+  --color-cream-200: #ffe0b8;
+  --color-neutral-400: #b3b3b3;
+
+  /* Gradients */
+  --gradient-home: linear-gradient(135deg, #0b8b58 0%, #18aa70 100%);
+  --gradient-group: linear-gradient(135deg, #8067d9 0%, #9c83ef 100%);
+  --gradient-split: linear-gradient(135deg, #16a36a 0%, #2ab47a 100%);
+  --gradient-bill: linear-gradient(135deg, #ecf9f3 0%, #f4f0ff 100%);
+  --gradient-expense: linear-gradient(135deg, #ffffff 0%, #f2fbf7 100%);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fredoka One", "Plus Jakarta Sans", system-ui, cursive;
+
+  --text-display: 2rem; /* 32 */
+  --text-h1: 1.75rem; /* 28 */
+  --text-h2: 1.5rem; /* 24 */
+  --text-h3: 1.1875rem; /* 19 */
+  --text-title: 1rem; /* 16 */
+  --text-card: 0.875rem; /* 14 */
+  --text-body: 0.875rem;
+  --text-sm: 0.75rem; /* 12 */
+  --text-caption: 0.6875rem; /* 11 */
+  --text-micro: 0.5625rem; /* 9 */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.8125rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 999px;
+
+  /* Shadow */
+  --shadow-card: 0 5px 16px rgba(35, 75, 54, 0.05);
+  --shadow-button: 0 8px 20px rgba(22, 163, 106, 0.22);
+  --shadow-back: 0 3px 13px rgba(26, 65, 44, 0.08);
+  --shadow-sheet: 0 -8px 32px rgba(32, 53, 43, 0.14);
+  --shadow-modal: 0 24px 60px rgba(20, 38, 29, 0.22);
+  --shadow-toast: 0 10px 30px rgba(20, 38, 29, 0.18);
+
+  /* Layout */
+  --page-max: 30rem; /* 480 */
+  --content-max: 75rem; /* 1200 */
+  --page-gutter: 1.25rem;
+  --topbar-height: 4.5rem;
+  --bottom-nav-height: 4.8125rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 1.2, 0.3, 1);
+
+  /* Z-index */
+  --z-header: 20;
+  --z-nav: 30;
+  --z-sheet: 60;
+  --z-modal: 70;
+  --z-toast: 90;
+  --z-splash: 100;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: 2rem;
+  }
+}

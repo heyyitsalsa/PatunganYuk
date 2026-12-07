@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Privasi &amp; Keamanan — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <section class="privacy-section">
+        <p class="privacy-title">Keamanan akun</p>
+        <div class="privacy-row">
+          <span class="profile-menu__icon"><span data-icon="lock" data-icon-size="17"></span></span>
+          <a class="privacy-row__body" href="change-password.html"><span class="privacy-row__title">Ubah kata sandi</span><span class="privacy-row__meta">Perbarui kata sandi akunmu</span></a>
+          <span data-icon="chevron-right" data-icon-size="18"></span>
+        </div>
+        <div class="privacy-row">
+          <span class="profile-menu__icon"><span data-icon="shield-check" data-icon-size="17"></span></span>
+          <div class="privacy-row__body"><span class="privacy-row__title">Verifikasi dua langkah</span><span class="privacy-row__meta">Tambahan lapisan keamanan ekstra</span></div>
+          <label class="switch"><input type="checkbox" id="two-factor" aria-label="Verifikasi dua langkah"><span class="switch__track"></span></label>
+        </div>
+      </section>
+
+      <section class="privacy-section">
+        <p class="privacy-title">Privasi</p>
+        <div class="privacy-row">
+          <span class="profile-menu__icon"><span data-icon="credit-card" data-icon-size="17"></span></span>
+          <div class="privacy-row__body"><span class="privacy-row__title">Data rekening</span><span class="privacy-row__meta">Hanya terlihat oleh anggota grup terkait</span></div>
+          <span data-icon="shield-check" data-icon-size="20" style="color:var(--color-primary-700)"></span>
+        </div>
+        <div class="privacy-row">
+          <span class="profile-menu__icon"><span data-icon="smartphone" data-icon-size="17"></span></span>
+          <div class="privacy-row__body"><span class="privacy-row__title">Perangkat masuk</span><span class="privacy-row__meta">1 perangkat aktif di browser ini</span></div>
+          <span data-icon="chevron-right" data-icon-size="18"></span>
+        </div>
+      </section>
+
+      <p class="card__meta" style="margin-top:22px">Data akun dan transaksi tersimpan di perangkatmu. Tidak ada data yang dikirim ke server pada versi ini.</p>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/privacy.js"></script>
+</body>
+</html>

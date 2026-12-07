@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Daftar — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/auth.css">
+</head>
+<body data-auth-page="sign-up">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <main class="auth" id="main">
+    <div class="auth-topbar">
+      <a class="btn btn--icon" href="sign-in.html" aria-label="Kembali">
+        <span data-icon="arrow-left" data-icon-size="18"></span>
+      </a>
+    </div>
+
+    <header class="auth-head">
+      <h1 class="auth-title" data-i18n="auth.signUpTitle">Buat akun</h1>
+      <p class="auth-subtitle" data-i18n="auth.signUpSubtitle">Mulai patungan pertama dalam satu menit.</p>
+    </header>
+
+    <form class="auth-form" id="auth-form" novalidate>
+      <div class="field">
+        <label class="field__label" for="name" data-i18n="auth.name">Nama lengkap</label>
+        <div class="input-wrap input-wrap--icon">
+          <span data-icon="user" data-icon-size="20"></span>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Nama kamu" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="email" data-i18n="auth.email">Email</label>
+        <div class="input-wrap input-wrap--icon">
+          <span data-icon="mail" data-icon-size="20"></span>
+          <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="phone" data-i18n="auth.phone">Nomor telepon (opsional)</label>
+        <div class="input-wrap input-wrap--icon">
+          <span data-icon="phone" data-icon-size="20"></span>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62812...">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password" data-i18n="auth.password">Kata sandi</label>
+        <div class="input-wrap input-wrap--icon input-wrap--action">
+          <span data-icon="lock" data-icon-size="20"></span>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
+          <button class="input-action" type="button" data-password-toggle="#password" aria-label="Tampilkan kata sandi">
+            <span data-icon="eye" data-icon-size="18"></span>
+          </button>
+        </div>
+        <p class="field__hint" data-i18n="auth.passwordHint">Minimal 6 karakter.</p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="confirm-password" data-i18n="auth.confirmPassword">Konfirmasi kata sandi</label>
+        <div class="input-wrap input-wrap--icon input-wrap--action">
+          <span data-icon="lock" data-icon-size="20"></span>
+          <input class="input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi" required>
+          <button class="input-action" type="button" data-password-toggle="#confirm-password" aria-label="Tampilkan kata sandi">
+            <span data-icon="eye" data-icon-size="18"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="auth-error" data-form-error role="alert" aria-live="polite"></p>
+
+      <button class="btn btn--primary btn--block" type="submit" data-submit>
+        <span data-submit-label data-i18n="auth.signUp">Daftar</span>
+      </button>
+    </form>
+
+    <p class="auth-note" data-i18n="auth.terms">Dengan mendaftar, kamu menyetujui Ketentuan Layanan dan Kebijakan Privasi PatunganYuk.</p>
+
+    <p class="auth-footer">
+      <span data-i18n="auth.haveAccount">Sudah punya akun?</span>
+      <a class="link" href="sign-in.html" data-i18n="auth.signIn">Masuk</a>
+    </p>
+  </main>
+
+  <script type="module" src="../../js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Tambah Pengeluaran — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/expenses.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <div class="cluster" style="justify-content:center">
+        <span class="badge badge--paid" id="group-pill">Memuat grup…</span>
+      </div>
+      <h1 class="text-center" style="margin-top:18px;font-size:28px;font-weight:400;line-height:1.4">Mau catat dengan<br>cara apa?</h1>
+      <p class="text-center" style="margin-top:8px;font-size:14px;color:var(--color-ink-600)">Pilih cara paling nyaman untuk menambahkan pengeluaranmu.</p>
+
+      <div id="choice-area" style="margin-top:22px;max-width:380px;margin-inline:auto">
+        <a class="expense-choice expense-choice--recommended" id="ocr-choice" href="ocr-capture.html">
+          <span class="expense-choice__badge"><span data-icon="sparkles" data-icon-size="12"></span> Paling cepat</span>
+          <span class="expense-choice__top">
+            <span class="expense-choice__icon"><span data-icon="camera" data-icon-size="28"></span></span>
+            <span class="expense-choice__body">
+              <span class="expense-choice__title">Foto Struk</span>
+              <span class="expense-choice__text">Ambil foto atau pilih dari galeri. Kami baca detailnya otomatis.</span>
+              <span class="expense-choice__link" style="margin-top:4px"><span data-icon="sparkles" data-icon-size="12"></span> Didukung pembacaan pintar</span>
+            </span>
+            <span data-icon="chevron-right" data-icon-size="20"></span>
+          </span>
+        </a>
+
+        <div class="expense-divider">atau</div>
+
+        <a class="expense-choice expense-choice--manual" id="manual-choice" href="manual.html">
+          <span class="expense-choice__top">
+            <span class="expense-choice__icon"><span data-icon="edit" data-icon-size="28"></span></span>
+            <span class="expense-choice__body">
+              <span class="expense-choice__title">Input Manual</span>
+              <span class="expense-choice__text">Masukkan nama item dan biaya sendiri dengan lebih detail.</span>
+            </span>
+            <span data-icon="chevron-right" data-icon-size="20"></span>
+          </span>
+        </a>
+      </div>
+
+      <div class="expense-tip" style="max-width:380px;margin-inline:auto">
+        <span data-icon="info" data-icon-size="18"></span>
+        <span><strong>Tips biar makin akurat</strong><br>Pastikan foto struk terang, tidak terpotong, dan tulisan terlihat jelas.</span>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/expense-add.js"></script>
+</body>
+</html>

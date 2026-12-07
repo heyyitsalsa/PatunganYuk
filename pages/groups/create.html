@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Buat Grup Baru — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/groups.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+
+    <main class="page__main form-page" id="main">
+      <form id="create-form" novalidate>
+        <div class="group-avatar-field">
+          <div class="group-avatar" id="group-avatar"><span data-icon="users" data-icon-size="30"></span></div>
+          <div>
+            <button class="group-avatar-upload" type="button" id="pick-avatar">
+              <span data-icon="camera" data-icon-size="18"></span> Tambah foto grup
+            </button>
+            <input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="title">Judul grup <span aria-hidden="true">*</span></label>
+          <input class="input" id="title" name="title" maxlength="60" placeholder="Contoh: Liburan ke Bali" required>
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <div class="field__label-row">
+            <label class="field__label" for="description">Deskripsi</label>
+            <span class="field__hint">Opsional</span>
+          </div>
+          <textarea class="input" id="description" name="description" maxlength="120" placeholder="Ceritakan sedikit tentang grup ini…"></textarea>
+          <p class="field__hint" style="text-align:right"><span id="desc-count">0</span>/120</p>
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <div class="field__label-row">
+            <span class="field__label">Anggota grup</span>
+            <span class="field__hint" id="member-count">1 orang</span>
+          </div>
+          <div class="member-list" id="member-list"></div>
+          <button class="add-member" type="button" id="add-member">
+            <span data-icon="plus" data-icon-size="18"></span> Tambah anggota
+          </button>
+        </div>
+
+        <p class="auth-error" data-form-error role="alert" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <div class="sticky-action">
+      <button class="btn btn--primary btn--block" type="button" id="create-submit">Buat Grup</button>
+    </div>
+  </div>
+
+  <script type="module" src="../../js/pages/create-group.js"></script>
+</body>
+</html>

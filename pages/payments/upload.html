@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Kirim Bukti Pembayaran — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/payments.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <div class="callout" style="margin-bottom:14px">
+        <span data-icon="info" data-icon-size="18"></span>
+        <span><strong>Sudah transfer dari bank/e-wallet?</strong><br>Unggah bukti yang jelas. Status akan menunggu verifikasi penerima.</span>
+      </div>
+
+      <div class="proof-drop" id="proof-drop">
+        <div class="proof-drop__icon"><span data-icon="upload" data-icon-size="24"></span></div>
+        <div><strong style="font-size:14px">Unggah Bukti Transfer</strong><p class="card__meta" style="margin-top:4px">JPG, PNG, atau WebP · maks 5 MB</p></div>
+        <button class="btn btn--secondary btn--sm" type="button" id="pick-proof">Pilih gambar</button>
+      </div>
+      <input id="proof-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <div class="proof-file" id="proof-file" hidden><span id="proof-file-name"></span><button class="link" type="button" id="replace-proof">Ganti bukti</button></div>
+
+      <div class="field" style="margin-top:18px">
+        <label class="field__label" for="upload-amount">Nominal transfer</label>
+        <input class="input" id="upload-amount" readonly>
+        <p class="field__hint" id="upload-amount-hint">Sesuai tagihan.</p>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <label class="field__label" for="upload-date">Tanggal pembayaran</label>
+        <input class="input" id="upload-date" type="text" readonly>
+      </div>
+
+      <div class="detail-card" style="margin-top:16px">
+        <div class="detail-row"><span>Penerima</span><strong id="upload-payee">—</strong></div>
+        <div class="detail-row"><span>Tujuan</span><strong id="upload-destination">—</strong></div>
+      </div>
+
+      <p class="auth-error" data-form-error role="alert" aria-live="polite" style="margin-top:14px"></p>
+      <button class="btn btn--primary btn--block" type="button" id="upload-submit" style="margin-top:16px">Kirim Konfirmasi</button>
+      <p class="text-center card__meta" style="margin-top:8px">Tagihan belum lunas sampai penerima menyetujui konfirmasi pembayaran.</p>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/payment-upload.js"></script>
+</body>
+</html>

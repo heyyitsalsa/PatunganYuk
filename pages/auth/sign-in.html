@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Masuk — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/auth.css">
+</head>
+<body data-auth-page="sign-in">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <main class="auth" id="main">
+    <div class="auth-topbar">
+      <a class="btn btn--icon" href="../../index.html" aria-label="Kembali">
+        <span data-icon="arrow-left" data-icon-size="18"></span>
+      </a>
+    </div>
+
+    <header class="auth-head">
+      <h1 class="auth-title" data-i18n="auth.welcome">Selamat datang!</h1>
+      <p class="auth-subtitle" data-i18n="auth.signInSubtitle">Masuk untuk melanjutkan patunganmu.</p>
+    </header>
+
+    <form class="auth-form" id="auth-form" novalidate>
+      <div class="field">
+        <label class="field__label" for="email" data-i18n="auth.email">Email</label>
+        <div class="input-wrap input-wrap--icon">
+          <span data-icon="mail" data-icon-size="20"></span>
+          <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password" data-i18n="auth.password">Kata sandi</label>
+        <div class="input-wrap input-wrap--icon input-wrap--action">
+          <span data-icon="lock" data-icon-size="20"></span>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+          <button class="input-action" type="button" data-password-toggle="#password" aria-label="Tampilkan kata sandi">
+            <span data-icon="eye" data-icon-size="18"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-row">
+        <label class="check">
+          <input type="checkbox" name="remember">
+          <span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="check__label" data-i18n="auth.remember">Ingat saya</span>
+        </label>
+        <a class="link" href="forgot-password.html" data-i18n="auth.forgot">Lupa kata sandi?</a>
+      </div>
+
+      <p class="auth-error" data-form-error role="alert" aria-live="polite"></p>
+
+      <button class="btn btn--primary btn--block" type="submit" data-submit>
+        <span data-submit-label data-i18n="auth.signIn">Masuk</span>
+      </button>
+
+      <div class="auth-divider"><span data-i18n="auth.or">atau lanjut dengan</span></div>
+
+      <button class="auth-google" type="button" data-google>
+        <span class="auth-google__mark" aria-hidden="true">G</span>
+        <span data-i18n="auth.google">Google</span>
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      <span data-i18n="auth.noAccount">Belum punya akun?</span>
+      <a class="link" href="sign-up.html" data-i18n="auth.signUp">Daftar</a>
+    </p>
+  </main>
+
+  <script type="module" src="../../js/pages/auth.js"></script>
+</body>
+</html>

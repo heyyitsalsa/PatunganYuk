@@ -1,0 +1,23 @@
+{
+  "name": "patunganyuk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PatunganYuk — split bill and shared expense PWA (vanilla HTML/CSS/JS).",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "seed": "node scripts/generate-seed.mjs",
+    "serve": "npx http-server . -p 5173 -c-1",
+    "qa:e2e": "node scripts/qa-e2e.mjs",
+    "qa:a11y": "node scripts/qa-a11y.mjs",
+    "qa:pwa": "node scripts/qa-pwa.mjs",
+    "qa:shots": "node scripts/qa-screenshot.mjs",
+    "qa:compare": "node scripts/qa-compare.mjs",
+    "qa:responsive": "node scripts/qa-responsive.mjs",
+    "qa:prototype": "node scripts/qa-flow-prototype.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2"
+  }
+}

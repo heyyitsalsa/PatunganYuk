@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Konfirmasi Terkirim — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/payments.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <div class="callout callout--success" style="margin-bottom:22px">
+        <span data-icon="check-circle" data-icon-size="18"></span>
+        <span><strong>Bukti berhasil dikirim</strong><br>Penerima mendapat notifikasi untuk memeriksanya.</span>
+      </div>
+
+      <div class="state state--empty" style="background:transparent;padding-top:14px">
+        <div class="state__icon" style="background:var(--color-purple-50);color:var(--color-purple-700)">
+          <span data-icon="clock" data-icon-size="30"></span>
+        </div>
+        <span class="badge badge--pending">Menunggu Verifikasi</span>
+        <h1 class="state__title" style="margin-top:6px" id="confirm-title">Tinggal tunggu penerima</h1>
+        <p class="state__text" id="confirm-subtitle">Pembayaran belum dinyatakan lunas sampai penerima menyetujuinya.</p>
+      </div>
+
+      <div class="detail-card" style="margin-top:18px" id="confirm-details"></div>
+
+      <a class="btn btn--secondary btn--block" id="view-proof" style="margin-top:14px" href="#">Lihat Bukti Transfer</a>
+      <a class="btn btn--primary btn--block" href="index.html" style="margin-top:8px">Kembali ke Daftar Tagihan</a>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/payment-confirm.js"></script>
+</body>
+</html>

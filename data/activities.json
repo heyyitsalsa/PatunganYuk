@@ -1,0 +1,205 @@
+[
+  {
+    "id": "act_0001",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_naya",
+    "type": "group_created",
+    "entityType": "group",
+    "entityId": "grp_kantor",
+    "summaryKey": "activity_group_created",
+    "params": {
+      "name": "Makan Siang Kantor"
+    },
+    "createdAt": "2026-11-10T09:00:00.000Z"
+  },
+  {
+    "id": "act_0002",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_raka",
+    "type": "member_joined",
+    "entityType": "member",
+    "entityId": "mem_raka_kantor",
+    "summaryKey": "activity_member_joined",
+    "params": {
+      "name": "Raka"
+    },
+    "createdAt": "2026-11-10T09:05:00.000Z"
+  },
+  {
+    "id": "act_0003",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_naya",
+    "type": "expense_created",
+    "entityType": "expense",
+    "entityId": "exp_makan_malam",
+    "summaryKey": "activity_expense_created",
+    "params": {
+      "title": "Makan Malam Tim",
+      "amount": 115000
+    },
+    "createdAt": "2026-11-28T20:00:00.000Z"
+  },
+  {
+    "id": "act_0004",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_naya",
+    "type": "split_saved",
+    "entityType": "expense",
+    "entityId": "exp_makan_malam",
+    "summaryKey": "activity_split_saved",
+    "params": {
+      "title": "Makan Malam Tim",
+      "amount": 115000
+    },
+    "createdAt": "2026-11-28T20:01:00.000Z"
+  },
+  {
+    "id": "act_0005",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_raka",
+    "type": "payment_submitted",
+    "entityType": "payment",
+    "entityId": "pay_e1_raka",
+    "summaryKey": "activity_payment_submitted",
+    "params": {
+      "amount": 45000
+    },
+    "createdAt": "2026-12-02T19:00:00.000Z"
+  },
+  {
+    "id": "act_0006",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_naya",
+    "type": "payment_approved",
+    "entityType": "payment",
+    "entityId": "pay_e1_sasa",
+    "summaryKey": "activity_payment_approved",
+    "params": {
+      "name": "Sasa",
+      "amount": 25000
+    },
+    "createdAt": "2026-12-01T20:00:00.000Z"
+  },
+  {
+    "id": "act_0007",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_raka",
+    "type": "expense_created",
+    "entityType": "expense",
+    "entityId": "exp_belanja",
+    "summaryKey": "activity_expense_created",
+    "params": {
+      "title": "Belanja Bulanan",
+      "amount": 300000
+    },
+    "createdAt": "2026-11-30T20:00:00.000Z"
+  },
+  {
+    "id": "act_0008",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_raka",
+    "type": "payment_rejected",
+    "entityType": "payment",
+    "entityId": "pay_e2_naya",
+    "summaryKey": "activity_payment_rejected",
+    "params": {
+      "name": "Naya",
+      "amount": 100000
+    },
+    "createdAt": "2026-12-04T20:00:00.000Z"
+  },
+  {
+    "id": "act_0009",
+    "groupId": "grp_bandung",
+    "actorUserId": "usr_naya",
+    "type": "group_created",
+    "entityType": "group",
+    "entityId": "grp_bandung",
+    "summaryKey": "activity_group_created",
+    "params": {
+      "name": "Trip Bandung"
+    },
+    "createdAt": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "act_0010",
+    "groupId": "grp_bandung",
+    "actorUserId": "usr_naya",
+    "type": "expense_created",
+    "entityType": "expense",
+    "entityId": "exp_bandung",
+    "summaryKey": "activity_expense_created",
+    "params": {
+      "title": "Makan di Bandung",
+      "amount": 222350
+    },
+    "createdAt": "2026-11-22T20:00:00.000Z"
+  },
+  {
+    "id": "act_0011",
+    "groupId": "grp_bandung",
+    "actorUserId": "usr_sasa",
+    "type": "payment_submitted",
+    "entityType": "payment",
+    "entityId": "pay_e3_sasa",
+    "summaryKey": "activity_payment_submitted",
+    "params": {
+      "amount": 59616
+    },
+    "createdAt": "2026-12-04T19:00:00.000Z"
+  },
+  {
+    "id": "act_0012",
+    "groupId": "grp_bandung",
+    "actorUserId": "usr_bima",
+    "type": "payment_approved",
+    "entityType": "payment",
+    "entityId": "pay_e3_dewi",
+    "summaryKey": "activity_payment_approved",
+    "params": {
+      "name": "Dewi",
+      "amount": 13427
+    },
+    "createdAt": "2026-11-29T20:00:00.000Z"
+  },
+  {
+    "id": "act_0013",
+    "groupId": "grp_villa",
+    "actorUserId": "usr_raka",
+    "type": "group_created",
+    "entityType": "group",
+    "entityId": "grp_villa",
+    "summaryKey": "activity_group_created",
+    "params": {
+      "name": "Sewa Villa Puncak"
+    },
+    "createdAt": "2026-10-01T09:00:00.000Z"
+  },
+  {
+    "id": "act_0014",
+    "groupId": "grp_villa",
+    "actorUserId": "usr_raka",
+    "type": "group_completed",
+    "entityType": "group",
+    "entityId": "grp_villa",
+    "summaryKey": "activity_group_completed",
+    "params": {
+      "name": "Sewa Villa Puncak"
+    },
+    "createdAt": "2026-11-15T17:00:00.000Z"
+  },
+  {
+    "id": "act_0015",
+    "groupId": "grp_kantor",
+    "actorUserId": "usr_naya",
+    "type": "expense_created",
+    "entityType": "expense",
+    "entityId": "exp_draft",
+    "summaryKey": "activity_expense_created",
+    "params": {
+      "title": "Makan Siang (draft)",
+      "amount": 70000
+    },
+    "createdAt": "2026-12-01T11:30:00.000Z"
+  }
+]

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Profil — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main page__main--with-nav" id="main" style="padding-top:0">
+      <header class="profile-hero">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profile-avatar"></div>
+          <a class="profile-avatar-badge" href="edit.html" aria-label="Ubah foto profil"><span data-icon="camera" data-icon-size="14"></span></a>
+        </div>
+        <h1 class="profile-name" id="profile-name">Memuat…</h1>
+        <p class="profile-email" id="profile-email"></p>
+        <span class="profile-joined" id="profile-joined"></span>
+      </header>
+
+      <div class="profile-stats">
+        <div class="profile-stat"><p class="profile-stat__value" id="stat-groups">0</p><p class="profile-stat__label">Grup</p></div>
+        <div class="profile-stat"><p class="profile-stat__value" id="stat-transactions">0</p><p class="profile-stat__label">Transaksi</p></div>
+        <div class="profile-stat"><p class="profile-stat__value" id="stat-bills">0</p><p class="profile-stat__label">Tagihan Aktif</p></div>
+      </div>
+
+      <nav class="profile-menu" aria-label="Menu profil">
+        <a class="profile-menu__item" href="edit.html"><span class="profile-menu__icon"><span data-icon="edit" data-icon-size="17"></span></span><span class="profile-menu__label">Edit Profil</span><span data-icon="chevron-right" data-icon-size="18"></span></a>
+        <a class="profile-menu__item" href="../notifications/index.html"><span class="profile-menu__icon"><span data-icon="bell" data-icon-size="17"></span></span><span class="profile-menu__label">Notifikasi</span><span class="profile-menu__badge" id="profile-unread" hidden>0</span><span data-icon="chevron-right" data-icon-size="18"></span></a>
+        <a class="profile-menu__item" href="settings.html"><span class="profile-menu__icon"><span data-icon="settings" data-icon-size="17"></span></span><span class="profile-menu__label">Pengaturan</span><span data-icon="chevron-right" data-icon-size="18"></span></a>
+        <a class="profile-menu__item" href="privacy.html"><span class="profile-menu__icon"><span data-icon="shield" data-icon-size="17"></span></span><span class="profile-menu__label">Privasi &amp; Keamanan</span><span data-icon="chevron-right" data-icon-size="18"></span></a>
+        <a class="profile-menu__item" href="bank-accounts.html"><span class="profile-menu__icon"><span data-icon="credit-card" data-icon-size="17"></span></span><span class="profile-menu__label">Kelola Rekening</span><span data-icon="chevron-right" data-icon-size="18"></span></a>
+        <a class="profile-menu__item" href="faq.html"><span class="profile-menu__icon"><span data-icon="help-circle" data-icon-size="17"></span></span><span class="profile-menu__label">Bantuan</span><span data-icon="chevron-right" data-icon-size="18"></span></a>
+      </nav>
+
+      <button class="profile-logout" type="button" id="profile-logout"><span data-icon="log-out" data-icon-size="18"></span> Keluar dari Akun</button>
+      <p class="profile-version">PatunganYuk versi 0.1.2</p>
+    </main>
+    <div data-shell-nav></div>
+  </div>
+
+  <script type="module" src="../../js/pages/profile.js"></script>
+</body>
+</html>

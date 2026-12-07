@@ -1,0 +1,24 @@
+[
+  {
+    "id": "inv_bima_kantor",
+    "groupId": "grp_kantor",
+    "inviterId": "usr_naya",
+    "inviteeUserId": "usr_bima",
+    "inviteeEmail": "bima@demo.patunganyuk.id",
+    "status": "pending",
+    "createdAt": "2026-11-30T11:00:00.000Z",
+    "respondedAt": null,
+    "note": "Gabung makan siang tim, yuk!"
+  },
+  {
+    "id": "inv_raka_bandung",
+    "groupId": "grp_bandung",
+    "inviterId": "usr_naya",
+    "inviteeUserId": "usr_raka",
+    "inviteeEmail": "raka@demo.patunganyuk.id",
+    "status": "pending",
+    "createdAt": "2026-11-30T11:05:00.000Z",
+    "respondedAt": null,
+    "note": "Trip Bandung masih ada slot."
+  }
+]

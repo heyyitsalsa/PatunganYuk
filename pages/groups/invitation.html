@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Grup berhasil dibuat — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/groups.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <main class="page__main" id="main">
+      <div class="invite-success">
+        <div class="invite-check"><span data-icon="check" data-icon-size="48"></span></div>
+        <h1 class="invite-title">Grup berhasil dibuat!</h1>
+        <p class="invite-subtitle">Undang temanmu untuk bergabung ke<br><strong id="invite-group-name">grup</strong></p>
+
+        <div class="invite-card">
+          <img class="invite-qr" src="../../assets/images/invite-qr.png" alt="QR undangan grup" width="190" height="190">
+          <p class="invite-qr-label">Scan untuk bergabung</p>
+          <p class="invite-qr-hint">Arahkan kamera ke QR Code ini</p>
+
+          <div class="invite-link-row">
+            <span class="invite-link" id="invite-link">patunganyuk.id/g/…</span>
+            <button class="btn btn--icon" type="button" id="copy-link" aria-label="Salin tautan"><span data-icon="copy" data-icon-size="18"></span></button>
+          </div>
+
+          <div class="invite-share-row">
+            <button class="btn btn--outline" type="button" id="copy-link-2"><span data-icon="copy" data-icon-size="18"></span> Salin Link</button>
+            <button class="btn btn--primary" type="button" id="share-link"><span data-icon="share" data-icon-size="18"></span> Bagikan Link</button>
+          </div>
+          <p class="invite-privacy">Pratinjau undangan sebagai anggota</p>
+        </div>
+
+        <a class="btn btn--secondary btn--block" id="open-group" style="margin-top:18px" href="detail.html">Buka Grup</a>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/group-invitation.js"></script>
+</body>
+</html>

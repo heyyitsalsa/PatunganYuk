@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Detail Grup — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/groups.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <header class="group-hero" id="group-hero">
+      <div class="group-hero__top">
+        <a class="group-hero__back" href="index.html" aria-label="Kembali ke daftar grup">
+          <span data-icon="arrow-left" data-icon-size="18"></span>
+        </a>
+        <button class="group-hero__back" type="button" id="group-menu" aria-label="Menu grup">
+          <span data-icon="more-vertical" data-icon-size="18"></span>
+        </button>
+      </div>
+      <div class="group-hero__identity">
+        <div class="group-hero__icon" id="group-icon"><span data-icon="users" data-icon-size="28"></span></div>
+        <div style="min-width:0">
+          <p class="group-hero__eyebrow">Grup Patungan</p>
+          <h1 class="group-hero__name" id="group-name">Memuat…</h1>
+          <p class="group-hero__meta" id="group-meta"></p>
+        </div>
+      </div>
+      <p class="group-hero__desc" id="group-description"></p>
+      <div class="group-hero__totals">
+        <div>
+          <p class="group-hero__total-label">Total pengeluaran</p>
+          <p class="group-hero__total-value" id="group-total">Rp0</p>
+        </div>
+        <div>
+          <p class="group-hero__total-label">Sisa tagihan</p>
+          <p class="group-hero__total-value" id="group-my-total">Rp0</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="group-detail-main" id="main">
+      <div class="section-head">
+        <h2>Anggota</h2>
+        <button class="link" type="button" id="manage-members">Kelola</button>
+      </div>
+      <div class="group-members-row" id="members"></div>
+
+      <button class="my-bill-card" type="button" id="my-bill">
+        <span class="my-bill-card__head"><span>Tagihan Saya</span><span id="my-bill-status"></span></span>
+        <span class="my-bill-card__amount money" id="my-bill-amount">Rp0</span>
+        <span class="my-bill-card__note">Jumlah tagihan yang masih perlu kamu bayarkan</span>
+        <span class="my-bill-card__link">Lihat Semua Status <span data-icon="chevron-right" data-icon-size="14"></span></span>
+      </button>
+
+      <div class="status-card">
+        <div class="status-card__head">
+          <div>
+            <p class="status-card__title">Status Pembayaran Anggota</p>
+            <p class="status-card__meta">Pantau pembayaran seluruh anggota grup</p>
+          </div>
+          <span class="badge badge--paid" id="paid-badge">0/0 Lunas</span>
+        </div>
+        <button class="status-card__link" type="button" id="see-status">Lihat Semua Status <span data-icon="chevron-right" data-icon-size="14"></span></button>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Pengeluaran</h2>
+            <p class="section-head__meta" id="expense-meta">0 transaksi</p>
+          </div>
+          <button class="link" type="button" id="sort-expenses">Urutkan</button>
+        </div>
+        <div class="expense-list" id="expense-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Aktivitas grup</h2>
+        </div>
+        <div class="group-activity" id="activity-list"></div>
+      </section>
+
+      <button class="complete-group-btn" type="button" id="complete-group">
+        <span class="list-item__icon" style="background:var(--color-danger-50);color:var(--color-danger-700)"><span data-icon="check-circle" data-icon-size="20"></span></span>
+        <span class="complete-group-btn__body">
+          <span class="complete-group-btn__title">Selesaikan Grup</span>
+          <span class="complete-group-btn__meta">Lihat rekap akhir dan status kewajiban</span>
+        </span>
+        <span data-icon="chevron-right" data-icon-size="20"></span>
+      </button>
+    </main>
+
+    <a class="fab" id="add-expense" href="../expenses/add.html">
+      <span data-icon="plus" data-icon-size="20"></span> Tambah Pengeluaran
+    </a>
+  </div>
+
+  <script type="module" src="../../js/pages/group-detail.js"></script>
+</body>
+</html>

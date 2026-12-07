@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Pilih Grup Tujuan — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/groups.css">
+  <link rel="stylesheet" href="../../css/pages/expenses.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <div class="select-info">
+        <span class="select-info__icon"><span data-icon="receipt" data-icon-size="22"></span></span>
+        <div>
+          <p class="select-info__title">Detail pengeluaran sudah siap</p>
+          <p class="select-info__text">Pilih grup tempat pengeluaran ini akan dicatat.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:20px">
+        <div>
+          <h2>Grup aktifmu</h2>
+          <p class="section-head__meta" id="group-count">Memuat…</p>
+        </div>
+      </div>
+      <div class="group-picker" id="group-list" role="radiogroup" aria-label="Grup aktif"></div>
+
+      <div class="select-summary" id="select-summary">
+        <p class="select-summary__label">Pengeluaran yang akan ditambahkan</p>
+        <div class="select-summary__row">
+          <span id="summary-title">Pengeluaran baru</span>
+          <strong id="summary-amount">—</strong>
+        </div>
+        <p class="select-summary__status" id="summary-status">Belum ada grup yang dipilih</p>
+      </div>
+
+      <p class="auth-error" data-form-error role="alert" aria-live="polite"></p>
+      <button class="btn btn--primary btn--block" type="button" id="group-continue" disabled>Lanjut Atur Pembagian</button>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/select-group.js"></script>
+</body>
+</html>

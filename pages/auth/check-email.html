@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Cek email — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/auth.css">
+</head>
+<body data-auth-page="check-email">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <main class="auth" id="main">
+    <div class="auth-topbar auth-topbar--titled">
+      <a class="btn btn--icon" href="forgot-password.html" aria-label="Kembali">
+        <span data-icon="arrow-left" data-icon-size="18"></span>
+      </a>
+      <p class="auth-topbar__title" data-i18n="auth.checkEmailTopbar">Cek emailmu</p>
+    </div>
+
+    <div class="auth-success auth-success--check">
+      <div class="auth-success__icon">
+        <span data-icon="mail" data-icon-size="38"></span>
+        <span class="auth-success__badge" data-icon="check" data-icon-size="12"></span>
+      </div>
+      <h1 class="auth-title" data-i18n="auth.checkEmailSentTitle">Tautan sudah terkirim!</h1>
+      <p class="auth-subtitle" id="check-email-address" data-i18n="auth.checkEmailHelp">Kami mengirim instruksi pemulihan ke emailmu. Cek kotak masuk atau folder spam, ya.</p>
+
+      <div class="callout callout--success auth-success__callout" style="width:100%;text-align:left">
+        <span data-icon="check-circle" data-icon-size="18"></span>
+        <span><strong data-i18n="auth.checkEmailSuccess">Email pemulihan berhasil dikirim</strong><br><span class="card__meta" style="color:inherit" data-i18n="auth.checkEmailValid">Tautan berlaku selama 60 menit.</span></span>
+      </div>
+
+      <div class="stack" id="check-email-actions" style="width:100%;margin-top:4px">
+        <a class="btn btn--primary btn--block" id="open-reset-link" href="reset-password.html" data-i18n="auth.openReset">Buka tautan reset</a>
+        <a class="btn btn--secondary btn--block" href="sign-in.html" data-i18n="auth.backToSignIn">Kembali ke halaman masuk</a>
+      </div>
+
+      <p class="auth-note" id="check-email-note" data-i18n="auth.checkEmailNote">Tautan reset hanya dapat dipakai sekali.</p>
+    </div>
+  </main>
+
+  <script type="module" src="../../js/pages/auth.js"></script>
+</body>
+</html>

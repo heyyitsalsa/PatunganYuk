@@ -1,0 +1,249 @@
+[
+  {
+    "id": "ntf_0001",
+    "userId": "usr_naya",
+    "type": "proof_submitted",
+    "titleKey": "proof_submitted",
+    "bodyKey": "proof_submitted_body",
+    "params": {},
+    "title": "Bukti pembayaran baru",
+    "body": "Raka mengirim bukti untuk Makan Malam Tim.",
+    "link": {
+      "page": "payments/detail",
+      "id": "pay_e1_raka"
+    },
+    "groupId": "grp_kantor",
+    "entityId": "pay_e1_raka",
+    "isRead": false,
+    "actorUserId": "usr_raka",
+    "createdAt": "2026-12-02T19:01:00.000Z"
+  },
+  {
+    "id": "ntf_0002",
+    "userId": "usr_naya",
+    "type": "bill_created",
+    "titleKey": "bill_created",
+    "bodyKey": "bill_created_body",
+    "params": {},
+    "title": "Tagihan baru",
+    "body": "Kamu punya tagihan dari Trip Bandung.",
+    "link": {
+      "page": "payments/index",
+      "id": null
+    },
+    "groupId": "grp_bandung",
+    "entityId": "exp_bandung",
+    "isRead": false,
+    "actorUserId": "usr_bima",
+    "createdAt": "2026-11-22T20:01:00.000Z"
+  },
+  {
+    "id": "ntf_0003",
+    "userId": "usr_raka",
+    "type": "invitation_received",
+    "titleKey": "invitation_received",
+    "bodyKey": "invitation_received_body",
+    "params": {},
+    "title": "Undangan grup",
+    "body": "Naya mengundangmu ke Trip Bandung.",
+    "link": {
+      "page": "groups/invitations",
+      "id": "inv_raka_bandung"
+    },
+    "groupId": "grp_bandung",
+    "entityId": "inv_raka_bandung",
+    "isRead": false,
+    "actorUserId": "usr_naya",
+    "createdAt": "2026-11-30T11:05:00.000Z"
+  },
+  {
+    "id": "ntf_0004",
+    "userId": "usr_raka",
+    "type": "proof_submitted",
+    "titleKey": "proof_submitted",
+    "bodyKey": "proof_submitted_body",
+    "params": {},
+    "title": "Bukti pembayaran baru",
+    "body": "Naya mengirim bukti untuk Belanja Bulanan.",
+    "link": {
+      "page": "payments/verify",
+      "id": "pay_e2_naya"
+    },
+    "groupId": "grp_kantor",
+    "entityId": "pay_e2_naya",
+    "isRead": true,
+    "actorUserId": "usr_naya",
+    "createdAt": "2026-12-03T19:01:00.000Z"
+  },
+  {
+    "id": "ntf_0005",
+    "userId": "usr_naya",
+    "type": "payment_rejected",
+    "titleKey": "payment_rejected",
+    "bodyKey": "payment_rejected_body",
+    "params": {},
+    "title": "Pembayaran ditolak",
+    "body": "Raka menolak bukti Belanja Bulanan: nominal tidak sesuai.",
+    "link": {
+      "page": "payments/detail",
+      "id": "pay_e2_naya"
+    },
+    "groupId": "grp_kantor",
+    "entityId": "pay_e2_naya",
+    "isRead": false,
+    "actorUserId": "usr_raka",
+    "createdAt": "2026-12-04T20:01:00.000Z"
+  },
+  {
+    "id": "ntf_0006",
+    "userId": "usr_sasa",
+    "type": "payment_approved",
+    "titleKey": "payment_approved",
+    "bodyKey": "payment_approved_body",
+    "params": {},
+    "title": "Pembayaran disetujui",
+    "body": "Naya menyetujui pembayaranmu untuk Makan Malam Tim.",
+    "link": {
+      "page": "payments/detail",
+      "id": "pay_e1_sasa"
+    },
+    "groupId": "grp_kantor",
+    "entityId": "pay_e1_sasa",
+    "isRead": true,
+    "actorUserId": "usr_naya",
+    "createdAt": "2026-12-01T20:01:00.000Z"
+  },
+  {
+    "id": "ntf_0007",
+    "userId": "usr_bima",
+    "type": "proof_submitted",
+    "titleKey": "proof_submitted",
+    "bodyKey": "proof_submitted_body",
+    "params": {},
+    "title": "Bukti pembayaran baru",
+    "body": "Sasa mengirim bukti untuk Makan di Bandung.",
+    "link": {
+      "page": "payments/verify",
+      "id": "pay_e3_sasa"
+    },
+    "groupId": "grp_bandung",
+    "entityId": "pay_e3_sasa",
+    "isRead": false,
+    "actorUserId": "usr_sasa",
+    "createdAt": "2026-12-04T19:01:00.000Z"
+  },
+  {
+    "id": "ntf_0008",
+    "userId": "usr_dewi",
+    "type": "payment_approved",
+    "titleKey": "payment_approved",
+    "bodyKey": "payment_approved_body",
+    "params": {},
+    "title": "Pembayaran disetujui",
+    "body": "Bima menyetujui pembayaranmu untuk Makan di Bandung.",
+    "link": {
+      "page": "payments/detail",
+      "id": "pay_e3_dewi"
+    },
+    "groupId": "grp_bandung",
+    "entityId": "pay_e3_dewi",
+    "isRead": true,
+    "actorUserId": "usr_bima",
+    "createdAt": "2026-11-29T20:01:00.000Z"
+  },
+  {
+    "id": "ntf_0009",
+    "userId": "usr_sasa",
+    "type": "bill_created",
+    "titleKey": "bill_created",
+    "bodyKey": "bill_created_body",
+    "params": {},
+    "title": "Tagihan baru",
+    "body": "Kamu punya tagihan dari Makan di Bandung.",
+    "link": {
+      "page": "payments/index",
+      "id": null
+    },
+    "groupId": "grp_bandung",
+    "entityId": "exp_bandung",
+    "isRead": false,
+    "actorUserId": "usr_bima",
+    "createdAt": "2026-11-22T20:02:00.000Z"
+  },
+  {
+    "id": "ntf_0031",
+    "userId": "usr_raka",
+    "type": "group_completed",
+    "titleKey": "group_completed",
+    "bodyKey": "group_completed_body",
+    "params": {},
+    "title": "Grup selesai",
+    "body": "Sewa Villa Puncak sudah lunas dan ditutup.",
+    "link": {
+      "page": "groups/detail",
+      "id": "grp_villa"
+    },
+    "groupId": "grp_villa",
+    "entityId": "grp_villa",
+    "isRead": true,
+    "actorUserId": "usr_raka",
+    "createdAt": "2026-11-15T17:01:00.000Z"
+  },
+  {
+    "id": "ntf_0032",
+    "userId": "usr_naya",
+    "type": "group_completed",
+    "titleKey": "group_completed",
+    "bodyKey": "group_completed_body",
+    "params": {},
+    "title": "Grup selesai",
+    "body": "Sewa Villa Puncak sudah lunas dan ditutup.",
+    "link": {
+      "page": "groups/detail",
+      "id": "grp_villa"
+    },
+    "groupId": "grp_villa",
+    "entityId": "grp_villa",
+    "isRead": true,
+    "actorUserId": "usr_raka",
+    "createdAt": "2026-11-15T17:01:00.000Z"
+  },
+  {
+    "id": "ntf_0033",
+    "userId": "usr_sasa",
+    "type": "group_completed",
+    "titleKey": "group_completed",
+    "bodyKey": "group_completed_body",
+    "params": {},
+    "title": "Grup selesai",
+    "body": "Sewa Villa Puncak sudah lunas dan ditutup.",
+    "link": {
+      "page": "groups/detail",
+      "id": "grp_villa"
+    },
+    "groupId": "grp_villa",
+    "entityId": "grp_villa",
+    "isRead": true,
+    "actorUserId": "usr_raka",
+    "createdAt": "2026-11-15T17:01:00.000Z"
+  },
+  {
+    "id": "ntf_0034",
+    "userId": "usr_bima",
+    "type": "group_completed",
+    "titleKey": "group_completed",
+    "bodyKey": "group_completed_body",
+    "params": {},
+    "title": "Grup selesai",
+    "body": "Sewa Villa Puncak sudah lunas dan ditutup.",
+    "link": {
+      "page": "groups/detail",
+      "id": "grp_villa"
+    },
+    "groupId": "grp_villa",
+    "entityId": "grp_villa",
+    "isRead": true,
+    "actorUserId": "usr_raka",
+    "createdAt": "2026-11-15T17:01:00.000Z"
+  }
+]

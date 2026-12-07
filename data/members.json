@@ -1,0 +1,101 @@
+[
+  {
+    "id": "mem_naya_kantor",
+    "groupId": "grp_kantor",
+    "userId": "usr_naya",
+    "role": "owner",
+    "status": "active",
+    "joinedAt": "2026-11-10T09:00:00.000Z",
+    "invitedBy": null
+  },
+  {
+    "id": "mem_raka_kantor",
+    "groupId": "grp_kantor",
+    "userId": "usr_raka",
+    "role": "admin",
+    "status": "active",
+    "joinedAt": "2026-11-10T09:05:00.000Z",
+    "invitedBy": "usr_naya"
+  },
+  {
+    "id": "mem_sasa_kantor",
+    "groupId": "grp_kantor",
+    "userId": "usr_sasa",
+    "role": "member",
+    "status": "active",
+    "joinedAt": "2026-11-10T09:10:00.000Z",
+    "invitedBy": "usr_naya"
+  },
+  {
+    "id": "mem_naya_bandung",
+    "groupId": "grp_bandung",
+    "userId": "usr_naya",
+    "role": "owner",
+    "status": "active",
+    "joinedAt": "2026-11-20T10:00:00.000Z",
+    "invitedBy": null
+  },
+  {
+    "id": "mem_bima_bandung",
+    "groupId": "grp_bandung",
+    "userId": "usr_bima",
+    "role": "admin",
+    "status": "active",
+    "joinedAt": "2026-11-20T10:05:00.000Z",
+    "invitedBy": "usr_naya"
+  },
+  {
+    "id": "mem_sasa_bandung",
+    "groupId": "grp_bandung",
+    "userId": "usr_sasa",
+    "role": "member",
+    "status": "active",
+    "joinedAt": "2026-11-20T10:10:00.000Z",
+    "invitedBy": "usr_naya"
+  },
+  {
+    "id": "mem_dewi_bandung",
+    "groupId": "grp_bandung",
+    "userId": "usr_dewi",
+    "role": "member",
+    "status": "active",
+    "joinedAt": "2026-11-20T10:15:00.000Z",
+    "invitedBy": "usr_naya"
+  },
+  {
+    "id": "mem_raka_villa",
+    "groupId": "grp_villa",
+    "userId": "usr_raka",
+    "role": "owner",
+    "status": "active",
+    "joinedAt": "2026-10-01T09:00:00.000Z",
+    "invitedBy": null
+  },
+  {
+    "id": "mem_naya_villa",
+    "groupId": "grp_villa",
+    "userId": "usr_naya",
+    "role": "member",
+    "status": "active",
+    "joinedAt": "2026-10-01T09:05:00.000Z",
+    "invitedBy": "usr_raka"
+  },
+  {
+    "id": "mem_sasa_villa",
+    "groupId": "grp_villa",
+    "userId": "usr_sasa",
+    "role": "member",
+    "status": "active",
+    "joinedAt": "2026-10-01T09:10:00.000Z",
+    "invitedBy": "usr_raka"
+  },
+  {
+    "id": "mem_bima_villa",
+    "groupId": "grp_villa",
+    "userId": "usr_bima",
+    "role": "member",
+    "status": "active",
+    "joinedAt": "2026-10-01T09:15:00.000Z",
+    "invitedBy": "usr_raka"
+  }
+]

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="description" content="PatunganYuk — catat pengeluaran bersama, bagi tagihan dengan adil, dan selesaikan pembayaran dalam satu tempat.">
+  <meta name="color-scheme" content="light">
+  <title>PatunganYuk — Bagi tagihan, jaga pertemanan</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fredoka-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages/landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="splash" id="splash" aria-hidden="false">
+    <div class="splash__inner">
+      <img class="splash__logo" src="assets/icons/logo.png" alt="PatunganYuk" width="220" height="159">
+      <div class="splash__bar" aria-hidden="true"><span></span></div>
+      <p class="splash__note">Menyiapkan patunganmu…</p>
+    </div>
+  </div>
+
+  <main class="landing" id="main">
+    <section class="landing-hero" aria-labelledby="landing-title">
+      <img class="landing-hero__art" src="assets/images/landing-hero.svg" alt="Ilustrasi ponsel dengan daftar pengeluaran dan badge Rupiah" width="332" height="218">
+    </section>
+
+    <section class="landing-content">
+      <span class="landing-badge" data-i18n="landing.badge">Patungan tanpa ribet</span>
+      <h1 class="landing-title" id="landing-title">
+        <span data-i18n="landing.title1">Bagi tagihan,</span>
+        <span data-i18n="landing.title2">jaga pertemanan.</span>
+      </h1>
+      <p class="landing-subtitle" data-i18n="landing.subtitle">Catat pengeluaran, bagi dengan adil, dan selesaikan pembayaran dalam satu tempat.</p>
+
+      <div class="landing-dots" aria-hidden="true">
+        <span class="is-active"></span><span></span><span></span>
+      </div>
+
+      <a class="btn btn--primary btn--block landing-cta" href="pages/auth/sign-up.html">
+        <span data-i18n="landing.cta">Mulai Sekarang</span>
+      </a>
+
+      <p class="landing-login">
+        <span data-i18n="landing.haveAccount">Sudah punya akun?</span>
+        <a href="pages/auth/sign-in.html" data-i18n="landing.signIn">Masuk</a>
+      </p>
+
+    </section>
+  </main>
+
+  <script type="module" src="js/pages/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Design System — PatunganYuk</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/styleguide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="btn btn--icon" href="../../index.html" aria-label="Kembali ke landing">
+        <span data-icon="arrow-left" data-icon-size="18"></span>
+      </a>
+      <p class="topbar__title">Design System</p>
+      <button class="btn btn--icon" type="button" data-language-toggle aria-label="Ganti bahasa">ID</button>
+    </header>
+
+    <main class="page__main" id="main">
+      <header class="sg-intro">
+        <p class="landing-badge">Phase 02</p>
+        <h1>PatunganYuk Design System</h1>
+        <p>Token dan komponen dari Figma <strong>PatunganYuk</strong> — Plus Jakarta Sans, Fredoka One, hijau <code>#087C4C</code>, radius 16.</p>
+      </header>
+
+      <section class="section" aria-labelledby="sg-colors">
+        <div class="section-head"><h2 id="sg-colors">Warna</h2><span class="section-head__meta">verified</span></div>
+        <div class="sg-swatches">
+          <div class="sg-swatch" style="--swatch:#087C4C"><span></span><strong>Primary 700</strong><code>#087C4C</code></div>
+          <div class="sg-swatch" style="--swatch:#16A36A"><span></span><strong>Primary 500</strong><code>#16A36A</code></div>
+          <div class="sg-swatch" style="--swatch:#E5F5EC"><span></span><strong>Primary 50</strong><code>#E5F5EC</code></div>
+          <div class="sg-swatch" style="--swatch:#20352B"><span></span><strong>Ink 900</strong><code>#20352B</code></div>
+          <div class="sg-swatch" style="--swatch:#5F7268"><span></span><strong>Ink 600</strong><code>#5F7268</code></div>
+          <div class="sg-swatch" style="--swatch:#E6EDE9"><span></span><strong>Border</strong><code>#E6EDE9</code></div>
+          <div class="sg-swatch" style="--swatch:#8B70E8"><span></span><strong>Purple 500</strong><code>#8B70E8</code></div>
+          <div class="sg-swatch" style="--swatch:#F0ECFF"><span></span><strong>Purple 50</strong><code>#F0ECFF</code></div>
+          <div class="sg-swatch" style="--swatch:#8A4F08"><span></span><strong>Warning 700</strong><code>#8A4F08</code></div>
+          <div class="sg-swatch" style="--swatch:#FFF1DD"><span></span><strong>Warning 50</strong><code>#FFF1DD</code></div>
+          <div class="sg-swatch" style="--swatch:#B91C1C"><span></span><strong>Danger 700</strong><code>#B91C1C</code></div>
+          <div class="sg-swatch" style="--swatch:#FFF0EF"><span></span><strong>Danger 50</strong><code>#FFF0EF</code></div>
+        </div>
+        <div class="sg-gradient-row">
+          <div class="sg-gradient" style="background:var(--gradient-home)"><span>Home hero</span></div>
+          <div class="sg-gradient" style="background:var(--gradient-group)"><span>Group hero</span></div>
+          <div class="sg-gradient" style="background:var(--gradient-split)"><span>Split header</span></div>
+          <div class="sg-gradient" style="background:var(--gradient-bill)"><span>Bill card</span></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-type">
+        <div class="section-head"><h2 id="sg-type">Tipografi</h2></div>
+        <div class="card stack">
+          <p class="sg-display">Bagi tagihan, jaga pertemanan.</p>
+          <h1>Selamat datang!</h1>
+          <p class="sg-money money">Rp4.965.000</p>
+          <h2>Total pengeluaran</h2>
+          <p><strong>Plus Jakarta Sans Bold 14</strong> — card title</p>
+          <p>Body 14/21. Catat pengeluaran, bagi dengan adil, dan selesaikan pembayaran dalam satu tempat.</p>
+          <p class="text-muted"><small>Caption 11 — teks pendukung.</small></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-buttons">
+        <div class="section-head"><h2 id="sg-buttons">Tombol</h2></div>
+        <div class="stack">
+          <button class="btn btn--primary btn--block" type="button">Mulai Sekarang <span data-icon="arrow-right" data-icon-size="20"></span></button>
+          <button class="btn btn--secondary btn--block" type="button">Simpan perubahan</button>
+          <div class="cluster">
+            <button class="btn btn--outline" type="button">Outline</button>
+            <button class="btn btn--ghost" type="button">Ghost</button>
+            <button class="btn btn--danger" type="button">Danger</button>
+          </div>
+          <div class="cluster">
+            <button class="btn btn--primary btn--sm" type="button">Small</button>
+            <button class="btn btn--primary" type="button" disabled>Disabled</button>
+            <button class="btn btn--icon" type="button" aria-label="Notifikasi"><span data-icon="bell" data-icon-size="18"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-forms">
+        <div class="section-head"><h2 id="sg-forms">Form</h2></div>
+        <div class="card stack">
+          <div class="field">
+            <label class="field__label" for="sg-email">Email</label>
+            <div class="input-wrap input-wrap--icon">
+              <span data-icon="mail" data-icon-size="20"></span>
+              <input class="input" id="sg-email" type="email" placeholder="nama@email.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-password">Kata sandi</label>
+            <div class="input-wrap input-wrap--icon input-wrap--action">
+              <span data-icon="lock" data-icon-size="20"></span>
+              <input class="input" id="sg-password" type="password" value="••••••" autocomplete="current-password">
+              <button class="input-action" type="button" data-password-toggle="#sg-password" aria-label="Tampilkan kata sandi">
+                <span data-icon="eye" data-icon-size="18"></span>
+              </button>
+            </div>
+            <p class="field__hint">Minimal 6 karakter.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-money">Nominal</label>
+            <div class="input-wrap input-wrap--icon">
+              <span class="sg-prefix">Rp</span>
+              <input class="input" id="sg-money" inputmode="numeric" value="544.500">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sg-error">Alasan penolakan</label>
+            <textarea class="input input--invalid" id="sg-error" aria-invalid="true" aria-describedby="sg-error-text">Nominal transfer tidak sesuai tagihan.</textarea>
+            <p class="field__error" id="sg-error-text"><span data-icon="alert-circle" data-icon-size="16"></span> Alasan wajib diisi sebelum menolak bukti.</p>
+          </div>
+          <label class="check"><input type="checkbox" checked><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__label">Ingat saya</span></label>
+          <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span class="check__label">Notifikasi pembayaran</span></label>
+          <div class="cluster cluster--between">
+            <span class="field__label">Jumlah item</span>
+            <div class="stepper" data-stepper>
+              <button class="stepper__btn" type="button" data-step="-1" aria-label="Kurangi">−</button>
+              <span class="stepper__value" data-step-value>1</span>
+              <button class="stepper__btn" type="button" data-step="1" aria-label="Tambah">+</button>
+            </div>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Metode pembagian">
+            <button class="segmented__option" type="button" role="tab" aria-selected="true">Bagi Rata</button>
+            <button class="segmented__option" type="button" role="tab" aria-selected="false">Nominal Khusus</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-cards">
+        <div class="section-head"><h2 id="sg-cards">Kartu</h2></div>
+        <div class="stack">
+          <article class="card">
+            <div class="card__head">
+              <div>
+                <p class="card__title">Makan Malam Tim</p>
+                <p class="card__meta">5 anggota · 3 pengeluaran</p>
+              </div>
+              <span class="badge badge--pending">Menunggu</span>
+            </div>
+            <div class="cluster cluster--between" style="margin-top:14px">
+              <span class="card__meta">Total</span>
+              <strong class="card__amount">Rp545.000</strong>
+            </div>
+          </article>
+          <div class="summary-card">
+            <p class="summary-card__label">Total belum lunas</p>
+            <p class="summary-card__amount money">Rp645.000</p>
+            <p class="card__meta">3 tagihan belum lunas</p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><p class="stat__value">8</p><p class="stat__label">Grup</p></div>
+            <div class="stat"><p class="stat__value">24</p><p class="stat__label">Transaksi</p></div>
+            <div class="stat"><p class="stat__value">0</p><p class="stat__label">Tagihan aktif</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-badges">
+        <div class="section-head"><h2 id="sg-badges">Status &amp; avatar</h2></div>
+        <div class="card stack">
+          <div class="cluster">
+            <span class="badge badge--unpaid">Belum Bayar</span>
+            <span class="badge badge--pending">Menunggu Verifikasi</span>
+            <span class="badge badge--paid">Sudah Bayar</span>
+            <span class="badge badge--rejected">Ditolak</span>
+          </div>
+          <div class="cluster">
+            <span class="avatar avatar--lg" style="--avatar-bg:#E5F5EC;--avatar-fg:#087C4C">N</span>
+            <span class="avatar avatar--lg" style="--avatar-bg:#F0ECFF;--avatar-fg:#6850C5">R</span>
+            <span class="avatar avatar--lg" style="--avatar-bg:#FFF1DD;--avatar-fg:#A86210">S</span>
+            <span class="avatar avatar--lg" style="--avatar-bg:#D7EAFF;--avatar-fg:#397ABF">D</span>
+            <span class="avatar avatar--lg" style="--avatar-bg:#FFE4EC;--avatar-fg:#B24F70">B</span>
+          </div>
+          <div class="progress">
+            <div class="progress__meta"><span>Progres pembayaran</span><strong>40%</strong></div>
+            <div class="progress__track"><div class="progress__bar" style="width:40%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-split">
+        <div class="section-head"><h2 id="sg-split">Split Bill — Nominal Khusus</h2><span class="section-head__meta">enhancement</span></div>
+        <div class="sg-split-preview">
+          <div class="segmented" role="tablist" aria-label="Mode nominal khusus">
+            <button class="segmented__option" type="button" role="tab" aria-selected="true">Berdasarkan Item</button>
+            <button class="segmented__option" type="button" role="tab" aria-selected="false">Nominal Manual</button>
+          </div>
+
+          <div class="split-summary">
+            <span>Total dialokasikan</span>
+            <strong class="money">Rp115.000</strong>
+            <span class="badge badge--paid">Cocok</span>
+          </div>
+
+          <div data-accordion-group>
+            <article class="accordion is-open" data-accordion>
+              <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="true">
+                <span class="check" aria-hidden="true"><span class="check__box" style="background:var(--color-primary-500);border-color:var(--color-primary-500);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+                <span class="avatar avatar--md" style="--avatar-bg:#E5F5EC;--avatar-fg:#087C4C">N</span>
+                <span class="accordion__body"><span class="accordion__title">Naya (Kamu)</span><br><span class="accordion__meta">2 item · termasuk ½ kentang</span></span>
+                <strong class="accordion__amount">Rp45.000</strong>
+                <span class="accordion__chevron" data-icon="chevron-down" data-icon-size="18"></span>
+              </button>
+              <div class="accordion__panel" data-accordion-panel>
+                <div>
+                  <div class="accordion__content stack stack--sm">
+                    <label class="check split-item"><input type="checkbox" checked><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__label"><strong>Nasi Goreng</strong><small>1 × Rp35.000</small></span><span class="money">Rp35.000</span></label>
+                    <label class="check split-item"><input type="checkbox" checked><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__label"><strong>Es Teh</strong><small>1 × Rp10.000</small></span><span class="money">Rp10.000</span></label>
+                    <label class="check split-item"><input type="checkbox"><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__label"><strong>Ayam Bakar</strong><small>1 × Rp45.000</small></span><span class="money">Rp45.000</span></label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="accordion" data-accordion>
+              <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false">
+                <span class="check" aria-hidden="true"><span class="check__box" style="background:var(--color-primary-500);border-color:var(--color-primary-500);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+                <span class="avatar avatar--md" style="--avatar-bg:#F0ECFF;--avatar-fg:#6850C5">R</span>
+                <span class="accordion__body"><span class="accordion__title">Raka</span><br><span class="accordion__meta">2 item · kentang dibagi</span></span>
+                <strong class="accordion__amount">Rp57.500</strong>
+                <span class="accordion__chevron" data-icon="chevron-down" data-icon-size="18"></span>
+              </button>
+              <div class="accordion__panel" data-accordion-panel>
+                <div>
+                  <div class="accordion__content stack stack--sm">
+                    <label class="check split-item"><input type="checkbox" checked><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__label"><strong>Ayam Bakar</strong><small>1 × Rp45.000</small></span><span class="money">Rp45.000</span></label>
+                    <label class="check split-item"><input type="checkbox" checked><span class="check__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><span class="check__label"><strong>Kentang Goreng</strong><small>Dibagi dengan Naya · ½</small></span><span class="money">Rp12.500</span></label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="accordion" data-accordion>
+              <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false">
+                <span class="check" aria-hidden="true"><span class="check__box" style="background:var(--color-primary-500);border-color:var(--color-primary-500);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+                <span class="avatar avatar--md" style="--avatar-bg:#FFF1DD;--avatar-fg:#A86210">S</span>
+                <span class="accordion__body"><span class="accordion__title">Sasa</span><br><span class="accordion__meta">1 item</span></span>
+                <strong class="accordion__amount">Rp25.000</strong>
+                <span class="accordion__chevron" data-icon="chevron-down" data-icon-size="18"></span>
+              </button>
+              <div class="accordion__panel" data-accordion-panel>
+                <div><div class="accordion__content"><p class="card__meta">Sasa hanya memilih Kentang Goreng.</p></div></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="callout"><span data-icon="info" data-icon-size="18"></span><span>Pajak, ongkir, tip, dan diskon dialokasikan proporsional terhadap subtotal item tiap anggota.</span></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-states">
+        <div class="section-head"><h2 id="sg-states">State</h2></div>
+        <div class="stack">
+          <div class="state state--empty">
+            <div class="state__icon"><span data-icon="users" data-icon-size="32"></span></div>
+            <h3 class="state__title">Belum ada grup patungan</h3>
+            <p class="state__text">Buat grup pertamamu untuk mulai berbagi pengeluaran bersama teman.</p>
+            <div class="state__actions"><button class="btn btn--primary btn--block" type="button">Buat grup</button></div>
+          </div>
+          <div class="state state--error">
+            <div class="state__icon"><span data-icon="alert-triangle" data-icon-size="32"></span></div>
+            <h3 class="state__title">Struk belum bisa dibaca</h3>
+            <p class="state__text">Pastikan foto terang dan seluruh isi struk terlihat.</p>
+            <div class="state__actions">
+              <button class="btn btn--primary btn--block" type="button">Coba lagi</button>
+              <button class="btn btn--secondary btn--block" type="button">Input manual</button>
+            </div>
+          </div>
+          <div class="stack stack--sm" role="status" aria-label="Skeleton loading example">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--text"></div>
+            <div class="skeleton skeleton--card"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sg-overlays">
+        <div class="section-head"><h2 id="sg-overlays">Modal, Sheet, Toast</h2></div>
+        <div class="cluster">
+          <button class="btn btn--outline btn--sm" type="button" id="demo-modal">Buka modal</button>
+          <button class="btn btn--outline btn--sm" type="button" id="demo-sheet">Buka sheet</button>
+          <button class="btn btn--outline btn--sm" type="button" id="demo-toast">Toast</button>
+          <button class="btn btn--danger btn--sm" type="button" id="demo-confirm">Konfirmasi</button>
+        </div>
+      </section>
+
+      <p class="sg-footer">Phase 02 · Design System · <a class="link" href="../../index.html">Kembali ke landing</a></p>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/styleguide.js"></script>
+</body>
+</html>

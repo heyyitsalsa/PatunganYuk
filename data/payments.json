@@ -1,0 +1,272 @@
+[
+  {
+    "id": "pay_e1_raka",
+    "groupId": "grp_kantor",
+    "expenseId": "exp_makan_malam",
+    "allocationIds": [
+      "bil_0002"
+    ],
+    "fromUserId": "usr_raka",
+    "toUserId": "usr_naya",
+    "amount": 45000,
+    "destination": {
+      "bankAccountId": "bnk_naya_1",
+      "bankName": "Bank Nusantara",
+      "accountNumber": "1234567890",
+      "accountHolder": "Naya Putri"
+    },
+    "proofMediaId": "med_pay_e1_raka",
+    "status": "pending",
+    "submittedAt": "2026-12-02T19:00:00.000Z",
+    "reviewedAt": null,
+    "reviewedBy": null,
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E1_RAKA",
+    "createdAt": "2026-12-02T19:00:00.000Z",
+    "updatedAt": "2026-12-02T19:00:00.000Z"
+  },
+  {
+    "id": "pay_e1_sasa",
+    "groupId": "grp_kantor",
+    "expenseId": "exp_makan_malam",
+    "allocationIds": [
+      "bil_0003"
+    ],
+    "fromUserId": "usr_sasa",
+    "toUserId": "usr_naya",
+    "amount": 25000,
+    "destination": {
+      "bankAccountId": "bnk_naya_1",
+      "bankName": "Bank Nusantara",
+      "accountNumber": "1234567890",
+      "accountHolder": "Naya Putri"
+    },
+    "proofMediaId": "med_pay_e1_sasa",
+    "status": "verified",
+    "submittedAt": "2026-12-01T19:00:00.000Z",
+    "reviewedAt": "2026-12-01T20:00:00.000Z",
+    "reviewedBy": "usr_naya",
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E1_SASA",
+    "createdAt": "2026-12-01T19:00:00.000Z",
+    "updatedAt": "2026-12-01T20:00:00.000Z"
+  },
+  {
+    "id": "pay_e2_naya",
+    "groupId": "grp_kantor",
+    "expenseId": "exp_belanja",
+    "allocationIds": [
+      "bil_0008"
+    ],
+    "fromUserId": "usr_naya",
+    "toUserId": "usr_raka",
+    "amount": 100000,
+    "destination": {
+      "bankAccountId": "bnk_raka_1",
+      "bankName": "Bank Cakrawala",
+      "accountNumber": "2345678901",
+      "accountHolder": "Raka Pratama"
+    },
+    "proofMediaId": "med_pay_e2_naya",
+    "status": "rejected",
+    "submittedAt": "2026-12-03T19:00:00.000Z",
+    "reviewedAt": "2026-12-04T20:00:00.000Z",
+    "reviewedBy": "usr_raka",
+    "rejectionReason": "Nominal transfer tidak sesuai tagihan.",
+    "resubmissionCount": 1,
+    "transferRef": "TRX-PAY_E2_NAYA",
+    "createdAt": "2026-12-03T19:00:00.000Z",
+    "updatedAt": "2026-12-04T20:00:00.000Z"
+  },
+  {
+    "id": "pay_e3_sasa",
+    "groupId": "grp_bandung",
+    "expenseId": "exp_bandung",
+    "allocationIds": [
+      "bil_0013"
+    ],
+    "fromUserId": "usr_sasa",
+    "toUserId": "usr_bima",
+    "amount": 59616,
+    "destination": {
+      "bankAccountId": "bnk_bima_1",
+      "bankName": "Bank Nusantara",
+      "accountNumber": "4567890123",
+      "accountHolder": "Bima Saputra"
+    },
+    "proofMediaId": "med_pay_e3_sasa",
+    "status": "pending",
+    "submittedAt": "2026-12-04T19:00:00.000Z",
+    "reviewedAt": null,
+    "reviewedBy": null,
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E3_SASA",
+    "createdAt": "2026-12-04T19:00:00.000Z",
+    "updatedAt": "2026-12-04T19:00:00.000Z"
+  },
+  {
+    "id": "pay_e3_dewi",
+    "groupId": "grp_bandung",
+    "expenseId": "exp_bandung",
+    "allocationIds": [
+      "bil_0014"
+    ],
+    "fromUserId": "usr_dewi",
+    "toUserId": "usr_bima",
+    "amount": 13427,
+    "destination": {
+      "bankAccountId": "bnk_bima_1",
+      "bankName": "Bank Nusantara",
+      "accountNumber": "4567890123",
+      "accountHolder": "Bima Saputra"
+    },
+    "proofMediaId": "med_pay_e3_dewi",
+    "status": "verified",
+    "submittedAt": "2026-11-29T19:00:00.000Z",
+    "reviewedAt": "2026-11-29T20:00:00.000Z",
+    "reviewedBy": "usr_bima",
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E3_DEWI",
+    "createdAt": "2026-11-29T19:00:00.000Z",
+    "updatedAt": "2026-11-29T20:00:00.000Z"
+  },
+  {
+    "id": "pay_e4_bima",
+    "groupId": "grp_bandung",
+    "expenseId": "exp_kopi",
+    "allocationIds": [
+      "bil_0025"
+    ],
+    "fromUserId": "usr_bima",
+    "toUserId": "usr_naya",
+    "amount": 30000,
+    "destination": {
+      "bankAccountId": "bnk_naya_1",
+      "bankName": "Bank Nusantara",
+      "accountNumber": "1234567890",
+      "accountHolder": "Naya Putri"
+    },
+    "proofMediaId": "med_pay_e4_bima",
+    "status": "verified",
+    "submittedAt": "2026-11-26T19:00:00.000Z",
+    "reviewedAt": "2026-11-26T20:00:00.000Z",
+    "reviewedBy": "usr_naya",
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E4_BIMA",
+    "createdAt": "2026-11-26T19:00:00.000Z",
+    "updatedAt": "2026-11-26T20:00:00.000Z"
+  },
+  {
+    "id": "pay_e4_dewi",
+    "groupId": "grp_bandung",
+    "expenseId": "exp_kopi",
+    "allocationIds": [
+      "bil_0026"
+    ],
+    "fromUserId": "usr_dewi",
+    "toUserId": "usr_naya",
+    "amount": 30000,
+    "destination": {
+      "bankAccountId": "bnk_naya_1",
+      "bankName": "Bank Nusantara",
+      "accountNumber": "1234567890",
+      "accountHolder": "Naya Putri"
+    },
+    "proofMediaId": "med_pay_e4_dewi",
+    "status": "verified",
+    "submittedAt": "2026-11-27T19:00:00.000Z",
+    "reviewedAt": "2026-11-27T20:00:00.000Z",
+    "reviewedBy": "usr_naya",
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E4_DEWI",
+    "createdAt": "2026-11-27T19:00:00.000Z",
+    "updatedAt": "2026-11-27T20:00:00.000Z"
+  },
+  {
+    "id": "pay_e5_naya",
+    "groupId": "grp_villa",
+    "expenseId": "exp_villa",
+    "allocationIds": [
+      "bil_0028"
+    ],
+    "fromUserId": "usr_naya",
+    "toUserId": "usr_raka",
+    "amount": 300000,
+    "destination": {
+      "bankAccountId": "bnk_raka_1",
+      "bankName": "Bank Cakrawala",
+      "accountNumber": "2345678901",
+      "accountHolder": "Raka Pratama"
+    },
+    "proofMediaId": "med_pay_e5_naya",
+    "status": "verified",
+    "submittedAt": "2026-11-14T19:00:00.000Z",
+    "reviewedAt": "2026-11-14T20:00:00.000Z",
+    "reviewedBy": "usr_raka",
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E5_NAYA",
+    "createdAt": "2026-11-14T19:00:00.000Z",
+    "updatedAt": "2026-11-14T20:00:00.000Z"
+  },
+  {
+    "id": "pay_e5_sasa",
+    "groupId": "grp_villa",
+    "expenseId": "exp_villa",
+    "allocationIds": [
+      "bil_0029"
+    ],
+    "fromUserId": "usr_sasa",
+    "toUserId": "usr_raka",
+    "amount": 300000,
+    "destination": {
+      "bankAccountId": "bnk_raka_1",
+      "bankName": "Bank Cakrawala",
+      "accountNumber": "2345678901",
+      "accountHolder": "Raka Pratama"
+    },
+    "proofMediaId": "med_pay_e5_sasa",
+    "status": "verified",
+    "submittedAt": "2026-11-15T19:00:00.000Z",
+    "reviewedAt": "2026-11-15T20:00:00.000Z",
+    "reviewedBy": "usr_raka",
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E5_SASA",
+    "createdAt": "2026-11-15T19:00:00.000Z",
+    "updatedAt": "2026-11-15T20:00:00.000Z"
+  },
+  {
+    "id": "pay_e5_bima",
+    "groupId": "grp_villa",
+    "expenseId": "exp_villa",
+    "allocationIds": [
+      "bil_0030"
+    ],
+    "fromUserId": "usr_bima",
+    "toUserId": "usr_raka",
+    "amount": 300000,
+    "destination": {
+      "bankAccountId": "bnk_raka_1",
+      "bankName": "Bank Cakrawala",
+      "accountNumber": "2345678901",
+      "accountHolder": "Raka Pratama"
+    },
+    "proofMediaId": "med_pay_e5_bima",
+    "status": "verified",
+    "submittedAt": "2026-11-15T19:00:00.000Z",
+    "reviewedAt": "2026-11-15T20:00:00.000Z",
+    "reviewedBy": "usr_raka",
+    "rejectionReason": null,
+    "resubmissionCount": 0,
+    "transferRef": "TRX-PAY_E5_BIMA",
+    "createdAt": "2026-11-15T19:00:00.000Z",
+    "updatedAt": "2026-11-15T20:00:00.000Z"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bnk_naya_1",
+    "userId": "usr_naya",
+    "bankCode": "NUS",
+    "bankName": "Bank Nusantara",
+    "accountNumber": "1234567890",
+    "accountHolder": "Naya Putri",
+    "isPrimary": true,
+    "createdAt": "2026-10-01T08:30:00.000Z",
+    "updatedAt": "2026-10-01T08:30:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "bnk_naya_2",
+    "userId": "usr_naya",
+    "bankCode": "SMD",
+    "bankName": "Bank Samudra",
+    "accountNumber": "9876543210",
+    "accountHolder": "Naya Putri",
+    "isPrimary": false,
+    "createdAt": "2026-10-01T08:35:00.000Z",
+    "updatedAt": "2026-10-01T08:35:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "bnk_raka_1",
+    "userId": "usr_raka",
+    "bankCode": "CKR",
+    "bankName": "Bank Cakrawala",
+    "accountNumber": "2345678901",
+    "accountHolder": "Raka Pratama",
+    "isPrimary": true,
+    "createdAt": "2026-10-01T08:40:00.000Z",
+    "updatedAt": "2026-10-01T08:40:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "bnk_sasa_1",
+    "userId": "usr_sasa",
+    "bankCode": "SMD",
+    "bankName": "Bank Samudra",
+    "accountNumber": "3456789012",
+    "accountHolder": "Sasa Amelia",
+    "isPrimary": true,
+    "createdAt": "2026-10-01T08:45:00.000Z",
+    "updatedAt": "2026-10-01T08:45:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "bnk_bima_1",
+    "userId": "usr_bima",
+    "bankCode": "NUS",
+    "bankName": "Bank Nusantara",
+    "accountNumber": "4567890123",
+    "accountHolder": "Bima Saputra",
+    "isPrimary": true,
+    "createdAt": "2026-10-02T09:30:00.000Z",
+    "updatedAt": "2026-10-02T09:30:00.000Z",
+    "deletedAt": null
+  },
+  {
+    "id": "bnk_dewi_1",
+    "userId": "usr_dewi",
+    "bankCode": "CKR",
+    "bankName": "Bank Cakrawala",
+    "accountNumber": "5678901234",
+    "accountHolder": "Dewi Lestari",
+    "isPrimary": true,
+    "createdAt": "2026-10-02T09:35:00.000Z",
+    "updatedAt": "2026-10-02T09:35:00.000Z",
+    "deletedAt": null
+  }
+]

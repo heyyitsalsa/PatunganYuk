@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Beranda — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/home.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <header class="home-hero">
+      <div class="home-hero__top">
+        <div class="home-user">
+          <span id="home-avatar" aria-hidden="true"></span>
+          <div class="home-user__text">
+            <p class="home-user__greet" id="home-greet">Selamat pagi,</p>
+            <h1 class="home-user__name" id="home-name">Pengguna</h1>
+          </div>
+        </div>
+        <button class="home-bell" type="button" data-action="notifications" aria-label="Buka notifikasi">
+          <span data-icon="bell" data-icon-size="20"></span>
+          <span class="home-bell__badge" id="notif-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <div class="home-total">
+        <p class="home-total__label">Total pengeluaran</p>
+        <p class="home-total__amount money" id="home-total">Rp0</p>
+        <p class="home-total__meta" id="home-total-meta">Memuat data…</p>
+      </div>
+
+      <div class="home-hero__art" aria-hidden="true">
+        <span class="home-hero__wallet"><span data-icon="wallet" data-icon-size="30"></span></span>
+        <span class="home-hero__rp">Rp</span>
+      </div>
+    </header>
+
+    <main class="page__main page__main--with-nav home-main" id="main">
+      <section class="section" id="groups" aria-labelledby="groups-title">
+        <div class="section-head">
+          <div>
+            <h2 id="groups-title">Grup aktifmu</h2>
+            <p class="section-head__meta" id="groups-meta">0 grup sedang berjalan</p>
+          </div>
+          <button class="link" type="button" data-action="groups-all">Lihat semua</button>
+        </div>
+        <div class="home-groups" id="group-list" aria-live="polite"></div>
+        <button class="home-create" type="button" data-action="create-group">
+          <span class="home-create__icon"><span data-icon="plus" data-icon-size="22"></span></span>
+          <span class="home-create__body">
+            <strong>Buat grup baru</strong>
+            <span>Mulai patungan bareng temanmu</span>
+          </span>
+          <span data-icon="chevron-right" data-icon-size="20"></span>
+        </button>
+      </section>
+
+      <section class="section" id="history" aria-labelledby="activity-title">
+        <div class="section-head">
+          <h2 id="activity-title">Aktivitas terbaru</h2>
+          <button class="link" type="button" data-action="history">Lihat semua</button>
+        </div>
+        <div class="card card--flat home-activity" id="activity-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div data-shell-nav></div>
+  </div>
+
+  <script type="module" src="../../js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Bantuan / FAQ — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <section class="faq-hero">
+        <span data-icon="help-circle" data-icon-size="36"></span>
+        <h1>Ada yang bisa dibantu?</h1>
+        <p>Temukan jawaban seputar patungan dan pembayaran.</p>
+      </section>
+
+      <div class="input-wrap input-wrap--icon faq-search">
+        <span data-icon="search" data-icon-size="20"></span>
+        <input class="input" id="faq-search" type="search" placeholder="Cari pertanyaan…" aria-label="Cari pertanyaan">
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item" data-faq>
+          <button class="faq-trigger" type="button">Bagaimana cara membuat grup?<span data-icon="chevron-right" data-icon-size="18"></span></button>
+          <div class="faq-answer"><div><p>Buka tab Grup, tekan tombol tambah, lalu isi judul, deskripsi, dan anggota. Setelah dibuat, bagikan tautan undangan ke temanmu.</p></div></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-trigger" type="button">Bagaimana cara bergabung ke grup?<span data-icon="chevron-right" data-icon-size="18"></span></button>
+          <div class="faq-answer"><div><p>Buka tautan undangan atau QR dari teman, lalu pilih Terima. Undangan juga muncul di halaman Undangan Grup.</p></div></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-trigger" type="button">Bagaimana menambahkan pengeluaran?<span data-icon="chevron-right" data-icon-size="18"></span></button>
+          <div class="faq-answer"><div><p>Dari detail grup, tekan Tambah Pengeluaran. Pilih foto struk atau input manual, lalu atur pembagian.</p></div></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-trigger" type="button">Bagaimana cara pembagian tagihan?<span data-icon="chevron-right" data-icon-size="18"></span></button>
+          <div class="faq-answer"><div><p>Gunakan Bagi Rata untuk pembagian sama, atau Nominal Khusus untuk memilih item dan nominal tiap anggota. Total harus sama dengan total pengeluaran.</p></div></div>
+        </div>
+        <div class="faq-item" data-faq>
+          <button class="faq-trigger" type="button">Kepada siapa saya harus membayar?<span data-icon="chevron-right" data-icon-size="18"></span></button>
+          <div class="faq-answer"><div><p>Bayar ke penanggung dana yang tercantum di tagihan. Rekening tujuan ada di Detail Transfer. Transfer dilakukan di luar aplikasi.</p></div></div>
+        </div>
+        <div class="faq-item is-open" data-faq>
+          <button class="faq-trigger" type="button" aria-expanded="true">Bagaimana proses verifikasi pembayaran?<span data-icon="chevron-right" data-icon-size="18" style="transform:rotate(90deg)"></span></button>
+          <div class="faq-answer"><div><p>Unggah bukti transfer. Penerima akan memeriksa dan menyetujui atau menolak. Status tagihan berubah setelah keputusan penerima.</p></div></div>
+        </div>
+      </div>
+
+      <button class="faq-support" type="button" id="faq-support">
+        <span class="faq-support__icon"><span data-icon="mail" data-icon-size="18"></span></span>
+        <span style="flex:1"><span class="settings-row__title">Masih butuh bantuan?</span><span class="settings-row__meta">Hubungi tim dukungan kami.</span></span>
+        <span data-icon="chevron-right" data-icon-size="18"></span>
+      </button>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/faq.js"></script>
+</body>
+</html>

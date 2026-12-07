@@ -1,0 +1,131 @@
+/* Mobile-first: these rules extend the 440px Figma reference. */
+
+@media (max-width: 359px) {
+  :root {
+    --page-gutter: 1rem;
+    --text-h1: 1.5rem;
+    --text-h2: 1.25rem;
+    --text-display: 1.75rem;
+  }
+
+  .page__main {
+    padding-inline: var(--space-4);
+  }
+
+  .btn {
+    padding-inline: var(--space-3);
+    font-size: 0.9375rem;
+  }
+
+  .summary-card__amount {
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  body {
+    background: var(--color-surface-muted);
+  }
+
+  .app-frame {
+    max-width: 34rem;
+    box-shadow: 0 0 0 1px var(--color-border);
+  }
+
+  .bottom-nav {
+    max-width: 34rem;
+  }
+
+  .fab {
+    right: calc((100vw - 34rem) / 2 + 24px);
+  }
+
+  .page__main {
+    padding: var(--space-6);
+  }
+
+  .grid-two {
+    gap: var(--space-4);
+  }
+
+  .modal__panel {
+    padding: var(--space-6);
+  }
+
+  .modal__actions,
+  .sheet__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sheet {
+    place-items: center;
+    padding: var(--space-6);
+  }
+
+  .sheet__panel {
+    border-radius: var(--radius-2xl);
+    max-width: 28rem;
+    animation: modal-in var(--duration-base) var(--ease-emphasized) both;
+  }
+
+  .sheet__handle {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --page-gutter: 2.5rem;
+  }
+
+  .app-frame {
+    max-width: 40rem;
+  }
+
+  .page__main {
+    padding-block: var(--space-8);
+  }
+
+  .bottom-nav {
+    max-width: 40rem;
+  }
+
+  .fab {
+    right: calc((100vw - 40rem) / 2 + 24px);
+  }
+}
+
+@media (min-width: 80rem) {
+  .app-frame {
+    max-width: 44rem;
+  }
+
+  .bottom-nav {
+    max-width: 44rem;
+  }
+
+  .fab {
+    right: calc((100vw - 44rem) / 2 + 24px);
+  }
+}
+
+/* Print */
+@media print {
+  .bottom-nav,
+  .topbar,
+  .fab,
+  .toast-region,
+  .modal,
+  .sheet {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

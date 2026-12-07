@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Edit Profil — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <div class="edit-avatar">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="edit-avatar"></div>
+          <button class="profile-avatar-badge" type="button" id="pick-avatar" aria-label="Ubah foto profil"><span data-icon="camera" data-icon-size="14"></span></button>
+        </div>
+      </div>
+      <input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+
+      <form class="profile-form" id="edit-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="edit-name">Nama lengkap</label>
+          <input class="input" id="edit-name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="edit-email">Email</label>
+          <input class="input" id="edit-email" type="email" readonly>
+          <p class="field__hint">Email tidak dapat diubah.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="edit-phone">Nomor telepon</label>
+          <input class="input" id="edit-phone" type="tel" inputmode="tel" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label class="field__label" for="edit-birth">Tanggal lahir</label>
+          <div class="input-wrap input-wrap--icon">
+            <span data-icon="calendar" data-icon-size="20"></span>
+            <input class="input" id="edit-birth" type="date">
+          </div>
+        </div>
+        <p class="auth-error" data-form-error role="alert" aria-live="polite"></p>
+      </form>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/profile-edit.js"></script>
+</body>
+</html>

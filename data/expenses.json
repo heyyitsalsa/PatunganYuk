@@ -1,0 +1,284 @@
+[
+  {
+    "id": "exp_makan_malam",
+    "groupId": "grp_kantor",
+    "title": "Makan Malam Tim",
+    "category": "food",
+    "date": "2026-11-28",
+    "payerUserId": "usr_naya",
+    "createdBy": "usr_naya",
+    "source": "manual",
+    "receiptMediaId": null,
+    "adjustments": {
+      "taxRate": 0,
+      "taxAmount": 0,
+      "serviceRate": 0,
+      "serviceAmount": 0,
+      "deliveryAmount": 0,
+      "tipAmount": 0,
+      "discountAmount": 0,
+      "otherAmount": 0,
+      "otherLabel": ""
+    },
+    "totals": {
+      "subtotal": 115000,
+      "tax": 0,
+      "service": 0,
+      "delivery": 0,
+      "tip": 0,
+      "other": 0,
+      "discount": 0,
+      "total": 115000
+    },
+    "splitMethod": "item",
+    "splitStatus": "final",
+    "splitConfig": {
+      "memberIds": [
+        "mem_naya_kantor",
+        "mem_raka_kantor",
+        "mem_sasa_kantor"
+      ],
+      "manualAmounts": null
+    },
+    "note": "",
+    "deletedAt": null,
+    "createdAt": "2026-11-28T20:00:00.000Z",
+    "updatedAt": "2026-11-28T20:00:00.000Z"
+  },
+  {
+    "id": "exp_belanja",
+    "groupId": "grp_kantor",
+    "title": "Belanja Bulanan",
+    "category": "shopping",
+    "date": "2026-11-30",
+    "payerUserId": "usr_raka",
+    "createdBy": "usr_raka",
+    "source": "manual",
+    "receiptMediaId": null,
+    "adjustments": {
+      "taxRate": 0,
+      "taxAmount": 0,
+      "serviceRate": 0,
+      "serviceAmount": 0,
+      "deliveryAmount": 0,
+      "tipAmount": 0,
+      "discountAmount": 0,
+      "otherAmount": 0,
+      "otherLabel": ""
+    },
+    "totals": {
+      "subtotal": 300000,
+      "tax": 0,
+      "service": 0,
+      "delivery": 0,
+      "tip": 0,
+      "other": 0,
+      "discount": 0,
+      "total": 300000
+    },
+    "splitMethod": "equal",
+    "splitStatus": "final",
+    "splitConfig": {
+      "memberIds": [
+        "mem_naya_kantor",
+        "mem_raka_kantor",
+        "mem_sasa_kantor"
+      ],
+      "manualAmounts": null
+    },
+    "note": "",
+    "deletedAt": null,
+    "createdAt": "2026-11-30T20:00:00.000Z",
+    "updatedAt": "2026-11-30T20:00:00.000Z"
+  },
+  {
+    "id": "exp_bandung",
+    "groupId": "grp_bandung",
+    "title": "Makan di Bandung",
+    "category": "food",
+    "date": "2026-11-22",
+    "payerUserId": "usr_bima",
+    "createdBy": "usr_naya",
+    "source": "ocr",
+    "receiptMediaId": "med_seed_receipt_bandung",
+    "adjustments": {
+      "taxRate": 0,
+      "taxAmount": 0,
+      "serviceRate": 5,
+      "serviceAmount": 10350,
+      "deliveryAmount": 15000,
+      "tipAmount": 0,
+      "discountAmount": 10000,
+      "otherAmount": 0,
+      "otherLabel": ""
+    },
+    "totals": {
+      "subtotal": 207000,
+      "tax": 0,
+      "service": 10350,
+      "delivery": 15000,
+      "tip": 0,
+      "other": 0,
+      "discount": 10000,
+      "total": 222350
+    },
+    "splitMethod": "item",
+    "splitStatus": "final",
+    "splitConfig": {
+      "memberIds": [
+        "mem_naya_bandung",
+        "mem_bima_bandung",
+        "mem_sasa_bandung",
+        "mem_dewi_bandung"
+      ],
+      "manualAmounts": null
+    },
+    "note": "",
+    "deletedAt": null,
+    "createdAt": "2026-11-22T20:00:00.000Z",
+    "updatedAt": "2026-11-22T20:00:00.000Z"
+  },
+  {
+    "id": "exp_kopi",
+    "groupId": "grp_bandung",
+    "title": "Kopi Sore",
+    "category": "food",
+    "date": "2026-11-25",
+    "payerUserId": "usr_naya",
+    "createdBy": "usr_naya",
+    "source": "manual",
+    "receiptMediaId": null,
+    "adjustments": {
+      "taxRate": 0,
+      "taxAmount": 0,
+      "serviceRate": 0,
+      "serviceAmount": 0,
+      "deliveryAmount": 0,
+      "tipAmount": 0,
+      "discountAmount": 0,
+      "otherAmount": 0,
+      "otherLabel": ""
+    },
+    "totals": {
+      "subtotal": 90000,
+      "tax": 0,
+      "service": 0,
+      "delivery": 0,
+      "tip": 0,
+      "other": 0,
+      "discount": 0,
+      "total": 90000
+    },
+    "splitMethod": "custom",
+    "splitStatus": "final",
+    "splitConfig": {
+      "memberIds": [
+        "mem_naya_bandung",
+        "mem_bima_bandung",
+        "mem_dewi_bandung"
+      ],
+      "manualAmounts": {
+        "mem_naya_bandung": 30000,
+        "mem_bima_bandung": 30000,
+        "mem_dewi_bandung": 30000
+      }
+    },
+    "note": "Dibagi manual supaya sederhana.",
+    "deletedAt": null,
+    "createdAt": "2026-11-25T20:00:00.000Z",
+    "updatedAt": "2026-11-25T20:00:00.000Z"
+  },
+  {
+    "id": "exp_villa",
+    "groupId": "grp_villa",
+    "title": "Sewa Villa Puncak",
+    "category": "stay",
+    "date": "2026-11-14",
+    "payerUserId": "usr_raka",
+    "createdBy": "usr_raka",
+    "source": "manual",
+    "receiptMediaId": null,
+    "adjustments": {
+      "taxRate": 0,
+      "taxAmount": 0,
+      "serviceRate": 0,
+      "serviceAmount": 0,
+      "deliveryAmount": 0,
+      "tipAmount": 0,
+      "discountAmount": 0,
+      "otherAmount": 0,
+      "otherLabel": ""
+    },
+    "totals": {
+      "subtotal": 1200000,
+      "tax": 0,
+      "service": 0,
+      "delivery": 0,
+      "tip": 0,
+      "other": 0,
+      "discount": 0,
+      "total": 1200000
+    },
+    "splitMethod": "equal",
+    "splitStatus": "final",
+    "splitConfig": {
+      "memberIds": [
+        "mem_raka_villa",
+        "mem_naya_villa",
+        "mem_sasa_villa",
+        "mem_bima_villa"
+      ],
+      "manualAmounts": null
+    },
+    "note": "",
+    "deletedAt": null,
+    "createdAt": "2026-11-14T20:00:00.000Z",
+    "updatedAt": "2026-11-14T20:00:00.000Z"
+  },
+  {
+    "id": "exp_draft",
+    "groupId": "grp_kantor",
+    "title": "Makan Siang (draft)",
+    "category": "food",
+    "date": "2026-12-01",
+    "payerUserId": "usr_naya",
+    "createdBy": "usr_naya",
+    "source": "manual",
+    "receiptMediaId": null,
+    "adjustments": {
+      "taxRate": 0,
+      "taxAmount": 0,
+      "serviceRate": 0,
+      "serviceAmount": 0,
+      "deliveryAmount": 0,
+      "tipAmount": 0,
+      "discountAmount": 0,
+      "otherAmount": 0,
+      "otherLabel": ""
+    },
+    "totals": {
+      "subtotal": 70000,
+      "tax": 0,
+      "service": 0,
+      "delivery": 0,
+      "tip": 0,
+      "other": 0,
+      "discount": 0,
+      "total": 70000
+    },
+    "splitMethod": "item",
+    "splitStatus": "draft",
+    "splitConfig": {
+      "memberIds": [
+        "mem_naya_kantor",
+        "mem_raka_kantor",
+        "mem_sasa_kantor"
+      ],
+      "manualAmounts": null
+    },
+    "note": "Belum dibagi.",
+    "deletedAt": null,
+    "createdAt": "2026-12-01T11:30:00.000Z",
+    "updatedAt": "2026-12-01T11:30:00.000Z"
+  }
+]

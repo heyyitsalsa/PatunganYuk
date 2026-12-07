@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Atur Pembagian — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/split.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="split-main" id="main">
+      <section class="split-total" aria-live="polite">
+        <p class="split-total__label">Total tagihan</p>
+        <p class="split-total__amount money" id="split-total">Rp0</p>
+        <p class="split-total__meta" id="split-meta">Memuat item…</p>
+      </section>
+
+      <div class="segmented split-method" role="tablist" aria-label="Metode pembagian">
+        <button class="segmented__option" type="button" role="tab" data-method="equal" aria-selected="true">Bagi Rata</button>
+        <button class="segmented__option" type="button" role="tab" data-method="custom" aria-selected="false">Nominal Khusus</button>
+      </div>
+
+      <div class="split-note">
+        <span data-icon="sparkles" data-icon-size="14"></span>
+        <span id="split-note-text">Tagihan dibagi rata untuk anggota terpilih.</span>
+      </div>
+
+      <section id="equal-panel">
+        <div class="split-section-head">
+          <div><h2>Pilih anggota</h2><p id="equal-count">0 dari 0 dipilih</p></div>
+          <button class="link" type="button" data-select-all="equal">Pilih semua</button>
+        </div>
+        <div class="split-members" id="equal-members"></div>
+        <div class="split-summary" id="equal-summary"></div>
+        <div class="split-valid is-ok" id="equal-valid">Pembagian sudah sesuai total.</div>
+      </section>
+
+      <section id="custom-panel" hidden>
+        <div class="segmented split-method" role="tablist" aria-label="Mode nominal khusus">
+          <button class="segmented__option" type="button" role="tab" data-custom-mode="item" aria-selected="true">Berdasarkan Item</button>
+          <button class="segmented__option" type="button" role="tab" data-custom-mode="manual" aria-selected="false">Nominal Manual</button>
+        </div>
+
+        <div id="item-panel">
+          <div class="split-section-head">
+            <div><h2>Pilih anggota &amp; item</h2><p id="item-count">0 dari 0 dipilih</p></div>
+            <button class="link" type="button" data-select-all="custom">Pilih semua</button>
+          </div>
+          <div class="split-members" id="item-members"></div>
+          <div class="split-summary" id="item-summary"></div>
+          <div class="split-valid" id="item-valid">Masih ada item yang belum dialokasikan.</div>
+        </div>
+
+        <div id="manual-panel" hidden>
+          <div class="split-section-head">
+            <div><h2>Nominal per anggota</h2><p>Masukkan nominal khusus untuk tiap anggota.</p></div>
+          </div>
+          <div class="split-summary" id="manual-list"></div>
+          <div class="split-summary" id="manual-summary"></div>
+          <div class="split-valid" id="manual-valid">Selisih pembagian harus Rp0.</div>
+        </div>
+      </section>
+
+      <p class="auth-error" data-form-error role="alert" aria-live="polite"></p>
+      <button class="btn btn--primary btn--block" type="button" id="split-next" style="margin-top:18px">Atur Penanggung Dana</button>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/split-bill.js"></script>
+</body>
+</html>

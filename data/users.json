@@ -1,0 +1,112 @@
+[
+  {
+    "id": "usr_naya",
+    "name": "Naya Putri",
+    "email": "naya@demo.patunganyuk.id",
+    "phone": "+6281200000001",
+    "password": "demo123",
+    "avatarMediaId": null,
+    "avatarColor": "#7840B8",
+    "birthDate": "1998-08-12",
+    "settings": {
+      "language": "id",
+      "notifications": {
+        "invitations": true,
+        "expenses": true,
+        "payments": true,
+        "reminders": true
+      },
+      "currency": "IDR"
+    },
+    "createdAt": "2026-10-01T08:00:00.000Z",
+    "updatedAt": "2026-11-20T08:00:00.000Z"
+  },
+  {
+    "id": "usr_raka",
+    "name": "Raka Pratama",
+    "email": "raka@demo.patunganyuk.id",
+    "phone": "+6281200000002",
+    "password": "demo123",
+    "avatarMediaId": null,
+    "avatarColor": "#10A068",
+    "birthDate": "1996-03-04",
+    "settings": {
+      "language": "id",
+      "notifications": {
+        "invitations": true,
+        "expenses": true,
+        "payments": true,
+        "reminders": true
+      },
+      "currency": "IDR"
+    },
+    "createdAt": "2026-10-01T08:05:00.000Z",
+    "updatedAt": "2026-11-20T08:05:00.000Z"
+  },
+  {
+    "id": "usr_sasa",
+    "name": "Sasa Amelia",
+    "email": "sasa@demo.patunganyuk.id",
+    "phone": "+6281200000003",
+    "password": "demo123",
+    "avatarMediaId": null,
+    "avatarColor": "#B26A00",
+    "birthDate": "1999-11-21",
+    "settings": {
+      "language": "id",
+      "notifications": {
+        "invitations": true,
+        "expenses": true,
+        "payments": true,
+        "reminders": true
+      },
+      "currency": "IDR"
+    },
+    "createdAt": "2026-10-01T08:10:00.000Z",
+    "updatedAt": "2026-11-20T08:10:00.000Z"
+  },
+  {
+    "id": "usr_bima",
+    "name": "Bima Saputra",
+    "email": "bima@demo.patunganyuk.id",
+    "phone": "+6281200000004",
+    "password": "demo123",
+    "avatarMediaId": null,
+    "avatarColor": "#008050",
+    "birthDate": "1995-07-17",
+    "settings": {
+      "language": "id",
+      "notifications": {
+        "invitations": true,
+        "expenses": true,
+        "payments": true,
+        "reminders": true
+      },
+      "currency": "IDR"
+    },
+    "createdAt": "2026-10-02T09:00:00.000Z",
+    "updatedAt": "2026-11-20T09:00:00.000Z"
+  },
+  {
+    "id": "usr_dewi",
+    "name": "Dewi Lestari",
+    "email": "dewi@demo.patunganyuk.id",
+    "phone": "+6281200000005",
+    "password": "demo123",
+    "avatarMediaId": null,
+    "avatarColor": "#C62828",
+    "birthDate": "1997-01-09",
+    "settings": {
+      "language": "id",
+      "notifications": {
+        "invitations": true,
+        "expenses": true,
+        "payments": true,
+        "reminders": true
+      },
+      "currency": "IDR"
+    },
+    "createdAt": "2026-10-02T09:05:00.000Z",
+    "updatedAt": "2026-11-20T09:05:00.000Z"
+  }
+]

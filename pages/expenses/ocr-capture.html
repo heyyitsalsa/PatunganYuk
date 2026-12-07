@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15231C">
+  <meta name="robots" content="noindex">
+  <title>Foto Struk — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/expenses.css">
+</head>
+<body class="ocr-page">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="app-frame" style="background:#15231C">
+    <div data-topbar></div>
+    <main class="ocr-stage" id="main">
+      <div class="ocr-viewfinder" id="ocr-frame">
+        <span class="ocr-corner ocr-corner--tl"></span>
+        <span class="ocr-corner ocr-corner--tr"></span>
+        <span class="ocr-corner ocr-corner--bl"></span>
+        <span class="ocr-corner ocr-corner--br"></span>
+        <img id="preview" alt="Pratinjau struk" hidden>
+        <div class="ocr-frame__placeholder" id="placeholder">
+          <span data-icon="camera" data-icon-size="44"></span>
+        </div>
+      </div>
+
+      <div class="ocr-instruction">
+        <p class="ocr-instruction__title" id="ocr-instruction">Posisikan struk di dalam bingkai</p>
+        <p class="ocr-instruction__text" id="ocr-hint">Pastikan seluruh bagian struk terlihat jelas.</p>
+      </div>
+
+      <div class="ocr-bottom">
+        <button class="ocr-tool" type="button" id="pick-gallery">
+          <span data-icon="image" data-icon-size="22"></span>
+          <span>Galeri</span>
+        </button>
+        <button class="ocr-shutter" type="button" id="read-receipt" aria-label="Ambil foto struk"></button>
+        <button class="ocr-tool" type="button" id="flash-toggle">
+          <span data-icon="sparkles" data-icon-size="22"></span>
+          <span>Flash</span>
+        </button>
+      </div>
+
+      <p class="ocr-disclaimer">Pemindaian struk pada versi ini masih berupa simulasi.</p>
+
+      <input id="gallery-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <input id="camera-input" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+    </main>
+  </div>
+
+  <div class="ocr-loading" id="loading" hidden>
+    <div class="ocr-spinner" aria-hidden="true"></div>
+    <p style="font-weight:700">Membaca struk…</p>
+    <p style="font-size:12px;color:rgba(255,255,255,.6)">Mengenali item dan harga</p>
+  </div>
+
+  <script type="module" src="../../js/pages/ocr-capture.js"></script>
+</body>
+</html>

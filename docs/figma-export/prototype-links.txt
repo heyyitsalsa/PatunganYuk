@@ -1,0 +1,127 @@
+# Prototype interactions — Figma PatunganYuk
+
+Source: Figma file `v8gZd55KqtnuRx5BEoAHzV`, page `Page 1` (node `0:1`).
+Extracted read-only via Figma MCP `use_figma` on 6 Dec 2026 (137 reactions, 135 prototype links).
+Format: `source frame | frame id | clicked layer | destination | navigation`.
+
+Only forward `ON_CLICK` links are listed; every back button uses `BACK` unless noted.
+
+```text
+Simulasi Lunas | 1:140 | Tombol | Simulasi Sudah Lunas  | NAVIGATE
+Simulasi Lunas | 1:140 | Tombol | Beranda | NAVIGATE
+Riwayat Pembayaran | 1:270 | Button | Detail Pengeluaran | NAVIGATE
+Riwayat Pembayaran | 1:270 | Button | Beranda | NAVIGATE
+Riwayat Pembayaran | 1:270 | Button | Grup Patungan | NAVIGATE
+Riwayat Pembayaran | 1:270 | Button | Tambah Pengeluaran | NAVIGATE
+Riwayat Pembayaran | 1:270 | Button | Halaman Profil | NAVIGATE
+Detail Pengeluaran | 1:398 | Button:margin | Detail Transfer | NAVIGATE
+Halaman Profil | 1:697 | Button | Beranda | NAVIGATE
+Halaman Profil | 1:697 | Button | Grup Patungan | NAVIGATE
+Halaman Profil | 1:697 | Button | Tambah Pengeluaran | NAVIGATE
+Halaman Profil | 1:697 | Button | Riwayat Pembayaran | NAVIGATE
+Halaman Profil | 1:697 | Button | Edit Profil | NAVIGATE
+Halaman Profil | 1:697 | Button | Notifikasi | NAVIGATE
+Halaman Profil | 1:697 | Button | Pengaturan Notif | NAVIGATE
+Halaman Profil | 1:697 | Button | Privasi Dan Keamanan | NAVIGATE
+Halaman Profil | 1:697 | Button | Kelola Rekening | NAVIGATE
+Halaman Profil | 1:697 | Button | Bantuan FAQ | NAVIGATE
+Halaman Profil | 1:697 | Container | Beranda | NAVIGATE
+Pilih penanggung dana | 1:870 | Tombol | Tampilan Grup | NAVIGATE
+SignUp | 1:932 | Button | SignIn | NAVIGATE
+SignUp | 1:932 | Button | SignIn | NAVIGATE
+SignIn | 1:983 | Button | Forgot Password | NAVIGATE
+SignIn | 1:983 | Button | Beranda | NAVIGATE
+SignIn | 1:983 | Button | SignUp | NAVIGATE
+Forgot Password | 1:1037 | Tombol | Cek Email | NAVIGATE
+Forgot Password | 1:1037 | Keterangan | SignIn | NAVIGATE
+Landing Page | 1:1058 | Button:margin | SignUp | NAVIGATE
+Landing Page | 1:1058 | Bold Text | SignIn | NAVIGATE
+Cek Email | 1:1115 | Kembali | Forgot Password | NAVIGATE
+Cek Email | 1:1115 | Tombol | SignIn | NAVIGATE
+Beranda | 1:1140 | Button | Notifikasi | NAVIGATE
+Beranda | 1:1140 | Button | Tampilan Grup | NAVIGATE
+Beranda | 1:1140 | Button | Create Group | NAVIGATE
+Beranda | 1:1140 | Button | Lihat semua | SCROLL_TO
+Beranda | 1:1140 | Button | Grup Patungan | NAVIGATE
+Beranda | 1:1140 | Button | Tambah Pengeluaran | NAVIGATE
+Beranda | 1:1140 | Button | Riwayat Pembayaran | NAVIGATE
+Beranda | 1:1140 | Button | Halaman Profil | NAVIGATE
+Create Group | 1:1291 | Button | Group Invitation | NAVIGATE
+Group Invitation | 1:1420 | Button:margin | Tampilan Grup | NAVIGATE
+Tambah Pengeluaran | 1:1552 | Button | Foto Struk | NAVIGATE
+Tambah Pengeluaran | 1:1552 | Button:margin | Catat Manual | NAVIGATE
+Foto Struk | 1:1614 | Button | Hasil Pembacaan | NAVIGATE
+Hasil Pembacaan | 1:1648 | Button:margin | Pilih Group Tujuan | NAVIGATE
+Catat Manual | 1:1771 | Button:margin | Pilih Group Tujuan | NAVIGATE
+Kelola Rekening | 1:1864 | Container | Beranda | NAVIGATE
+Kelola Rekening | 1:1864 | Container | Tambah Rekening | NAVIGATE
+Kelola Rekening | 1:1864 | Button | Edit Rekening | NAVIGATE
+Tampilan Grup | 1:1941 | Lihat Semua Status | Daftar Tagihan  | NAVIGATE
+Tampilan Grup | 1:1941 | Lihat Semua Status | Status Pembayaran | NAVIGATE
+Tampilan Grup | 1:1941 | Button | Selesaikan Grup - Belum Lunas | NAVIGATE
+Tambah Rekening | 1:2300 | Container | Kelola Rekening | NAVIGATE
+Tambah Rekening | 1:2300 | Tombol | Kelola Rekening | NAVIGATE
+Edit Rekening | 1:2336 | Container | Kelola Rekening | NAVIGATE
+Edit Rekening | 1:2336 | Tombol | Kelola Rekening | NAVIGATE
+POV - Anggota | 1:2372 | Button | Tampilan Grup | NAVIGATE
+Pilih Group Tujuan | 1:2430 | Button:margin | Atur Pembagian - Bagi rata | NAVIGATE
+Atur Pembagian - Bagi rata | 1:2497 | Button | Atur Pembagian - Nominal Khusus | NAVIGATE
+Atur Pembagian - Bagi rata | 1:2497 | Button:margin | Pilih penanggung dana | NAVIGATE
+Grup Patungan | 1:2624 | Button | Grup Patungan | NAVIGATE
+Grup Patungan | 1:2624 | Button | Beranda | NAVIGATE
+Grup Patungan | 1:2624 | Button | Tambah Pengeluaran | NAVIGATE
+Grup Patungan | 1:2624 | Button | Riwayat Pembayaran | NAVIGATE
+Grup Patungan | 1:2624 | Button | Halaman Profil | NAVIGATE
+Atur Pembagian - Nominal Khusus | 1:2700 | Button | Atur Pembagian - Bagi rata | NAVIGATE
+Atur Pembagian - Nominal Khusus | 1:2700 | Button:margin | Pilih penanggung dana | NAVIGATE
+Atur Pembagian - Nominal Khusus | 1:2833 | Button:margin | Pilih penanggung dana | NAVIGATE
+Simulasi Sudah Lunas  | 1:2968 | Tombol | Beranda | NAVIGATE
+POV Anggogta - Verifikasi Pembayaran | 1:3228 | Button | Error State — Alasan Penolakan | NAVIGATE
+POV Anggogta - Verifikasi Pembayaran | 1:3228 | Button | POV Anggogta - Pembayaran disetujui | NAVIGATE
+POV Anggogta - Pembayaran disetujui | 1:3299 | Tombol | Daftar Tagihan  | NAVIGATE
+POV Anggogta - Pembayaran disetujui | 1:3299 | Tombol | Status Pembayaran | NAVIGATE
+Daftar Tagihan  | 1:3341 | Button:margin | Detail Transfer | NAVIGATE
+Daftar Tagihan  | 1:3341 | Button | POV Anggogta - Verifikasi Pembayaran | NAVIGATE
+Daftar Tagihan  | 1:3341 | Button | Halaman Ulang Upload Bukti | NAVIGATE
+Detail Transfer | 1:3527 | Tombol | Kirim Bukti Pembayaran | NAVIGATE
+Detail Transfer | 1:3527 | Tombol | Daftar Tagihan  | NAVIGATE
+Kirim Bukti Pembayaran | 1:3604 | Tombol | Konfirmasi bukti Trasnfer | NAVIGATE
+Konfirmasi bukti Trasnfer | 1:3664 | Tombol | Kirim Bukti Pembayaran | NAVIGATE
+Konfirmasi bukti Trasnfer | 1:3664 | Tombol | Daftar Tagihan  | NAVIGATE
+Halaman Ulang Upload Bukti | 1:3710 | Tombol | Kirim Bukti Pembayaran | NAVIGATE
+Halaman Ulang Upload Bukti | 1:3710 | Tombol | Detail Transfer | NAVIGATE
+Grup Patungan | 1:3753 | Button | Grup Patungan | NAVIGATE
+Grup Patungan | 1:3753 | Button | Beranda | NAVIGATE
+Grup Patungan | 1:3753 | Button | Tambah Pengeluaran | NAVIGATE
+Grup Patungan | 1:3753 | Button | Riwayat Pembayaran | NAVIGATE
+Grup Patungan | 1:3753 | Button | Halaman Profil | NAVIGATE
+Edit Profil | 1:3812 | Button - Kembali | Halaman Profil | NAVIGATE
+Pengaturan Notif | 1:3859 | Button - Kembali | Halaman Profil | NAVIGATE
+Ubah Kata Sandi | 1:3939 | Button - Kembali | Privasi Dan Keamanan | NAVIGATE
+Ubah Kata Sandi | 1:3939 | Tombol | Privasi Dan Keamanan | NAVIGATE
+Bantuan FAQ | 1:3979 | Button - Kembali | Halaman Profil | NAVIGATE
+Privasi Dan Keamanan | 1:4060 | Button - Kembali | Halaman Profil | NAVIGATE
+Privasi Dan Keamanan | 1:4060 | Button:margin | Ubah Kata Sandi | NAVIGATE
+Empty State — Belum Ada Grup | 1:4112 | Action/Primary | Create Group | NAVIGATE
+Empty State — Belum Ada Grup | 1:4112 | Action/Secondary | Beranda | NAVIGATE
+Empty State — Belum Ada Pengeluaran | 1:4120 | Action/Primary | Tambah Pengeluaran | NAVIGATE
+Empty State — Belum Ada Pengeluaran | 1:4120 | Action/Secondary | Tampilan Grup | NAVIGATE
+Error State — OCR Gagal | 1:4134 | Action/Primary | Foto Struk | NAVIGATE
+Error State — OCR Gagal | 1:4134 | Action/Secondary | Catat Manual | NAVIGATE
+Error State — Nominal Tidak Sesuai | 1:4141 | Action/Primary | Atur Pembagian - Nominal Khusus | NAVIGATE
+Error State — Nominal Tidak Sesuai | 1:4141 | Action/Secondary | Atur Pembagian - Bagi rata | NAVIGATE
+Error State — Alasan Penolakan | 1:4153 | Action/Primary | Halaman Ulang Upload Bukti | NAVIGATE
+Error State — Alasan Penolakan | 1:4153 | Action/Secondary | POV Anggogta - Verifikasi Pembayaran | NAVIGATE
+```
+
+## Flow consequences applied to the app
+
+- Landing: primary CTA → Sign Up; secondary → Sign In. No brand logo/language switch.
+- Auth: Sign In → Home; Forgot → Cek Email → Sign In.
+- Home: bell → notifications; group card → group detail; create group; group list; FAB → add expense; history; profile.
+- Create group → invitation success → group detail.
+- Add expense: choose OCR/manual → enter details → choose destination group → split → payer → group detail.
+- Group detail → bills, payment status, complete group (owner only).
+- Payment: bill → transfer → upload proof → confirmation → bills/status; verify → approved/rejected.
+- Profile subpages always return to profile except change-password → privacy.
+- Back always uses history via the topbar; explicit parent fallback when there is no history.

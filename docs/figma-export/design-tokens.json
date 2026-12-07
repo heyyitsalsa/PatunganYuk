@@ -1,0 +1,128 @@
+{
+  "source": {
+    "file": "PatunganYuk",
+    "fileKey": "v8gZd55KqtnuRx5BEoAHzV",
+    "auditedAt": "2026-12-05",
+    "method": "Figma MCP read-only (get_metadata, use_figma, get_screenshot)"
+  },
+  "colors": {
+    "primary700": "#087C4C",
+    "primary600": "#0B8151",
+    "primary500": "#16A36A",
+    "primary50": "#E5F5EC",
+    "primary25": "#F0FAF5",
+    "ink900": "#20352B",
+    "ink700": "#596D62",
+    "ink600": "#5F7268",
+    "ink500": "#75877D",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#F7FAF8",
+    "surfaceSoft": "#F8FDFA",
+    "border": "#E6EDE9",
+    "borderStrong": "#95A099",
+    "purple500": "#8B70E8",
+    "purple700": "#6850C5",
+    "purple900": "#46296F",
+    "purple50": "#F0ECFF",
+    "success700": "#087C4C",
+    "success50": "#E7F6EF",
+    "warning700": "#8A4F08",
+    "warning50": "#FFF1DD",
+    "danger700": "#B91C1C",
+    "danger600": "#C65353",
+    "danger50": "#FFF0EF",
+    "info700": "#397ABF",
+    "info50": "#D7EAFF",
+    "cream300": "#FEDB89",
+    "cream200": "#FFE0B8",
+    "neutral400": "#B3B3B3"
+  },
+  "gradients": {
+    "home": ["#0B8B58", "#18AA70"],
+    "group": ["#8067D9", "#9C83EF"],
+    "split": ["#16A36A", "#2AB47A"],
+    "bill": ["#ECF9F3", "#F4F0FF"],
+    "expense": ["#FFFFFF", "#F2FBF7"]
+  },
+  "typography": {
+    "families": {
+      "sans": "Plus Jakarta Sans",
+      "display": "Fredoka One"
+    },
+    "weights": ["400", "500", "600", "700", "800"],
+    "scale": {
+      "display": "32/38.4 Fredoka",
+      "h1": "28/42 Regular",
+      "moneyHero": "25/37.5 Bold",
+      "h2": "24/30 Bold",
+      "h3": "19/28.5 Bold",
+      "section": "16/24 ExtraBold",
+      "button": "16/24 Bold",
+      "cardTitle": "14/21 Bold",
+      "body": "14/21 Regular",
+      "bodySmall": "12/18 Regular",
+      "caption": "11/13.5 Regular",
+      "micro": "9/13.5 Regular"
+    }
+  },
+  "layout": {
+    "referenceWidth": 440,
+    "referenceHeight": 956,
+    "pageGutter": 20,
+    "cardPadding": 15,
+    "sectionGap": 20,
+    "topbarHeight": 70,
+    "bottomNavHeight": 77,
+    "touchTarget": 44
+  },
+  "radius": {
+    "sm": 8,
+    "md": 13,
+    "lg": 16,
+    "xl": 18,
+    "2xl": 24,
+    "full": 999
+  },
+  "shadow": {
+    "card": "0 5px 16px rgba(35,75,54,0.05)",
+    "button": "0 8px 20px rgba(22,163,106,0.22)",
+    "back": "0 3px 13px rgba(26,65,44,0.08)",
+    "sheet": "0 -8px 32px rgba(32,53,43,0.14)"
+  },
+  "components": {
+    "buttonPrimary": {
+      "height": 52,
+      "radius": 16,
+      "background": "#087C4C",
+      "text": "16/24 Bold white",
+      "shadow": "0 8px 20px rgba(22,163,106,0.22)"
+    },
+    "buttonSecondary": {
+      "height": 52,
+      "radius": 16,
+      "background": "#E5F5EC",
+      "text": "#087C4C 16/24 Bold"
+    },
+    "input": {
+      "height": 52,
+      "radius": 16,
+      "border": "1px #E6EDE9",
+      "padding": "0 15px",
+      "placeholder": "#596D62 14"
+    },
+    "bottomNav": {
+      "height": 77,
+      "items": 5,
+      "itemSize": "65x60",
+      "active": "#087C4C",
+      "inactive": "#596D62"
+    },
+    "card": {
+      "background": "#FFFFFF",
+      "border": "1px #E6EDE9",
+      "radius": 16,
+      "padding": 15,
+      "shadow": "0 5px 16px rgba(35,75,54,0.05)"
+    }
+  }
+}

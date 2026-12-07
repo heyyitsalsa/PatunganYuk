@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Detail Pengeluaran — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/expenses.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+    <main class="page__main" id="main">
+      <div class="expense-hero">
+        <button class="btn btn--icon expense-hero__edit" type="button" id="edit-expense" aria-label="Edit pengeluaran">
+          <span data-icon="edit" data-icon-size="18"></span>
+        </button>
+        <div class="expense-hero__icon" id="expense-icon"><span data-icon="utensils" data-icon-size="28"></span></div>
+        <span class="expense-hero__group" id="expense-group">Grup</span>
+        <h1 class="expense-hero__title" id="expense-title">Memuat…</h1>
+        <p class="expense-hero__amount money" id="expense-amount">Rp0</p>
+        <p class="expense-hero__date" id="expense-date"></p>
+      </div>
+
+      <div class="expense-people">
+        <div class="expense-person">
+          <p class="expense-person__label">Ditambahkan oleh</p>
+          <div class="expense-person__row" id="expense-creator"></div>
+        </div>
+        <div class="expense-person">
+          <p class="expense-person__label">Ditalangi oleh</p>
+          <div class="expense-person__row" id="expense-payer"></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><h2>Rincian biaya</h2></div>
+        <div class="detail-card" id="items-card"></div>
+        <div class="detail-card" id="fees-card" style="margin-top:10px"></div>
+      </section>
+
+      <section class="section" id="allocation-section">
+        <div class="section-head">
+          <div><h2>Pembagian anggota</h2><p class="section-head__meta" id="allocation-meta"></p></div>
+        </div>
+        <div class="detail-card" id="allocation-card"></div>
+      </section>
+
+      <p class="card__meta" id="draft-note" hidden style="margin-top:14px">Pengeluaran ini belum dibagi. Atur pembagian untuk membuat tagihan anggota.</p>
+      <button class="btn btn--primary btn--block" type="button" id="expense-action" style="margin-top:16px">Transfer Sekarang</button>
+    </main>
+  </div>
+
+  <script type="module" src="../../js/pages/expense-detail.js"></script>
+</body>
+</html>

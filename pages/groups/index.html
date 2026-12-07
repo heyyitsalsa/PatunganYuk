@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087C4C">
+  <meta name="robots" content="noindex">
+  <title>Grup Patungan — PatunganYuk</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/reset.css">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/pages/groups.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="offline-banner" role="status">Mode offline — perubahan akan disimpan.</div>
+
+  <div class="app-frame">
+    <div data-topbar></div>
+
+    <main class="page__main page__main--with-nav" id="main">
+      <div class="input-wrap input-wrap--icon groups-search">
+        <span data-icon="search" data-icon-size="20"></span>
+        <input class="input" id="group-search" type="search" placeholder="Cari grup…" autocomplete="off" aria-label="Cari grup">
+      </div>
+
+      <div class="segmented groups-segment" role="tablist" aria-label="Filter grup">
+        <button class="segmented__option" type="button" role="tab" data-status="active" aria-selected="true">Aktif <span id="count-active">0</span></button>
+        <button class="segmented__option" type="button" role="tab" data-status="completed" aria-selected="false">Selesai <span id="count-completed">0</span></button>
+      </div>
+
+      <div class="group-list" id="group-list" aria-live="polite"></div>
+
+      <div class="state state--empty" id="groups-empty" hidden>
+        <div class="state__icon"><span data-icon="users" data-icon-size="32"></span></div>
+        <h2 class="state__title">Belum ada grup</h2>
+        <p class="state__text" id="groups-empty-text">Buat grup pertamamu untuk mulai berbagi pengeluaran.</p>
+        <div class="state__actions">
+          <a class="btn btn--primary btn--block" href="create.html">Buat grup</a>
+        </div>
+      </div>
+    </main>
+
+    <div data-shell-nav></div>
+  </div>
+
+  <script type="module" src="../../js/pages/groups.js"></script>
+</body>
+</html>
